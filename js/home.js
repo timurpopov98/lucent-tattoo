@@ -426,6 +426,10 @@
       render();
     });
     form.addEventListener("submit", e => e.preventDefault());
+    // an artist page links here with ?artist=<instagram handle> to pick that artist
+    const pick = new URLSearchParams(location.search).get("artist");
+    const pre = pick && [...form.querySelectorAll('input[name="artist"]')].find(i => i.value === pick);
+    if (pre) { pre.checked = true; pre.dispatchEvent(new Event("change", { bubbles: true })); }
     L.onLang(render);
     render();
 

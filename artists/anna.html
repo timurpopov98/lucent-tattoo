@@ -2,28 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Anna · Lucent Tattoo Studio</title>
   <meta name="description" content="Anna, tattoo artist at Lucent Tattoo Studio, Sofia: fine line, graphic and detailed tattoos.">
+  <meta name="theme-color" content="#ecebe7">
+  <meta property="og:title" content="Anna · Lucent Tattoo Studio">
+  <meta property="og:description" content="Fine line, graphic and detailed tattoos at 51 Veslets St., Sofia.">
+  <meta property="og:image" content="../assets/img/artists/anna.jpg">
+  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600&family=Permanent+Marker&family=Caveat:wght@700&family=Courier+Prime&family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600;800&family=Martian+Mono:wdth,wght@75..112.5,400..700&family=Permanent+Marker&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
 </head>
 <body class="artist-page" data-artist="anna">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg width="0" height="0" class="defs" aria-hidden="true">
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-hand-arrow" viewBox="0 0 90 60"><path d="M6 50 C26 52 52 40 66 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M54 16 L67 12 L72 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- NAV -->
   <header class="nav" data-nav>
-    <a class="nav__logo" href="../index.html"><img src="../assets/img/brand/logo-160.png" alt="Lucent Tattoo" width="160" height="160"></a>
+    <a class="nav__logo" href="../index.html" aria-label="Lucent, home"><img src="../assets/img/brand/logo-160.png" alt="" width="160" height="160"></a>
     <nav class="nav__links" aria-label="Main">
       <a href="../index.html#artists" data-i18n="nav.artists">Artists</a>
       <a href="../index.html#piercing" data-i18n="nav.piercing">Piercing</a>
       <a href="../index.html#events" data-i18n="nav.events">Events</a>
+      <a href="../index.html#guests" data-i18n="nav.guests">Guests</a>
       <a href="../index.html#journal" data-i18n="nav.journal">Journal</a>
       <a href="../index.html#visit" data-i18n="nav.visit">Visit</a>
     </nav>
@@ -31,14 +42,34 @@
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bg" aria-pressed="false">BG</button>
     </div>
+    <a class="btn btn--lime nav__book" href="../index.html?artist=annetemma#book" data-i18n="anna.book">Book with Anna</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="nav__menu-bars" aria-hidden="true"></span><span class="sr" data-i18n="nav.menu">Menu</span>
+    </button>
   </header>
 
-  <main id="main">
-    <!-- DOSSIER -->
-    <section class="dossier" aria-labelledby="artist-name">
-      <a class="dossier__back link-ink" href="../index.html#artists" data-i18n="d.back">All artists</a>
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="../index.html#artists" data-i18n="nav.artists">Artists</a>
+      <a href="../index.html#piercing" data-i18n="nav.piercing">Piercing</a>
+      <a href="../index.html?artist=annetemma#book" data-i18n="anna.book">Book with Anna</a>
+      <a href="../index.html#events" data-i18n="nav.events">Events</a>
+      <a href="../index.html#guests" data-i18n="nav.guests">Guests</a>
+      <a href="../index.html#journal" data-i18n="nav.journal">Journal</a>
+      <a href="../index.html#visit" data-i18n="nav.visit">Visit</a>
+    </nav>
+    <p class="menu__addr" data-i18n="visit.street">51 Veslets St., Sofia</p>
+  </div>
 
-      <div class="folder" data-folder>
+  <main id="main">
+    <!-- DOSSIER: Anna's green folder from the home page, opened on the desk -->
+    <section class="dossier" aria-labelledby="artist-name">
+      <div class="dossier__top wrap">
+        <a class="dossier__back" href="../index.html#artists"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="d.back">All artists</span></a>
+        <p class="dossier__file"><span data-i18n="d.file">Artist file</span> <b>01 / 06</b></p>
+      </div>
+
+      <div class="folder folder--green wrap" data-folder>
         <div class="sheet" data-sheet>
           <svg class="clip" viewBox="0 0 40 120" aria-hidden="true"><path d="M28 30 V96 a10 10 0 0 1 -20 0 V20 a7 7 0 0 1 14 0 V88 a3.5 3.5 0 0 1 -7 0 V34"/></svg>
           <p class="sheet__secret" data-i18n="d.secret">Top secret</p>
@@ -69,49 +100,62 @@
           </dl>
 
           <dl class="form">
-            <div class="form__row form__row--fill"><dt>Instagram</dt><dd><a class="form__hand" data-write href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener">@annetemma</a></dd></div>
+            <div class="form__row form__row--fill"><dt>Instagram</dt><dd><a class="form__ig" href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener">@annetemma</a></dd></div>
             <div class="form__row form__row--fill form__row--bio"><dt data-i18n="d.bio">Biography</dt><dd data-i18n="anna.bio">She specializes in fine line and graphic tattoos, creating elegant pieces with close attention to detail.</dd></div>
           </dl>
         </div>
 
-        <figure class="polaroid polaroid--portrait" data-polaroid>
-          <img src="../assets/img/artists/anna.jpg" alt="Anna" width="720" height="900">
-          <span class="tape tape--t"></span>
-        </figure>
+        <div class="dossier__side">
+          <figure class="pol pol--star dossier__pol" data-polaroid data-drag data-cursor="drag">
+            <img class="pol__photo" src="../assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="../assets/img/board/frame_star.webp" alt="" width="495" height="594" draggable="false">
+            <span class="dossier__beads" aria-hidden="true"><span class="bead">A</span><span class="bead">N</span><span class="bead">N</span><span class="bead">A</span></span>
+          </figure>
 
-        <div class="prints" data-prints>
-          <svg class="prints__clip" viewBox="0 0 60 90" aria-hidden="true"><rect x="8" y="34" width="44" height="40" rx="3"/><path d="M14 36 V12 a6 6 0 0 1 12 0 M46 36 V12 a6 6 0 0 0 -12 0"/></svg>
-          <figure><img src="../assets/img/dossier/print-left.svg" alt="" width="120" height="156"><figcaption data-i18n="d.left">Left</figcaption></figure>
-          <figure><img src="../assets/img/dossier/print-right.svg" alt="" width="120" height="156"><figcaption data-i18n="d.right">Right</figcaption></figure>
+          <div class="prints" data-prints>
+            <svg class="prints__clip" viewBox="0 0 60 90" aria-hidden="true"><rect x="8" y="34" width="44" height="40" rx="3"/><path d="M14 36 V12 a6 6 0 0 1 12 0 M46 36 V12 a6 6 0 0 0 -12 0"/></svg>
+            <figure><img src="../assets/img/dossier/print-left.svg" alt="" width="120" height="156"><figcaption data-i18n="d.left">Left</figcaption></figure>
+            <figure><img src="../assets/img/dossier/print-right.svg" alt="" width="120" height="156"><figcaption data-i18n="d.right">Right</figcaption></figure>
+          </div>
         </div>
+
+        <img class="dossier__bit dossier__bit--star" src="../assets/img/board/star_green.webp" alt="" data-drag data-cursor="drag" draggable="false">
+        <img class="dossier__bit dossier__bit--fly" src="../assets/img/board/p_dragonfly.webp" alt="" data-drag data-cursor="drag" draggable="false">
+        <img class="dossier__bit dossier__bit--ty" src="../assets/img/board/s_ty.webp" alt="" data-drag data-cursor="drag" draggable="false">
+        <img class="dossier__bit dossier__bit--heart" src="../assets/img/board/p_heart.webp" alt="" data-drag data-cursor="drag" draggable="false">
 
         <svg class="pen" viewBox="0 0 520 60" aria-hidden="true">
           <rect x="70" y="16" width="330" height="28" rx="6" fill="#151515"/>
           <rect x="400" y="13" width="110" height="34" rx="8" fill="var(--artist)"/>
           <rect x="406" y="13" width="10" height="34" fill="rgba(0,0,0,.18)"/>
           <path d="M70 18 L30 26 L6 30 L30 34 L70 42 Z" fill="#2a2a2a"/>
-          <text x="120" y="35" fill="#e9e9e9" font-family="Courier Prime, monospace" font-size="13" letter-spacing="1">PERMANENT FINE LINER</text>
+          <text x="120" y="35" fill="#e9e9e9" font-family="Martian Mono, monospace" font-size="12" letter-spacing="1">PERMANENT FINE LINER</text>
         </svg>
       </div>
+      <p class="dossier__hint hand wrap" data-i18n="d.hint">psst… the photo and the stickers come off</p>
     </section>
 
     <!-- WORK -->
     <section class="works" aria-labelledby="works-title">
-      <header class="section-head">
+      <header class="section-head wrap">
         <h2 id="works-title" class="display" data-split data-i18n="anna.works">Anna’s work</h2>
-        <p class="section-head__aside" data-reveal><span class="works__count" data-count></span> <span data-i18n="d.works.aside">Tap a photo to see it larger.</span></p>
+        <p class="section-head__aside"><span class="works__count" data-count></span> <span data-i18n="d.works.aside">Tap a photo to see it larger.</span></p>
       </header>
-      <div class="gallery" data-gallery></div>
+      <div class="gallery wrap" data-gallery></div>
     </section>
 
     <!-- CLOSING -->
-    <section class="artist-end">
+    <section class="artist-end wrap">
       <h2 class="display display--xl" data-split data-i18n="anna.end">Have an idea for Anna?</h2>
-      <p class="lede" data-reveal data-i18n="d.end.body">Send a message on Instagram with your idea, the placement and a rough size.</p>
+      <p class="lede" data-i18n="d.end.body">Fill in a request on our site or message Anna on Instagram with your idea, the placement and a rough size.</p>
+      <div class="artist-end__actions">
+        <a class="btn btn--ink" href="../index.html?artist=annetemma#book"><span data-i18n="d.end.form">Fill in a request</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="https://ig.me/m/annetemma" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-i18n="d.end.ig">Message on Instagram</span></a>
+      </div>
     </section>
   </main>
 
-  <a class="book-sticky" href="https://ig.me/m/annetemma" target="_blank" rel="noopener">
+  <a class="book-sticky" href="../index.html?artist=annetemma#book">
     <span class="book-sticky__dot" aria-hidden="true"></span>
     <span data-i18n="anna.book">Book with Anna</span>
   </a>
@@ -125,9 +169,12 @@
   </dialog>
 
   <footer class="foot">
-    <img class="foot__logo" src="../assets/img/brand/logo.png" alt="Lucent Tattoo" width="640" height="641">
-    <span data-i18n="foot.line">Tattoo &amp; piercing studio</span>
-    <span>© <span data-year></span></span>
+    <a class="foot__word" href="../index.html" aria-label="Lucent, home">Lucent</a>
+    <div class="foot__row wrap">
+      <span data-i18n="foot.line">Tattoo &amp; piercing studio</span>
+      <span data-i18n="visit.street">51 Veslets St., Sofia</span>
+      <span>© <span data-year></span></span>
+    </div>
   </footer>
 
   <div class="grain" aria-hidden="true"></div>
@@ -140,5 +187,7 @@
   <script src="../js/artist.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/dossier.js"></script>
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+  <script type="module" src="../js/firefly.js"></script>
 </body>
 </html>

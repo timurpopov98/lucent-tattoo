@@ -746,11 +746,17 @@ textarea::placeholder { color: #8b877f; }
    ========================================================= */
 .artist-page { --artist: #a9dcc4; }
 
-.dossier { padding: 7rem var(--gutter) clamp(4rem, 8vw, 7rem); }
-.dossier__back { margin: 0 0 2.4rem; }
+.dossier { padding: 7.5rem 0 clamp(4rem, 8vw, 7rem); overflow-x: clip; }
+.dossier__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+.dossier__back { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none; }
+.dossier__back svg { width: 20px; height: 20px; transform: scaleX(-1); transition: translate .25s var(--ease-out); }
+.dossier__back:hover svg { translate: -4px 0; }
+.dossier__file { margin: 0; font: 500 .75rem/1 "Martian Mono", var(--f-type); font-stretch: 85%; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.dossier__file b { color: var(--ink); background: var(--lime); padding: .25rem .4rem; margin-left: .3rem; }
+.dossier__hint { margin-top: 2.4rem; font-size: clamp(1rem, 1.3vw, 1.25rem); color: var(--ink-2); }
 
 .folder {
-  position: relative; max-width: 1180px; margin: 0 auto;
+  position: relative; max-width: 1180px;
   padding: clamp(18px, 3vw, 40px) clamp(18px, 3vw, 40px) clamp(40px, 6vw, 80px);
   background: var(--kraft); transform: rotate(-.6deg); filter: var(--shadow);
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(20px, 3vw, 48px); align-items: start;
@@ -801,7 +807,7 @@ a.form__hand:hover { background: var(--lime); }
 
 .works { padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
 .works__count { font: 600 1.8rem/1 var(--f-display); color: var(--ink); margin-right: .4rem; }
-.gallery { columns: 3 300px; column-gap: clamp(18px, 3vw, 40px); padding: 0 var(--gutter); }
+.gallery { columns: 3 300px; column-gap: clamp(18px, 3vw, 40px); }
 .shot { break-inside: avoid; margin: 0 0 clamp(22px, 3.5vw, 44px); background: var(--card); padding: 12px 12px 48px; }
 .shot:nth-child(4n+2) { margin-left: 6%; }
 .shot:nth-child(5n+3) { margin-right: 8%; }
@@ -810,7 +816,7 @@ a.form__hand:hover { background: var(--lime); }
 .shot:hover { filter: var(--shadow-lift); z-index: 2; }
 .shot:hover .shot__open img { transform: scale(1.03); }
 
-.artist-end { padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(7rem, 12vw, 10rem); }
+.artist-end { padding: clamp(3rem, 8vw, 6rem) 0 clamp(5rem, 10vw, 8rem); }
 .artist-end .display { max-width: 16ch; font-size: clamp(3rem, 9vw, 8.5rem); }
 .artist-end .lede { margin-top: 1.6rem; }
 .artist-page .foot { padding-bottom: 6.5rem; }
@@ -837,6 +843,58 @@ a.form__hand:hover { background: var(--lime); }
 .lightbox__prev { left: 18px; top: 50%; translate: 0 -50%; }
 .lightbox__next { right: 18px; top: 50%; translate: 0 -50%; }
 .lightbox__count { position: absolute; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; font: 400 1rem/1 var(--f-type); }
+
+/* the green folder from the home page, opened */
+.folder--green {
+  --fold: #93a88e; background: linear-gradient(172deg, #9cb197, #869b81 60%, #7f957a); filter: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 30px 50px -24px rgba(30,40,25,.45), inset 0 1px 0 rgba(255,255,255,.25);
+  border-radius: 6px;
+}
+.folder--green::before { background: #9cb197; }
+.folder--green::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: .35; mix-blend-mode: multiply;
+  background: url("../assets/img/paper.jpg") center / 600px; }
+.folder--green > .sheet, .folder--green > .dossier__side { position: relative; z-index: 1; }
+.folder--green .sheet { background-color: #f6f3ea; }
+.folder--green .form dt, .folder--green .chip, .folder--green .prints figcaption, .folder--green .sheet__secret { font-family: "Martian Mono", var(--f-type); font-stretch: 80%; }
+.folder--green .form dt { font-size: clamp(.8rem, 1.1vw, .95rem); text-transform: uppercase; letter-spacing: .04em; }
+.folder--green .form__row--bio dd { font: 400 clamp(.95rem, 1.2vw, 1.05rem)/1.55 var(--f-body); }
+.form__ig { font: 600 clamp(1rem, 1.5vw, 1.2rem)/1 "Martian Mono", var(--f-type); font-stretch: 85%; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ink); }
+.form__ig:hover { background: var(--lime); }
+.dossier__side { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px); align-items: center; }
+.dossier__pol { position: relative; width: min(100%, 400px); rotate: 3deg; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)) drop-shadow(0 18px 22px rgba(30,25,20,.25)); }
+.dossier__pol img { pointer-events: none; }
+.dossier__beads { position: absolute; left: 0; right: 0; bottom: 7%; display: flex; justify-content: center; gap: 4%; }
+.dossier__beads .bead { --w: clamp(30px, 3.6vw, 46px); width: var(--w); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+.dossier__beads .bead:nth-child(odd) { rotate: -6deg; } .dossier__beads .bead:nth-child(even) { rotate: 5deg; translate: 0 3px; }
+.dossier__bit { position: absolute; z-index: 3; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)) drop-shadow(0 6px 8px rgba(0,0,0,.2)); }
+.dossier__bit--star { width: clamp(60px, 7vw, 96px); right: 2%; top: -3%; rotate: 14deg; }
+.dossier__bit--fly { width: clamp(70px, 8vw, 110px); left: -2.5%; bottom: 12%; rotate: -18deg; }
+.dossier__bit--ty { width: clamp(80px, 9vw, 130px); left: 47%; top: 4%; rotate: -8deg; }
+.dossier__bit--heart { width: clamp(50px, 5vw, 72px); right: 38%; bottom: 4%; rotate: 10deg; }
+[data-drag].is-grabbed { cursor: grabbing; }
+.dossier__pol.is-grabbed { filter: drop-shadow(0 3px 3px rgba(0,0,0,.2)) drop-shadow(0 30px 34px rgba(30,25,20,.3)); }
+.shot--more { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 260px; padding: 1.6rem 1.4rem; text-decoration: none; color: var(--ink);
+  background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(59,58,156,.14) 27px 28px), var(--kraft); transform: rotate(var(--r)); }
+.shot__more-text { font: 400 clamp(1.5rem, 2.4vw, 2.1rem)/1.1 var(--f-hand); }
+.shot__more-ig { display: inline-flex; align-items: center; gap: .5rem; font: 600 .9rem/1 "Martian Mono", var(--f-type); font-stretch: 85%; }
+.shot__more-ig svg { width: 22px; height: 22px; }
+.shot--more:hover { background-color: var(--lime); }
+.artist-end__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.artist-end__actions .btn svg { width: 20px; height: 20px; }
+@media (min-width: 861px) { .book-sticky { display: none; } }
+@media (max-width: 960px) {
+  .dossier__bit--ty { left: auto; right: 3%; top: auto; bottom: 25%; }
+  .dossier__bit--heart { right: auto; left: 8%; bottom: 3%; }
+}
+@media (max-width: 860px) {
+  .dossier__top { margin-bottom: 2.4rem; }
+  .dossier__file { display: none; }
+  .dossier__bit--star { right: -2%; top: -1.5%; }
+  .dossier__bit--fly { left: -4%; bottom: auto; top: 40%; }
+  .dossier__hint { text-align: center; }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {

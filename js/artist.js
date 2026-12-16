@@ -25,7 +25,11 @@
         <img src="${base}${file}" alt="" loading="${i < 6 ? "eager" : "lazy"}">
       </button>
       ${i % 3 === 0 ? '<span class="tape tape--t"></span>' : ""}
-    </figure>`).join("");
+    </figure>`).join("") + `
+    <a class="shot shot--more" href="https://www.instagram.com/${artist.instagram}/" target="_blank" rel="noopener" style="--r:2deg">
+      <span class="shot__more-text" data-i18n="d.more">More fresh work on Instagram</span>
+      <span class="shot__more-ig"><svg aria-hidden="true"><use href="#i-ig"/></svg>@${artist.instagram}</span>
+    </a>`;
   if (count) count.textContent = artist.works.length;
 
   /* ---------- photo viewer ---------- */
