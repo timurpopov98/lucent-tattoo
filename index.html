@@ -2,27 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucent Tattoo Studio</title>
-  <meta name="description" content="Lucent Tattoo Studio, Sofia: five tattoo artists and a resident piercer. 51 Veslets St.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lucent · Tattoo &amp; piercing studio in Sofia</title>
+  <meta name="description" content="Lucent is a tattoo and piercing studio at 51 Veslets St., Sofia. Five tattoo artists and a resident piercer. Custom work, fine line, graphic, neo traditional, black and grey, Japanese.">
+  <meta name="theme-color" content="#ecebe7">
+  <meta property="og:title" content="Lucent · Tattoo &amp; piercing studio in Sofia">
+  <meta property="og:description" content="Five tattoo artists and a resident piercer at 51 Veslets St., Sofia.">
+  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600&family=Permanent+Marker&family=Caveat:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&family=Permanent+Marker&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" as="image" href="assets/img/paper.jpg">
-  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <!-- shared SVG: rough ink stroke used for scribbles -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="flame" viewBox="0 0 200 420"><path d="M70 418 C 40 360, 60 300, 96 250 C 60 250, 34 222, 22 180 C 50 204, 80 206, 100 196 C 74 160, 70 110, 92 64 C 96 112, 112 146, 132 160 C 130 110, 146 56, 190 4 C 170 70, 172 130, 160 190 C 152 240, 120 280, 112 320 C 104 360, 110 390, 130 418 Z"/></symbol>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-scribble" viewBox="0 0 120 40"><path d="M4 30 C20 6 34 8 30 24 S48 36 58 16 S80 4 78 22 S98 34 116 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-hand-arrow" viewBox="0 0 90 60"><path d="M6 50 C26 52 52 40 66 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M54 16 L67 12 L72 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- NAV -->
   <header class="nav" data-nav>
-    <a class="nav__logo" href="#top"><img src="assets/img/brand/logo-160.png" alt="Lucent Tattoo" width="160" height="160"></a>
+    <a class="nav__logo" href="#top" aria-label="Lucent, back to top"><img src="assets/img/brand/logo-160.png" alt="" width="160" height="160"></a>
     <nav class="nav__links" aria-label="Main">
       <a href="#artists" data-i18n="nav.artists">Artists</a>
       <a href="#piercing" data-i18n="nav.piercing">Piercing</a>
@@ -34,281 +48,468 @@
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bg" aria-pressed="false">BG</button>
     </div>
-    <a class="nav__book" href="#visit" data-i18n="nav.book">Book a session</a>
+    <a class="btn btn--lime nav__book" href="#book" data-i18n="nav.book">Book a session</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="nav__menu-bars" aria-hidden="true"></span><span class="sr" data-i18n="nav.menu">Menu</span>
+    </button>
   </header>
 
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="#artists" data-i18n="nav.artists">Artists</a>
+      <a href="#piercing" data-i18n="nav.piercing">Piercing</a>
+      <a href="#book" data-i18n="nav.book">Book a session</a>
+      <a href="#events" data-i18n="nav.events">Events</a>
+      <a href="#journal" data-i18n="nav.journal">Journal</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
+    </nav>
+    <p class="menu__addr" data-i18n="visit.street">51 Veslets St., Sofia</p>
+  </div>
+
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero__frame scrap" data-drop>
-        <div class="torn" data-torn="hero">
-          <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
-            <source src="assets/video/hero.mp4" type="video/mp4">
-          </video>
+
+    <!-- HERO: full-screen film -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__card" data-hero-card>
+        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <p class="hero__cap hand" data-hero-cap data-i18n="hero.filmcap">at the studio, Veslets St.</p>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__word" data-hero-word>Lucent</span>
+          <span class="hero__kind" data-i18n="hero.kind">Tattoo &amp; piercing studio in Sofia</span>
+        </h1>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#book"><span data-i18n="nav.book">Book a session</span><svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass" href="#artists" data-i18n="hero.artists">Meet the artists</a>
         </div>
-        <span class="tape tape--tl"></span>
-        <span class="tape tape--br"></span>
       </div>
-
-      <svg class="flame flame--hero" viewBox="0 0 200 420" aria-hidden="true"><use href="#flame"/></svg>
-
-      <h1 class="hero__word" aria-label="Lucent">
-        <span class="hero__letters" aria-hidden="true"><span>L</span><span>u</span><span>c</span><span>e</span><span>n</span><span>t</span></span>
-      </h1>
-
-      <div class="hero__badge" aria-hidden="true">
-        <img src="assets/img/brand/logo.png" alt="" width="640" height="641">
-        <span class="hero__glow"></span>
-      </div>
-
-      <p class="hero__sub" data-drop data-i18n="hero.sub">Tattoo &amp; piercing studio</p>
-
-      <p class="note hero__note" data-drop>
-        <span data-i18n="hero.note">five artists and a piercer in Sofia</span>
-        <svg class="note__arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 8 C 40 4, 80 18, 108 48 M108 48 l-14 -2 M108 48 l-1 -14" /></svg>
-      </p>
-
       <button class="hero__pause" type="button" data-pause aria-pressed="false">
-        <span data-i18n="hero.pause">Pause film</span>
+        <svg class="i-pause"><use href="#i-pause"/></svg><svg class="i-play"><use href="#i-play"/></svg>
+        <span class="sr" data-pause-label data-i18n="hero.pause">Pause film</span>
       </button>
     </section>
 
-    <!-- MANIFESTO -->
-    <section class="manifesto" aria-labelledby="manifesto-title">
-      <div class="manifesto__text">
-        <h2 id="manifesto-title" class="display" data-split data-i18n="manifesto.title">Every piece starts as a sketch on paper.</h2>
-        <p class="lede" data-reveal data-i18n="manifesto.body">We draw each tattoo for one person and one place on the body. Bring an idea, a photo, a half-finished thought. We sit down with you, sketch it out and redraw it until it feels like yours.</p>
-        <a class="link-ink" href="#artists" data-reveal data-i18n="manifesto.cta">Meet the artists</a>
-      </div>
-
-      <div class="collage" aria-hidden="true">
-        <figure class="scrap collage__a" data-speed="-0.12" data-place>
-          <div class="torn" data-torn><img src="assets/img/still-2.jpg" alt="" loading="lazy"></div>
-          <span class="tape tape--t"></span>
-        </figure>
-        <figure class="scrap collage__b" data-speed="0.08" data-place>
-          <div class="torn" data-torn><img src="assets/img/still-7.jpg" alt="" loading="lazy"></div>
-          <span class="tape tape--r"></span>
-        </figure>
-        <figure class="scrap collage__c paper-slip" data-speed="-0.04" data-place>
-          <div class="torn" data-torn><p class="slip" data-i18n="collage.slip">stencil, 14:20, left forearm</p></div>
-        </figure>
-        <svg class="flame flame--collage" viewBox="0 0 200 420" aria-hidden="true"><use href="#flame"/></svg>
-        <svg class="collage__scribble" viewBox="0 0 300 300"><path data-draw d="M40 210 C 60 120, 150 60, 230 90 S 260 220, 160 230 S 70 170, 120 120" /></svg>
-      </div>
-    </section>
-
-    <!-- TAPE MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" data-marquee>
-        <span data-i18n="marquee.1">custom work</span><span data-i18n="marquee.2">fine line</span><span data-i18n="marquee.3">blackwork</span><span data-i18n="marquee.4">flash days</span><span data-i18n="marquee.5">piercing</span><span data-i18n="marquee.6">cover-ups</span>
-        <span data-i18n="marquee.1">custom work</span><span data-i18n="marquee.2">fine line</span><span data-i18n="marquee.3">blackwork</span><span data-i18n="marquee.4">flash days</span><span data-i18n="marquee.5">piercing</span><span data-i18n="marquee.6">cover-ups</span>
+    <!-- TAPE -->
+    <div class="tape-strip" aria-hidden="true">
+      <div class="tape-strip__track" data-marquee>
+        <span data-i18n="marquee.1">custom work</span><i></i>
+        <span data-i18n="marquee.2">fine line</span><i></i>
+        <span data-i18n="marquee.3">blackwork</span><i></i>
+        <span data-i18n="marquee.4">flash days</span><i></i>
+        <span data-i18n="marquee.5">piercing</span><i></i>
+        <span data-i18n="marquee.6">cover-ups</span><i></i>
       </div>
     </div>
 
-    <!-- ARTISTS -->
-    <section class="artists" id="artists" aria-labelledby="artists-title">
-      <div class="artists__pin">
-        <header class="section-head">
-          <h2 id="artists-title" class="display" data-split data-i18n="artists.title">The artists</h2>
-          <p class="section-head__aside" data-reveal data-i18n="artists.aside">Five people, five hands. Pick by style, or ask us and we will match you.</p>
-        </header>
+    <!-- THE DESK -->
+    <section class="deskzone" id="desk" aria-labelledby="desk-title">
+      <div class="deskzone__text">
+        <h2 id="desk-title" class="display" data-split data-i18n="desk.title">Five artists and a piercer</h2>
+        <p class="lede" data-i18n="hero.lede">Five artists and a piercer at 51 Veslets St. Every tattoo is drawn for one person and one place on the body.</p>
+      </div>
+      <div class="desk" data-desk>
+        <figure class="tag" data-drag data-cursor="drag" data-p="tag">
+          <span class="tag__hole" aria-hidden="true"></span>
+          <span class="hand" data-i18n="visit.street">51 Veslets St., Sofia</span>
+        </figure>
 
-        <div class="board" data-board>
-          <article class="card scrap" data-card style="--r:-3deg">
-            <div class="torn" data-torn>
-              <div class="card__photo">
-                <img src="assets/img/artists/anna.jpg" alt="Anna" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name"><a class="card__link" href="artists/anna.html">Anna</a></h3>
-                <ul class="card__styles"><li data-i18n="s.graphic"></li><li data-i18n="s.detailed"></li><li data-i18n="s.fineline"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener">@annetemma</a>
-              </div>
-            </div>
-            <span class="sticker" aria-hidden="true">🦊</span>
-            <span class="tape tape--t"></span>
-          </article>
-          <article class="card scrap" data-card style="--r:2.5deg">
-            <div class="torn" data-torn>
-              <div class="card__photo">
-                <img src="assets/img/artists/boris.jpg" alt="Boris" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name">Boris</h3>
-                <ul class="card__styles"><li data-i18n="s.neotrad"></li><li data-i18n="s.newschool"></li><li data-i18n="s.ornamental"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/strugarev.ink/" target="_blank" rel="noopener">@strugarev.ink</a>
-              </div>
-            </div>
-            <span class="sticker" aria-hidden="true">🐍</span>
-            <span class="tape tape--t"></span>
-          </article>
-          <article class="card scrap" data-card style="--r:-1.5deg">
-            <div class="torn" data-torn>
-              <div class="card__photo">
-                <img src="assets/img/artists/nikolay.jpg" alt="Nikolay" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name">Nikolay</h3>
-                <ul class="card__styles"><li data-i18n="s.bgreal"></li><li data-i18n="s.surreal"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/nikolay.genev/" target="_blank" rel="noopener">@nikolay.genev</a>
-              </div>
-            </div>
-            <span class="sticker" aria-hidden="true">🐺</span>
-            <span class="tape tape--t"></span>
-          </article>
-          <article class="card scrap" data-card style="--r:3.5deg">
-            <div class="torn" data-torn>
-              <div class="card__photo">
-                <img src="assets/img/artists/daria.jpg" alt="Daria" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name">Daria</h3>
-                <ul class="card__styles"><li data-i18n="s.anime"></li><li data-i18n="s.traditional"></li><li data-i18n="s.neotrad"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/candyink.tattoo/" target="_blank" rel="noopener">@candyink.tattoo</a>
-              </div>
-            </div>
-            <span class="sticker" aria-hidden="true">🐞</span>
-            <span class="tape tape--t"></span>
-          </article>
-          <article class="card scrap" data-card style="--r:-2.5deg">
-            <div class="torn" data-torn>
-              <div class="card__photo">
-                <img src="assets/img/artists/sasha.jpg" alt="Sasha" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name">Sasha</h3>
-                <ul class="card__styles"><li data-i18n="s.bg"></li><li data-i18n="s.japanese"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/vlaykov.tattoo/" target="_blank" rel="noopener">@vlaykov.tattoo</a>
-              </div>
-            </div>
-            <span class="sticker" aria-hidden="true">🐲</span>
-            <span class="tape tape--t"></span>
-          </article>
+        <figure class="snap" data-drag data-cursor="drag" data-p="anna">
+          <img src="assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" draggable="false">
+          <figcaption class="hand" data-i18n="name.anna">Anna</figcaption>
+        </figure>
+        <figure class="snap" data-drag data-cursor="drag" data-p="boris">
+          <img src="assets/img/artists/boris.jpg" alt="Boris" width="720" height="900" draggable="false">
+          <figcaption class="hand" data-i18n="name.boris">Boris</figcaption>
+        </figure>
+        <figure class="snap" data-drag data-cursor="drag" data-p="nikolay">
+          <img src="assets/img/artists/nikolay.jpg" alt="Nikolay" width="720" height="900" draggable="false">
+          <figcaption class="hand" data-i18n="name.nikolay">Nikolay</figcaption>
+        </figure>
+        <figure class="snap" data-drag data-cursor="drag" data-p="daria">
+          <img src="assets/img/artists/daria.jpg" alt="Daria" width="720" height="900" draggable="false">
+          <figcaption class="hand" data-i18n="name.daria">Daria</figcaption>
+        </figure>
+        <figure class="snap" data-drag data-cursor="drag" data-p="sasha">
+          <img src="assets/img/artists/sasha.jpg" alt="Sasha" width="720" height="900" draggable="false">
+          <figcaption class="hand" data-i18n="name.sasha">Sasha</figcaption>
+        </figure>
+        <div class="sticker" data-drag data-cursor="drag" data-p="sticker">
+          <img src="assets/img/brand/logo.png" alt="" width="640" height="600" draggable="false">
         </div>
+        <p class="desk__hint hand" aria-hidden="true"><span data-i18n="hero.hint">move the photos around</span><svg><use href="#i-hand-arrow"/></svg></p>
       </div>
     </section>
 
-    <!-- PIERCING: its own category -->
-    <section class="piercing" id="piercing" aria-labelledby="piercing-title">
-      <svg class="piercing__rings" viewBox="0 0 600 600" aria-hidden="true">
-        <circle data-draw cx="300" cy="300" r="250"/>
-        <circle data-draw cx="300" cy="300" r="190"/>
-        <circle data-draw cx="300" cy="300" r="120"/>
-      </svg>
-      <div class="piercing__inner">
-        <p class="note piercing__note" data-reveal data-i18n="piercing.note">a separate room, a separate craft</p>
-        <h2 id="piercing-title" class="display display--xl" data-split data-i18n="piercing.title">Piercing</h2>
-        <div class="piercing__grid">
-          <article class="piercer scrap" data-place style="--r:-2deg">
-            <div class="torn" data-torn>
-              <div class="card__photo card__photo--tall">
-                <img src="assets/img/artists/viga.jpg" alt="Viga" loading="lazy" onerror="this.remove()">
-                <span class="note" data-i18n="artists.photo">photo coming</span>
-              </div>
-              <div class="card__body">
-                <h3 class="card__name">Viga</h3>
-                <p class="card__style" data-i18n="piercing.role">Resident piercer</p>
-                <ul class="card__styles"><li data-i18n="s.neotrad"></li></ul>
-                <a class="card__ig" href="https://www.instagram.com/wigga.tatts/" target="_blank" rel="noopener">@wigga.tatts</a>
-              </div>
+    <!-- SKETCH TO SKIN -->
+    <section class="sketch wrap" id="studio" aria-labelledby="sketch-title">
+      <div class="sketch__text">
+        <h2 id="sketch-title" class="display" data-split data-i18n="manifesto.title">Every piece starts as a sketch on paper.</h2>
+        <p class="lede" data-i18n="manifesto.body">We draw each tattoo for one person and one place on the body. Bring an idea, a photo, a half-finished thought. We sit down with you, sketch it out and redraw it until it feels like yours.</p>
+        <div class="stages" role="radiogroup" aria-labelledby="stages-label">
+          <p id="stages-label" class="stages__label" data-i18n="stage.label">See it go from paper to skin</p>
+          <button type="button" role="radio" aria-checked="false" data-stage="sketch"><b>1</b><span data-i18n="stage.sketch">Sketch</span></button>
+          <button type="button" role="radio" aria-checked="false" data-stage="stencil"><b>2</b><span data-i18n="stage.stencil">Stencil</span></button>
+          <button type="button" role="radio" aria-checked="true" data-stage="ink"><b>3</b><span data-i18n="stage.ink">Ink</span></button>
+        </div>
+      </div>
+
+      <figure class="drawing" data-drawing data-stage-now="ink">
+        <div class="drawing__sheet">
+          <svg class="moth" viewBox="0 0 400 420" role="img" aria-labelledby="moth-title">
+            <title id="moth-title">A moth drawn in three stages: pencil sketch, stencil, finished ink</title>
+            <g class="moth__lines" data-moth>
+              <path class="m-moon" d="M200 22 a28 28 0 1 0 24 44 a21 21 0 1 1 -24 -44 Z"/>
+              <g class="moth__half" data-half>
+                <path d="M212 150 C250 108 322 80 372 96 C386 132 362 182 332 206 C302 229 252 226 212 206"/>
+                <path d="M210 212 C252 216 302 236 314 272 C320 302 292 332 256 332 C230 332 214 302 206 264"/>
+                <path d="M216 166 C262 140 312 120 354 112"/>
+                <path d="M218 186 C262 176 302 172 338 170"/>
+                <path d="M214 232 C246 246 270 266 284 300"/>
+                <path d="M238 132 C246 152 248 172 244 196"/>
+                <circle class="m-spot" cx="302" cy="150" r="17"/>
+                <circle class="m-spot m-spot--in" cx="302" cy="150" r="6"/>
+                <circle class="m-spot" cx="266" cy="292" r="11"/>
+                <path d="M196 106 C186 80 170 66 148 60 c-7 -2 -11 3 -8 8"/>
+                <path class="m-star" d="M352 270 l5 -15 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 Z"/>
+                <circle class="m-dot" cx="356" cy="236" r="3"/>
+                <circle class="m-dot" cx="330" cy="372" r="2.5"/>
+              </g>
+              <path class="m-body" d="M200 128 C212 140 214 170 210 200 C208 240 206 270 200 306 C194 270 192 240 190 200 C186 170 188 140 200 128 Z"/>
+              <circle class="m-head" cx="200" cy="116" r="12"/>
+              <path d="M193 222 h14 M194 244 h12 M195 266 h10"/>
+              <path class="m-flame" d="M200 392 C186 378 190 360 200 346 C202 360 214 364 212 378 C211 386 206 390 200 392 Z"/>
+            </g>
+          </svg>
+          <p class="drawing__slip hand" data-i18n="collage.slip">stencil, 14:20, left forearm</p>
+          <span class="tape tape--t"></span>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ARTISTS -->
+    <section class="artists" id="artists" aria-labelledby="artists-title">
+      <header class="section-head wrap">
+        <h2 id="artists-title" class="display" data-split data-i18n="artists.title">The artists</h2>
+        <p class="section-head__aside" data-i18n="artists.aside">Five artists, five styles. Pick by style, or write to us and we will match you.</p>
+      </header>
+
+      <div class="filter wrap" role="group" aria-labelledby="filter-label">
+        <p id="filter-label" class="filter__label" data-i18n="filter.label">Show artists who work in</p>
+        <div class="filter__chips" data-filter>
+          <button type="button" aria-pressed="true" data-style="all" data-i18n="filter.all">Any style</button>
+          <button type="button" aria-pressed="false" data-style="fineline" data-i18n="s.fineline">Fine line</button>
+          <button type="button" aria-pressed="false" data-style="graphic" data-i18n="s.graphic">Graphic</button>
+          <button type="button" aria-pressed="false" data-style="detailed" data-i18n="s.detailed">Detailed tattoo</button>
+          <button type="button" aria-pressed="false" data-style="neotrad" data-i18n="s.neotrad">Neo traditional</button>
+          <button type="button" aria-pressed="false" data-style="traditional" data-i18n="s.traditional">Traditional</button>
+          <button type="button" aria-pressed="false" data-style="newschool" data-i18n="s.newschool">New school</button>
+          <button type="button" aria-pressed="false" data-style="ornamental" data-i18n="s.ornamental">Ornamental</button>
+          <button type="button" aria-pressed="false" data-style="bg" data-i18n="s.bg">Black &amp; grey</button>
+          <button type="button" aria-pressed="false" data-style="bgreal" data-i18n="s.bgreal">Black &amp; grey realism</button>
+          <button type="button" aria-pressed="false" data-style="surreal" data-i18n="s.surreal">Surrealism &amp; horror</button>
+          <button type="button" aria-pressed="false" data-style="japanese" data-i18n="s.japanese">Japanese traditional</button>
+          <button type="button" aria-pressed="false" data-style="anime" data-i18n="s.anime">Anime</button>
+        </div>
+        <p class="filter__count" data-filter-count aria-live="polite"></p>
+      </div>
+
+      <ul class="roster" data-roster>
+        <li class="pcard" data-styles="graphic detailed fineline" style="--r:-4deg;--c:#a9dcc4">
+          <div class="pcard__flip">
+            <div class="pcard__front" data-tilt data-cursor="turn">
+              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" loading="lazy" draggable="false"></div>
+              <p class="pcard__name hand" data-depth="40" data-i18n="name.anna">Anna</p>
+              <span class="tape tape--t"></span>
             </div>
-            <span class="sticker" aria-hidden="true">🔮</span>
-            <span class="tape tape--t"></span>
-          </article>
-          <div class="piercing__info">
-            <p class="lede" data-reveal data-i18n="piercing.body">Ear projects, nose, lip and more. Every piercing is done with a single-use needle, and we go through aftercare with you before you leave.</p>
-            <ul class="piercing__list" data-reveal>
-              <li data-i18n="piercing.l1">Lobe and ear curation</li>
-              <li data-i18n="piercing.l2">Helix, conch, tragus</li>
-              <li data-i18n="piercing.l3">Nostril and septum</li>
-              <li data-i18n="piercing.l4">Jewellery change and fitting</li>
-            </ul>
-            <a class="link-ink" href="#visit" data-reveal data-i18n="piercing.cta">Book a piercing</a>
+            <div class="pcard__back">
+              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
+              <h3 class="pcard__title" data-i18n="name.anna">Anna</h3>
+              <ul class="pcard__styles"><li data-i18n="s.graphic">Graphic</li><li data-i18n="s.detailed">Detailed tattoo</li><li data-i18n="s.fineline">Fine line</li></ul>
+              <a class="pcard__ig" href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@annetemma</a>
+              <a class="btn btn--ink pcard__open" href="artists/anna.html"><span data-i18n="artists.open">Open profile</span><svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+        </li>
+        <li class="pcard" data-styles="neotrad newschool ornamental" style="--r:3deg;--c:#f6c9a8">
+          <div class="pcard__flip">
+            <div class="pcard__front" data-tilt data-cursor="turn">
+              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/boris.jpg" alt="Boris" width="720" height="900" loading="lazy" draggable="false"></div>
+              <p class="pcard__name hand" data-depth="40" data-i18n="name.boris">Boris</p>
+              <span class="tape tape--t"></span>
+            </div>
+            <div class="pcard__back">
+              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
+              <h3 class="pcard__title" data-i18n="name.boris">Boris</h3>
+              <ul class="pcard__styles"><li data-i18n="s.neotrad">Neo traditional</li><li data-i18n="s.newschool">New school</li><li data-i18n="s.ornamental">Ornamental</li></ul>
+              <a class="pcard__ig" href="https://www.instagram.com/strugarev.ink/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@strugarev.ink</a>
+              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
+            </div>
+          </div>
+          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+        </li>
+        <li class="pcard" data-styles="bgreal surreal" style="--r:-2deg;--c:#cfcfc9">
+          <div class="pcard__flip">
+            <div class="pcard__front" data-tilt data-cursor="turn">
+              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/nikolay.jpg" alt="Nikolay" width="720" height="900" loading="lazy" draggable="false"></div>
+              <p class="pcard__name hand" data-depth="40" data-i18n="name.nikolay">Nikolay</p>
+              <span class="tape tape--t"></span>
+            </div>
+            <div class="pcard__back">
+              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
+              <h3 class="pcard__title" data-i18n="name.nikolay">Nikolay</h3>
+              <ul class="pcard__styles"><li data-i18n="s.bgreal">Black &amp; grey realism</li><li data-i18n="s.surreal">Surrealism &amp; horror</li></ul>
+              <a class="pcard__ig" href="https://www.instagram.com/nikolay.genev/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@nikolay.genev</a>
+              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
+            </div>
+          </div>
+          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+        </li>
+        <li class="pcard" data-styles="anime traditional neotrad" style="--r:5deg;--c:#f4b8cf">
+          <div class="pcard__flip">
+            <div class="pcard__front" data-tilt data-cursor="turn">
+              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/daria.jpg" alt="Daria" width="720" height="900" loading="lazy" draggable="false"></div>
+              <p class="pcard__name hand" data-depth="40" data-i18n="name.daria">Daria</p>
+              <span class="tape tape--t"></span>
+            </div>
+            <div class="pcard__back">
+              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
+              <h3 class="pcard__title" data-i18n="name.daria">Daria</h3>
+              <ul class="pcard__styles"><li data-i18n="s.anime">Anime</li><li data-i18n="s.traditional">Traditional</li><li data-i18n="s.neotrad">Neo traditional</li></ul>
+              <a class="pcard__ig" href="https://www.instagram.com/candyink.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@candyink.tattoo</a>
+              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
+            </div>
+          </div>
+          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+        </li>
+        <li class="pcard" data-styles="bg japanese" style="--r:-5deg;--c:#f29a8e">
+          <div class="pcard__flip">
+            <div class="pcard__front" data-tilt data-cursor="turn">
+              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/sasha.jpg" alt="Sasha" width="720" height="900" loading="lazy" draggable="false"></div>
+              <p class="pcard__name hand" data-depth="40" data-i18n="name.sasha">Sasha</p>
+              <span class="tape tape--t"></span>
+            </div>
+            <div class="pcard__back">
+              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
+              <h3 class="pcard__title" data-i18n="name.sasha">Sasha</h3>
+              <ul class="pcard__styles"><li data-i18n="s.bg">Black &amp; grey</li><li data-i18n="s.japanese">Japanese traditional</li></ul>
+              <a class="pcard__ig" href="https://www.instagram.com/vlaykov.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@vlaykov.tattoo</a>
+              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
+            </div>
+          </div>
+          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PIERCING -->
+    <section class="piercing" id="piercing" aria-labelledby="piercing-title" data-spot>
+      <div class="piercing__grid wrap">
+        <div class="piercing__text">
+          <p class="hand piercing__note" data-i18n="piercing.note">a separate room, a separate craft</p>
+          <h2 id="piercing-title" class="display" data-split data-i18n="piercing.title">Piercing</h2>
+          <p class="piercing__who"><span data-i18n="name.viga">Viga</span>, <span data-i18n="piercing.role">resident piercer</span></p>
+          <p class="lede" data-i18n="piercing.body">Viga does ear projects, nose, lip and more. Every piercing is done with a single-use needle, and you get aftercare instructions before you leave.</p>
+          <ul class="piercing__list">
+            <li data-i18n="piercing.l1">Lobe and ear curation</li>
+            <li data-i18n="piercing.l2">Helix, conch, tragus</li>
+            <li data-i18n="piercing.l3">Nostril and septum</li>
+            <li data-i18n="piercing.l4">Jewellery change and fitting</li>
+          </ul>
+          <div class="piercing__actions">
+            <a class="btn btn--lime" href="https://ig.me/m/wigga.tatts" target="_blank" rel="noopener"><span data-i18n="piercing.cta">Book a piercing</span><svg><use href="#i-arrow"/></svg></a>
+            <a class="link-line" href="https://www.instagram.com/wigga.tatts/" target="_blank" rel="noopener">@wigga.tatts</a>
           </div>
         </div>
+
+        <figure class="ear" data-ear>
+          <p class="ear__hint hand" data-i18n="ear.hint">tap a point on the ear</p>
+          <div class="ear__stage">
+            <svg class="ear__svg" viewBox="0 0 300 430" aria-hidden="true">
+              <path class="ear__line" d="M168 28 C92 20 40 78 44 158 C47 218 78 250 94 300 C104 334 100 370 124 396 C148 420 192 408 202 376 C210 346 206 322 222 300 C248 264 272 226 270 160 C268 90 232 36 168 28 Z"/>
+              <path class="ear__line" d="M174 48 C230 56 250 110 248 162 C246 216 226 252 204 282"/>
+              <path class="ear__line" d="M178 72 C122 66 92 112 102 170 C110 214 140 230 150 262"/>
+              <path class="ear__line" d="M150 262 C160 232 200 224 210 252 C218 278 200 304 178 304 C162 304 152 290 150 276"/>
+              <path class="ear__line" d="M118 278 C104 262 108 240 126 234"/>
+              <path class="ear__line ear__line--soft" d="M120 140 C140 120 170 116 196 128"/>
+              <path class="ear__line ear__line--soft" d="M132 352 C146 372 172 376 186 360"/>
+            </svg>
+            <button class="ear__pt" type="button" style="--x:52%;--y:89%" aria-pressed="false" data-pt="lobe"><span class="sr" data-i18n="ear.lobe">Lobe</span></button>
+            <button class="ear__pt" type="button" style="--x:82%;--y:24%" aria-pressed="false" data-pt="helix"><span class="sr" data-i18n="ear.helix">Helix</span></button>
+            <button class="ear__pt" type="button" style="--x:56%;--y:30%" aria-pressed="false" data-pt="rook"><span class="sr" data-i18n="ear.rook">Rook</span></button>
+            <button class="ear__pt" type="button" style="--x:63%;--y:64%" aria-pressed="false" data-pt="conch"><span class="sr" data-i18n="ear.conch">Conch</span></button>
+            <button class="ear__pt" type="button" style="--x:39%;--y:59%" aria-pressed="false" data-pt="tragus"><span class="sr" data-i18n="ear.tragus">Tragus</span></button>
+          </div>
+          <figcaption class="ear__card" aria-live="polite">
+            <b data-ear-name data-i18n="ear.lobe">Lobe</b>
+            <span data-ear-text data-i18n="ear.lobe.t">The classic first piercing. Quick to do and easy to style with studs or rings.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BOOKING SLIP -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <header class="section-head wrap">
+        <h2 id="book-title" class="display" data-split data-i18n="book.title">Tell us your idea</h2>
+        <p class="section-head__aside" data-i18n="book.aside">Fill in the slip. We turn it into a message you send to the artist on Instagram.</p>
+      </header>
+
+      <div class="book__grid wrap">
+        <form class="slipform" data-slipform novalidate>
+          <fieldset class="field">
+            <legend><b>1</b><span data-i18n="book.who">Who would you like to work with?</span></legend>
+            <div class="choices choices--people">
+              <label class="person"><input type="radio" name="artist" value="annetemma" data-name="name.anna"><img src="assets/img/artists/anna.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.anna">Anna</span></label>
+              <label class="person"><input type="radio" name="artist" value="strugarev.ink" data-name="name.boris"><img src="assets/img/artists/boris.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.boris">Boris</span></label>
+              <label class="person"><input type="radio" name="artist" value="nikolay.genev" data-name="name.nikolay"><img src="assets/img/artists/nikolay.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.nikolay">Nikolay</span></label>
+              <label class="person"><input type="radio" name="artist" value="candyink.tattoo" data-name="name.daria"><img src="assets/img/artists/daria.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.daria">Daria</span></label>
+              <label class="person"><input type="radio" name="artist" value="vlaykov.tattoo" data-name="name.sasha"><img src="assets/img/artists/sasha.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.sasha">Sasha</span></label>
+              <label class="person person--viga"><input type="radio" name="artist" value="wigga.tatts" data-name="name.viga" data-piercer><span class="person__ring" aria-hidden="true"></span><span data-i18n="name.viga">Viga</span></label>
+            </div>
+            <p class="field__error" data-error="artist" data-i18n="book.err.artist" hidden>Pick an artist first.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend><b>2</b><span data-i18n="book.what">What is it?</span></legend>
+            <div class="choices">
+              <label class="pill"><input type="radio" name="kind" value="book.k.tattoo" checked><span data-i18n="book.k.tattoo">New tattoo</span></label>
+              <label class="pill"><input type="radio" name="kind" value="book.k.cover"><span data-i18n="book.k.cover">Cover-up</span></label>
+              <label class="pill"><input type="radio" name="kind" value="book.k.piercing"><span data-i18n="book.k.piercing">Piercing</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend><b>3</b><span data-i18n="book.where">Where on the body?</span></legend>
+            <div class="choices">
+              <label class="pill"><input type="radio" name="place" value="p.forearm"><span data-i18n="p.forearm">Forearm</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.upperarm"><span data-i18n="p.upperarm">Upper arm</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.hand"><span data-i18n="p.hand">Hand</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.leg"><span data-i18n="p.leg">Leg</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.back"><span data-i18n="p.back">Back</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.chest"><span data-i18n="p.chest">Chest</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.ribs"><span data-i18n="p.ribs">Ribs</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.neck"><span data-i18n="p.neck">Neck</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.ear"><span data-i18n="p.ear">Ear</span></label>
+              <label class="pill"><input type="radio" name="place" value="p.other"><span data-i18n="p.other">Somewhere else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-size-field>
+            <label class="legend" for="size"><b>4</b><span data-i18n="book.size">Rough size</span><output class="size__out" for="size" data-size-out>10 cm</output></label>
+            <input class="size" id="size" name="size" type="range" min="2" max="40" value="10" step="1">
+            <div class="ruler" aria-hidden="true"></div>
+          </div>
+
+          <div class="field">
+            <label class="legend" for="idea"><b>5</b><span data-i18n="book.idea">Your idea</span></label>
+            <textarea id="idea" name="idea" rows="4" maxlength="600" data-i18n-ph="book.idea.ph" placeholder="A moth with a crescent moon, fine line, black only"></textarea>
+          </div>
+        </form>
+
+        <aside class="ticket" aria-labelledby="ticket-title">
+          <div class="ticket__paper" data-ticket>
+            <img class="ticket__logo" src="assets/img/brand/logo-160.png" alt="" width="160" height="160">
+            <p id="ticket-title" class="ticket__head" data-i18n="ticket.head">Lucent · request slip</p>
+            <dl class="ticket__rows">
+              <div><dt data-i18n="ticket.to">To</dt><dd data-t="artist">—</dd></div>
+              <div><dt data-i18n="ticket.what">What</dt><dd data-t="kind">—</dd></div>
+              <div><dt data-i18n="ticket.where">Where</dt><dd data-t="place">—</dd></div>
+              <div><dt data-i18n="ticket.size">Size</dt><dd data-t="size">—</dd></div>
+            </dl>
+            <p class="ticket__idea" data-t="idea" data-i18n="ticket.empty">Your idea will appear here as you type.</p>
+            <p class="ticket__stamp" data-stamp aria-hidden="true" data-i18n="ticket.stamp">Ready</p>
+          </div>
+          <button class="btn btn--lime ticket__send" type="button" data-send><svg><use href="#i-ig"/></svg><span data-i18n="ticket.send">Copy and open Instagram</span></button>
+          <p class="ticket__note" data-send-note data-i18n="ticket.note">The message is copied for you. Paste it into the chat that opens.</p>
+        </aside>
       </div>
     </section>
 
     <!-- EVENTS -->
     <section class="events" id="events" aria-labelledby="events-title">
-      <header class="section-head">
+      <header class="section-head wrap">
         <h2 id="events-title" class="display" data-split data-i18n="events.title">Events</h2>
-        <p class="section-head__aside" data-reveal data-i18n="events.aside">Flash days, guest artists and evenings at the studio.</p>
+        <p class="section-head__aside" data-i18n="events.aside">Flash days, guest artists and evenings at the studio. Tear off a tab to keep the date.</p>
       </header>
-      <div class="flyers">
-        <!-- Placeholder events: replace with real dates -->
-        <article class="flyer scrap" data-place style="--r:-2deg">
-          <div class="torn" data-torn>
-            <p class="flyer__date note" data-i18n="events.soon">date soon</p>
-            <h3 class="flyer__title" data-i18n="events.e1">Flash day</h3>
-            <p data-i18n="events.e1d">A sheet of ready designs, walk-ins only, first come first served.</p>
-          </div>
-          <span class="tape tape--t"></span>
+      <div class="flyers wrap">
+        <article class="flyer" style="--r:-2.5deg">
+          <span class="flyer__pin" aria-hidden="true"></span>
+          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8 L70 44 L108 44 L77 66 L89 104 L60 81 L31 104 L43 66 L12 44 L50 44 Z"/><path d="M64 34 L50 64 H62 L56 88 L74 56 H62 Z" class="fill"/></svg>
+          <h3 class="flyer__title" data-i18n="events.e1">Flash day</h3>
+          <p data-i18n="events.e1d">A sheet of ready designs, walk-ins only, first come first served.</p>
+          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
         </article>
-        <article class="flyer flyer--ink scrap" data-place style="--r:1.5deg">
-          <div class="torn" data-torn>
-            <p class="flyer__date note" data-i18n="events.soon">date soon</p>
-            <h3 class="flyer__title" data-i18n="events.e2">Guest spot</h3>
-            <p data-i18n="events.e2d">A visiting artist works from our studio for a week.</p>
-          </div>
-          <span class="tape tape--t"></span>
+        <article class="flyer flyer--lime" style="--r:1.8deg">
+          <span class="flyer__pin" aria-hidden="true"></span>
+          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="40" width="84" height="58" rx="6"/><path d="M44 40 V28 a6 6 0 0 1 6 -6 h20 a6 6 0 0 1 6 6 V40"/><path d="M18 62 H102"/><rect x="52" y="56" width="16" height="12" rx="2" class="fill"/></svg>
+          <h3 class="flyer__title" data-i18n="events.e2">Guest spot</h3>
+          <p data-i18n="events.e2d">A visiting artist works from our studio for a week.</p>
+          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
         </article>
-        <article class="flyer scrap" data-place style="--r:-1deg">
-          <div class="torn" data-torn>
-            <p class="flyer__date note" data-i18n="events.soon">date soon</p>
-            <h3 class="flyer__title" data-i18n="events.e3">Open studio</h3>
-            <p data-i18n="events.e3d">Come in, see the space, look through portfolios and ask questions.</p>
-          </div>
-          <span class="tape tape--t"></span>
+        <article class="flyer" style="--r:-1deg">
+          <span class="flyer__pin" aria-hidden="true"></span>
+          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 108 V22 a6 6 0 0 1 6 -6 h48 a6 6 0 0 1 6 6 V108"/><path d="M18 108 H102"/><path d="M42 30 h36 v66 h-36 Z"/><circle cx="70" cy="64" r="4" class="fill"/></svg>
+          <h3 class="flyer__title" data-i18n="events.e3">Open studio</h3>
+          <p data-i18n="events.e3d">Come in, see the space, look through portfolios and ask questions.</p>
+          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
         </article>
       </div>
     </section>
 
-    <!-- JOURNAL / BLOG -->
+    <!-- JOURNAL -->
     <section class="journal" id="journal" aria-labelledby="journal-title">
-      <header class="section-head">
+      <header class="section-head wrap">
         <h2 id="journal-title" class="display" data-split data-i18n="journal.title">Journal</h2>
-        <p class="section-head__aside" data-reveal data-i18n="journal.aside">Notes from the studio: aftercare, preparation, new work.</p>
+        <p class="section-head__aside" data-i18n="journal.aside">Notes from the studio: aftercare, preparation, new work. Drag the strip to read on.</p>
       </header>
-      <div class="clippings">
-        <a class="clip scrap" href="#journal" data-place style="--r:1deg">
-          <div class="torn" data-torn>
-            <img src="assets/img/still-4.5.jpg" alt="" loading="lazy">
-            <h3 data-i18n="journal.p1">Your first tattoo: how to prepare</h3>
-            <p data-i18n="journal.p1d">Sleep, food, what to wear and what to bring.</p>
-          </div>
-        </a>
-        <a class="clip clip--text scrap" href="#journal" data-place style="--r:-2deg">
-          <div class="torn" data-torn>
-            <h3 data-i18n="journal.p2">Aftercare, day by day</h3>
-            <p data-i18n="journal.p2d">What the first two weeks look like and when to call us.</p>
-          </div>
-        </a>
-        <a class="clip scrap" href="#journal" data-place style="--r:2deg">
-          <div class="torn" data-torn>
-            <img src="assets/img/still-11.5.jpg" alt="" loading="lazy">
-            <h3 data-i18n="journal.p3">Choosing jewellery for a new piercing</h3>
-            <p data-i18n="journal.p3d">Titanium, gold and the right size for healing.</p>
-          </div>
-        </a>
+      <div class="strip" data-strip data-cursor="drag" tabindex="0" aria-label="Journal posts">
+        <article class="cut" style="--r:-1.5deg">
+          <img src="assets/img/still-4.5.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false">
+          <span class="cut__tag" data-i18n="journal.tag1">Before</span>
+          <h3 data-i18n="journal.p1">Your first tattoo: how to prepare</h3>
+          <p data-i18n="journal.p1d">Sleep, food, what to wear and what to bring.</p>
+          <p class="cut__soon" data-i18n="journal.soon">Coming soon</p>
+          <span class="tape tape--t"></span>
+        </article>
+        <article class="cut cut--paper" style="--r:1.2deg">
+          <span class="cut__tag" data-i18n="journal.tag2">After</span>
+          <h3 data-i18n="journal.p2">Aftercare, day by day</h3>
+          <p data-i18n="journal.p2d">What the first two weeks look like and when to call us.</p>
+          <svg class="cut__scribble"><use href="#i-scribble"/></svg>
+          <p class="cut__soon" data-i18n="journal.soon">Coming soon</p>
+        </article>
+        <article class="cut" style="--r:-.6deg">
+          <img src="assets/img/still-9.5.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false">
+          <span class="cut__tag" data-i18n="journal.tag3">Piercing</span>
+          <h3 data-i18n="journal.p3">Choosing jewellery for a new piercing</h3>
+          <p data-i18n="journal.p3d">Titanium, gold and the right size for healing.</p>
+          <p class="cut__soon" data-i18n="journal.soon">Coming soon</p>
+          <span class="tape tape--t"></span>
+        </article>
+        <article class="cut cut--photo" style="--r:2deg">
+          <img src="assets/img/still-2.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false">
+          <span class="cut__tag" data-i18n="journal.tag4">Studio</span>
+          <h3 data-i18n="journal.p4">New work from the studio</h3>
+          <p data-i18n="journal.p4d">Fresh pieces from all five artists, every month.</p>
+          <p class="cut__soon" data-i18n="journal.soon">Coming soon</p>
+        </article>
       </div>
     </section>
 
-    <!-- VISIT / BOOK -->
-    <section class="visit" id="visit" aria-labelledby="visit-title">
-      <h2 id="visit-title" class="display display--xl" data-split data-i18n="visit.title">Come by the studio</h2>
-      <div class="visit__grid">
-        <p class="lede" data-reveal data-i18n="visit.body">Write to us with your idea, the placement and a rough size. We reply within two working days.</p>
-        <dl class="visit__info" data-reveal>
-          <div><dt data-i18n="visit.address">Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Lucent+Tattoo+Studio+Sofia" target="_blank" rel="noopener" data-i18n="visit.street">51 Veslets St., Sofia</a></dd></div>
+    <!-- VISIT -->
+    <section class="visit wrap" id="visit" aria-labelledby="visit-title">
+      <div class="visit__text">
+        <h2 id="visit-title" class="display" data-split data-i18n="visit.title">Come by the studio</h2>
+        <p class="lede" data-i18n="visit.body">Write to us with your idea, the placement and a rough size. We reply within two working days.</p>
+        <dl class="visit__info">
+          <div><dt data-i18n="visit.address">Address</dt><dd data-i18n="visit.street">51 Veslets St., Sofia</dd></div>
           <div><dt data-i18n="visit.hours">Hours</dt><dd data-i18n="visit.tbd">to be added</dd></div>
-          <div><dt data-i18n="visit.artists">Instagram</dt><dd class="visit__igs">
+          <div><dt>Instagram</dt><dd class="visit__igs">
             <a href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener">@annetemma</a>
             <a href="https://www.instagram.com/strugarev.ink/" target="_blank" rel="noopener">@strugarev.ink</a>
             <a href="https://www.instagram.com/nikolay.genev/" target="_blank" rel="noopener">@nikolay.genev</a>
@@ -317,15 +518,32 @@
             <a href="https://www.instagram.com/wigga.tatts/" target="_blank" rel="noopener">@wigga.tatts</a>
           </dd></div>
         </dl>
+        <a class="btn btn--ink" href="https://maps.app.goo.gl/oLD7wNwQsBWTH1cw9" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span data-i18n="visit.directions">Get directions</span></a>
       </div>
-      <a class="stamp" href="#visit" data-reveal><span data-i18n="nav.book">Book a session</span></a>
+
+      <figure class="map" data-map>
+        <span class="tape map__tape" aria-hidden="true"></span>
+        <div class="map__frame">
+          <iframe class="map__iframe" data-map-iframe title="Lucent Tattoo Studio — Google Maps"
+            src="https://www.google.com/maps?q=Lucent+Tattoo+Studio,+ul.+Veslets+51,+Sofia&amp;ll=42.7054526,23.3250704&amp;z=17&amp;hl=en&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-lenis-prevent></iframe>
+        </div>
+        <figcaption class="map__cap">
+          <span class="hand" data-i18n="map.here">we are here</span>
+          <span class="map__addr" data-i18n="visit.street">51 Veslets St., Sofia</span>
+        </figcaption>
+        <svg class="map__arrow" aria-hidden="true"><use href="#i-hand-arrow"/></svg>
+      </figure>
     </section>
   </main>
 
   <footer class="foot">
-    <img class="foot__logo" src="assets/img/brand/logo.png" alt="Lucent Tattoo" width="640" height="641">
-    <span data-i18n="foot.line">Tattoo &amp; piercing studio</span>
-    <span>© <span data-year></span></span>
+    <a class="foot__word" href="#top" aria-label="Lucent, back to top" data-footword>Lucent</a>
+    <div class="foot__row wrap">
+      <span data-i18n="foot.line">Tattoo &amp; piercing studio</span>
+      <span data-i18n="visit.street">51 Veslets St., Sofia</span>
+      <span>© <span data-year></span></span>
+    </div>
   </footer>
 
   <div class="grain" aria-hidden="true"></div>
@@ -335,5 +553,8 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="js/firefly.js"></script>
 </body>
 </html>

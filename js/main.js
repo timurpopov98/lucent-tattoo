@@ -1,50 +1,14 @@
+// Shared by every page: language, nav, smooth scroll, cursor label, handwriting, heading reveals.
 (() => {
   const I18N = window.LUCENT_I18N;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGsap = typeof window.gsap !== "undefined";
-
-  /* ---------- torn paper edges ---------- */
-  // Seeded random so every scrap keeps the same tear between reloads.
-  function rand(seed) {
-    let s = seed % 2147483647 || 1;
-    return () => (s = (s * 16807) % 2147483647) / 2147483647;
-  }
-
-  function tearEdge(points, from, to, steps, jitter, r, axis) {
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const x = from[0] + (to[0] - from[0]) * t;
-      const y = from[1] + (to[1] - from[1]) * t;
-      const j = (r() - 0.5) * jitter;
-      points.push(axis === "x" ? [x + j, y] : [x, y + j]);
-    }
-  }
-
-  function tear(el, i) {
-    const r = rand(97 * (i + 3));
-    const big = el.dataset.torn === "hero";
-    const w = el.offsetWidth || 300, h = el.offsetHeight || 300;
-    const jx = (big ? 10 : 5) / w * 100;   // jitter in % of each side, ~5px
-    const jy = (big ? 14 : 5) / h * 100;
-    const p = [];
-    tearEdge(p, [jx / 2, jy / 2], [100 - jx / 2, jy / 2], Math.round(w / 14), jy, r, "y");
-    tearEdge(p, [100 - jx / 2, jy / 2], [100 - jx / 2, 100 - jy / 2], Math.round(h / 14), jx, r, "x");
-    tearEdge(p, [100 - jx / 2, 100 - jy / 2], [jx / 2, 100 - jy / 2], Math.round(w / (big ? 9 : 14)), jy * (big ? 1.6 : 1), r, "y");
-    tearEdge(p, [jx / 2, 100 - jy / 2], [jx / 2, jy / 2], Math.round(h / 14), jx, r, "x");
-    el.style.clipPath = `polygon(${p.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(",")})`;
-  }
-
-  const tornEls = [...document.querySelectorAll("[data-torn]")];
-  const tearAll = () => tornEls.forEach(tear);
-  tearAll();
-  let tearTimer;
-  window.addEventListener("resize", () => { clearTimeout(tearTimer); tearTimer = setTimeout(tearAll, 200); });
+  const listeners = [];   // other scripts subscribe to language changes
 
   /* ---------- headings split into words ---------- */
   function split(el) {
     const words = el.textContent.trim().split(/\s+/);
     el.innerHTML = words.map(w => `<span class="split-line"><span>${w}</span></span>`).join(" ");
-    return el.querySelectorAll(".split-line > span");
   }
 
   /* ---------- language ---------- */
@@ -53,91 +17,136 @@
     try { const v = localStorage.getItem(STORE_KEY); if (v && I18N[v]) return v; } catch (e) {}
     return (navigator.language || "").toLowerCase().startsWith("bg") ? "bg" : "en";
   }
+  let currentLang = readLang();
+  let writer = null;
+  const t = (key, vars) => {
+    let v = (I18N[currentLang] && I18N[currentLang][key]) ?? I18N.en[key] ?? key;
+    if (vars) Object.keys(vars).forEach(k => { v = v.replace(`{${k}}`, vars[k]); });
+    return v;
+  };
+
   function setLang(lang) {
+    currentLang = lang;
     const dict = I18N[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const v = dict[el.dataset.i18n];
       if (v != null) el.innerHTML = v;
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      const v = dict[el.dataset.i18nPh];
+      if (v != null) el.placeholder = v;
+    });
     document.querySelectorAll("[data-split]").forEach(split);
     document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    syncPauseLabel();
+    listeners.forEach(fn => fn(lang));
     if (writer) writer.refresh();
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
     if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  let writer = null;   // handwriting animation, set up once GSAP is ready
-  let currentLang = readLang();
+
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.lang === currentLang) return;
-    currentLang = b.dataset.lang;
     if (hasGsap && !reduced) {
-      // a quick paper flutter on the swapped copy
-      gsap.fromTo("main [data-i18n], main [data-split]", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, stagger: .004, ease: "power2.out" });
+      gsap.fromTo("main [data-i18n], main [data-split]", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, stagger: .003, ease: "power2.out" });
     }
-    setLang(currentLang);
+    setLang(b.dataset.lang);
   }));
-
-  /* ---------- hero video pause ---------- */
-  const video = document.querySelector(".hero__video");
-  const pauseBtn = document.querySelector("[data-pause]");
-  function syncPauseLabel() {
-    if (!pauseBtn || !video) return;
-    const span = pauseBtn.querySelector("span");
-    const key = video.paused ? "hero.play" : "hero.pause";
-    span.dataset.i18n = key;
-    span.innerHTML = I18N[currentLang][key];
-    pauseBtn.setAttribute("aria-pressed", String(video.paused));
-  }
-  if (pauseBtn && video) {
-    pauseBtn.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
-    video.addEventListener("play", syncPauseLabel);
-    video.addEventListener("pause", syncPauseLabel);
-    if (reduced) video.pause();
-  }
-
-  setLang(currentLang);
 
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- nav state ---------- */
+  /* ---------- nav and mobile menu ---------- */
   const nav = document.querySelector("[data-nav]");
+  const menu = document.querySelector("[data-menu]");
+  const toggle = document.querySelector("[data-menu-toggle]");
   let lastY = 0;
   function onScroll(y) {
+    if (!nav) return;
     nav.classList.toggle("is-scrolled", y > 40);
-    nav.classList.toggle("is-hidden", y > lastY && y > 400);
+    const menuOpen = toggle && toggle.getAttribute("aria-expanded") === "true";
+    nav.classList.toggle("is-hidden", !menuOpen && y > lastY + 2 && y > 500);
+    if (y < lastY - 2) nav.classList.remove("is-hidden");
     lastY = y;
   }
   window.addEventListener("scroll", () => onScroll(window.scrollY), { passive: true });
 
-  if (!hasGsap || reduced) return;
+  function setMenu(open) {
+    if (!menu || !toggle) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (window.Lucent && window.Lucent.lenis) open ? window.Lucent.lenis.stop() : window.Lucent.lenis.start();
+    if (open && hasGsap && !reduced) gsap.from(menu.querySelectorAll("nav a"), { yPercent: 60, opacity: 0, duration: .6, stagger: .05, ease: "expo.out" });
+  }
+  if (toggle) {
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  }
 
-  /* ---------- motion ---------- */
+  // highlight the section in view
+  const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  }
+
+  /* ---------- cursor label over things you can drag or turn ---------- */
+  const cursor = document.querySelector(".cursor");
+  if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const label = cursor.querySelector(".cursor__label");
+    let x = -100, y = -100, cx = x, cy = y, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * .25; cy += (y - cy) * .25;
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0;
+    };
+    window.addEventListener("pointermove", e => {
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
+      const target = e.target.closest && e.target.closest("[data-cursor]");
+      if (target && !e.target.closest("a, button, input, label")) {
+        label.textContent = t("cursor." + target.dataset.cursor);
+        cursor.classList.add("is-on");
+      } else cursor.classList.remove("is-on");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-on"));
+  }
+
+  window.Lucent = { t, lang: () => currentLang, onLang: fn => listeners.push(fn), reduced, lenis: null };
+
+  setLang(currentLang);
+
+  if (!hasGsap) return;
   gsap.registerPlugin(ScrollTrigger);
+  if (reduced) return;
 
-  let lenis = null;
+  /* ---------- smooth scroll ---------- */
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09 });
+    const lenis = new Lenis({ lerp: 0.1 });
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
+    window.Lucent.lenis = lenis;
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-      const target = document.querySelector(a.getAttribute("href"));
-      if (!target) return;
+      const id = a.getAttribute("href");
+      const target = id === "#top" ? 0 : document.querySelector(id);
+      if (target == null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: a.getAttribute("href") === "#top" ? 0 : -40 });
+      lenis.scrollTo(target, { offset: id === "#top" ? 0 : -70, duration: 1.3 });
+      history.replaceState(null, "", id);
     }));
   }
 
-  const rotOf = el => parseFloat(getComputedStyle(el).getPropertyValue("--r")) || 0;
-
-  // Handwritten notes write themselves letter by letter when they come into view.
+  /* ---------- handwriting writes itself, letter by letter ---------- */
   writer = (() => {
     const esc = c => c.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     const isHand = el => getComputedStyle(el).fontFamily.includes("Permanent Marker");
-    function split(el) {
+    function prep(el) {
       const text = el.textContent;
       el.setAttribute("aria-label", text.trim());
       el.innerHTML = text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part :
@@ -146,21 +155,21 @@
     }
     function write(el) {
       gsap.to(el.querySelectorAll(".ch"), {
-        opacity: 1, clipPath: "inset(-30% 0% -30% 0)", duration: .22, ease: "power1.inOut",
-        stagger: .045, delay: el.closest(".hero") ? 1.3 : el.closest(".dossier") ? .9 : .1
+        opacity: 1, clipPath: "inset(-30% 0% -30% 0)", duration: .2, ease: "power1.inOut", stagger: .04,
+        delay: el.closest(".hero") ? 1.4 : el.closest(".dossier") ? .9 : .1
       });
     }
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       write(e.target);
-    }), { threshold: .6 });
+    }), { threshold: .5 });
     return {
       refresh() {
         document.querySelectorAll("[data-i18n], [data-write]").forEach(el => {
-          if (!isHand(el)) return;
+          if (el.querySelector("[data-i18n]") || el.closest("[data-marquee]") || !isHand(el)) return;
           io.unobserve(el);
-          split(el);
+          prep(el);
           io.observe(el);
         });
       }
@@ -168,102 +177,15 @@
   })();
   writer.refresh();
 
-  window.Lucent = { lenis, rotOf };
-  gsap.from(".nav", { opacity: 0, y: -12, duration: .9, delay: .3, ease: "expo.out", clearProps: "transform,opacity" });
-
-  // 1. Page-load: the film is laid onto the paper, then the name is set in ink.
-  if (document.querySelector(".hero")) {
-  const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-  intro
-    .from(".hero__frame", { opacity: 0, scale: 1.08, rotation: 4, y: -30, duration: 1.4 })
-    .from(".hero__frame .tape", { opacity: 0, scale: 1.4, duration: .5, stagger: .12, ease: "back.out(2)" }, "-=0.7")
-    .from(".hero__letters span", { yPercent: 110, duration: 1.2, stagger: .06 }, "-=1.0")
-    .from(".hero__sub, .hero__pause", { opacity: 0, y: 14, duration: .8 }, "-=0.7")
-    .from(".hero__note", { opacity: 0, x: -10, rotation: -10, duration: .8 }, "-=0.6")
-    .from(".hero__badge", { opacity: 0, scale: 1.5, rotation: -60, duration: .9, ease: "back.out(1.8)" }, "-=0.5");
-
-  // Hero leaves: film sinks back, letters drift apart.
-  gsap.to(".hero__frame", { yPercent: 8, scale: .96, rotation: -2.5, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".hero__badge", { rotation: 40, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".hero__letters span", { yPercent: i => -20 - i * 12, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "20% top", end: "bottom top", scrub: true } });
-  }
-
-  // 2. Headings rise word by word.
-  document.querySelectorAll("[data-split]").forEach(el => {
+  /* ---------- headings rise word by word ---------- */
+  const riseHeadings = () => document.querySelectorAll("[data-split]").forEach(el => {
     gsap.from(el.querySelectorAll(".split-line > span"), {
-      yPercent: 105, duration: 1.1, ease: "expo.out", stagger: .07,
-      scrollTrigger: { trigger: el, start: "top 85%" }
+      yPercent: 105, duration: 1.05, ease: "expo.out", stagger: .06,
+      scrollTrigger: { trigger: el, start: "top 88%", once: true }
     });
   });
+  riseHeadings();
 
-  // 3. Body copy fades up.
-  gsap.utils.toArray("[data-reveal]").forEach(el => {
-    gsap.from(el, { opacity: 0, y: 28, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
-  });
-
-  // 4. Paper scraps are dropped onto the table and pressed flat.
-  gsap.utils.toArray("[data-place]").forEach((el, i) => {
-    const r = rotOf(el);
-    const parallax = el.hasAttribute("data-speed");
-    gsap.set(el, { rotation: r });
-    gsap.from(el, {
-      opacity: 0, scale: 1.12, y: -50, rotation: r + (i % 2 ? 9 : -9),
-      duration: 1.1, ease: "back.out(1.4)",
-      scrollTrigger: { trigger: el, start: "top 90%" },
-      onComplete: () => { if (!parallax) gsap.set(el, { clearProps: "transform" }); }
-    });
-    if (parallax) {
-      gsap.to(el, { yPercent: parseFloat(el.dataset.speed) * 100, ease: "none",
-        scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
-    }
-  });
-
-  // 5. Ink lines draw themselves as you scroll.
-  gsap.utils.toArray("[data-draw]").forEach(path => {
-    const len = path.getTotalLength();
-    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-    gsap.to(path, { strokeDashoffset: 0, ease: "none",
-      scrollTrigger: { trigger: path.closest("section, .collage"), start: "top 75%", end: "center 40%", scrub: 1 } });
-  });
-
-  // 6. Tape marquee, nudged by scroll speed.
-  const track = document.querySelector("[data-marquee]");
-  if (track) {
-    const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });
-    if (lenis) lenis.on("scroll", ({ velocity }) => {
-      gsap.to(loop, { timeScale: 1 + Math.min(Math.abs(velocity) / 6, 4), duration: .3, overwrite: true });
-      gsap.to(loop, { timeScale: 1, duration: 1.2, delay: .3, overwrite: false });
-    });
-  }
-
-  // 7. Artists: on wide screens the board slides sideways while the section is pinned.
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 961px)", () => {
-    const board = document.querySelector("[data-board]");
-    if (!board) return;
-    const cards = gsap.utils.toArray("[data-card]");
-    const distance = () => Math.max(0, board.scrollWidth - window.innerWidth);
-    const slide = gsap.to(board, { x: () => -distance(), ease: "none",
-      scrollTrigger: { trigger: ".artists__pin", start: "top top", end: () => "+=" + distance(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    cards.forEach((card, i) => {
-      gsap.from(card, { opacity: 0, y: -60, rotation: rotOf(card) + (i % 2 ? 10 : -10), scale: 1.1, duration: 1, ease: "back.out(1.5)",
-        scrollTrigger: { trigger: card, containerAnimation: slide, start: "left 95%" },
-        onComplete: () => gsap.set(card, { clearProps: "transform,opacity" }) });
-    });
-  });
-  mm.add("(max-width: 960px)", () => {
-    gsap.utils.toArray("[data-card]").forEach(card => {
-      gsap.from(card, { opacity: 0, y: 40, duration: .9, ease: "power3.out",
-        scrollTrigger: { trigger: ".board", start: "top 85%" }, onComplete: () => gsap.set(card, { clearProps: "transform,opacity" }) });
-    });
-  });
-
-  // 8. The stamp presses down.
-  if (document.querySelector(".stamp")) gsap.from(".stamp", { scale: 1.6, opacity: 0, rotation: -40, duration: .7, ease: "back.out(2.2)",
-    scrollTrigger: { trigger: ".visit", start: "top 60%" }, onComplete: () => gsap.set(".stamp", { clearProps: "transform" }) });
-
-  window.addEventListener("load", () => { tearAll(); ScrollTrigger.refresh(); });
+  if (nav) gsap.from(nav, { opacity: 0, y: -12, duration: .9, delay: .2, ease: "expo.out", clearProps: "transform,opacity" });
+  window.addEventListener("load", () => ScrollTrigger.refresh());
 })();
