@@ -186,91 +186,107 @@
         <p class="filter__count" data-filter-count aria-live="polite"></p>
       </div>
 
-      <ul class="roster" data-roster>
-        <li class="pcard" data-styles="graphic detailed fineline" style="--r:-4deg;--c:#a9dcc4">
-          <div class="pcard__flip">
-            <div class="pcard__front" data-tilt data-cursor="turn">
-              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" loading="lazy" draggable="false"></div>
-              <p class="pcard__name hand" data-depth="40" data-i18n="name.anna">Anna</p>
-              <span class="tape tape--t"></span>
+      <ul class="folders wrap" data-roster>
+        <li class="fcard" data-styles="graphic detailed fineline" style="--r:-3deg">
+          <a class="fcard__link" href="artists/anna.html" data-cursor="open">
+            <div class="afolder" style="--ar:640 / 528;--front:15%">
+              <img class="afolder__back" src="assets/img/board/folder_green.webp" alt="" draggable="false">
+              <div class="afolder__works" aria-hidden="true">
+              <img class="work" src="assets/img/works/anna/01.jpg" alt="" width="440" height="560" loading="lazy" draggable="false">
+              <img class="work" src="assets/img/works/anna/02.jpg" alt="" width="440" height="560" loading="lazy" draggable="false">
+              <img class="work" src="assets/img/works/anna/03.jpg" alt="" width="440" height="560" loading="lazy" draggable="false">
+              <span class="work work--sheet"><span class="hand" data-i18n="s.graphic">Graphic</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.detailed">Detailed tattoo</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.fineline">Fine line</span></span>
+              </div>
+              <img class="afolder__front" src="assets/img/board/folder_green.webp" alt="" draggable="false">
+              <figure class="afolder__photo"><img src="assets/img/artists/anna.jpg" alt="" width="720" height="900" loading="lazy" draggable="false"><span class="afolder__clip" aria-hidden="true"></span></figure>
+              <p class="afolder__label"><span class="afolder__name" data-i18n="name.anna">Anna</span><span class="afolder__role" data-i18n="role.tattoo">Tattoo artist</span></p>
             </div>
-            <div class="pcard__back">
-              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
-              <h3 class="pcard__title" data-i18n="name.anna">Anna</h3>
-              <ul class="pcard__styles"><li data-i18n="s.graphic">Graphic</li><li data-i18n="s.detailed">Detailed tattoo</li><li data-i18n="s.fineline">Fine line</li></ul>
-              <a class="pcard__ig" href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@annetemma</a>
-              <a class="btn btn--ink pcard__open" href="artists/anna.html"><span data-i18n="artists.open">Open profile</span><svg><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+            <span class="fcard__go"><span data-i18n="artists.open">Open profile</span><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <ul class="fcard__styles"><li data-i18n="s.graphic">Graphic</li><li data-i18n="s.detailed">Detailed tattoo</li><li data-i18n="s.fineline">Fine line</li></ul>
+          <a class="fcard__ig" href="https://www.instagram.com/annetemma/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@annetemma</a>
         </li>
-        <li class="pcard" data-styles="neotrad newschool ornamental" style="--r:3deg;--c:#f6c9a8">
-          <div class="pcard__flip">
-            <div class="pcard__front" data-tilt data-cursor="turn">
-              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/boris.jpg" alt="Boris" width="720" height="900" loading="lazy" draggable="false"></div>
-              <p class="pcard__name hand" data-depth="40" data-i18n="name.boris">Boris</p>
-              <span class="tape tape--t"></span>
+        <li class="fcard" data-styles="neotrad newschool ornamental" style="--r:2.5deg">
+          <div class="fcard__link">
+            <div class="afolder" style="--ar:640 / 533;--front:17.5%">
+              <img class="afolder__back" src="assets/img/board/folder_blue.webp" alt="" draggable="false">
+              <div class="afolder__works" aria-hidden="true">
+              <span class="work work--sheet"><span class="hand" data-i18n="s.neotrad">Neo traditional</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.newschool">New school</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.ornamental">Ornamental</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              </div>
+              <img class="afolder__front" src="assets/img/board/folder_blue.webp" alt="" draggable="false">
+              <figure class="afolder__photo"><img src="assets/img/artists/boris.jpg" alt="" width="720" height="900" loading="lazy" draggable="false"><span class="afolder__clip" aria-hidden="true"></span></figure>
+              <p class="afolder__label"><span class="afolder__name" data-i18n="name.boris">Boris</span><span class="afolder__role" data-i18n="role.tattoo">Tattoo artist</span></p>
             </div>
-            <div class="pcard__back">
-              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
-              <h3 class="pcard__title" data-i18n="name.boris">Boris</h3>
-              <ul class="pcard__styles"><li data-i18n="s.neotrad">Neo traditional</li><li data-i18n="s.newschool">New school</li><li data-i18n="s.ornamental">Ornamental</li></ul>
-              <a class="pcard__ig" href="https://www.instagram.com/strugarev.ink/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@strugarev.ink</a>
-              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
-            </div>
+            <span class="fcard__go fcard__go--soon" data-i18n="artists.soon">Full profile coming soon</span>
           </div>
-          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+          <ul class="fcard__styles"><li data-i18n="s.neotrad">Neo traditional</li><li data-i18n="s.newschool">New school</li><li data-i18n="s.ornamental">Ornamental</li></ul>
+          <a class="fcard__ig" href="https://www.instagram.com/strugarev.ink/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@strugarev.ink</a>
         </li>
-        <li class="pcard" data-styles="bgreal surreal" style="--r:-2deg;--c:#cfcfc9">
-          <div class="pcard__flip">
-            <div class="pcard__front" data-tilt data-cursor="turn">
-              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/nikolay.jpg" alt="Nikolay" width="720" height="900" loading="lazy" draggable="false"></div>
-              <p class="pcard__name hand" data-depth="40" data-i18n="name.nikolay">Nikolay</p>
-              <span class="tape tape--t"></span>
+        <li class="fcard" data-styles="bgreal surreal" style="--r:-1.5deg">
+          <div class="fcard__link">
+            <div class="afolder" style="--ar:640 / 488;--front:13.5%">
+              <img class="afolder__back" src="assets/img/board/folder_sky.webp" alt="" draggable="false">
+              <div class="afolder__works" aria-hidden="true">
+              <span class="work work--sheet"><span class="hand" data-i18n="s.bgreal">Black &amp; grey realism</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.surreal">Surrealism &amp; horror</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              </div>
+              <img class="afolder__front" src="assets/img/board/folder_sky.webp" alt="" draggable="false">
+              <figure class="afolder__photo"><img src="assets/img/artists/nikolay.jpg" alt="" width="720" height="900" loading="lazy" draggable="false"><span class="afolder__clip" aria-hidden="true"></span></figure>
+              <p class="afolder__label"><span class="afolder__name" data-i18n="name.nikolay">Nikolay</span><span class="afolder__role" data-i18n="role.tattoo">Tattoo artist</span></p>
             </div>
-            <div class="pcard__back">
-              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
-              <h3 class="pcard__title" data-i18n="name.nikolay">Nikolay</h3>
-              <ul class="pcard__styles"><li data-i18n="s.bgreal">Black &amp; grey realism</li><li data-i18n="s.surreal">Surrealism &amp; horror</li></ul>
-              <a class="pcard__ig" href="https://www.instagram.com/nikolay.genev/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@nikolay.genev</a>
-              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
-            </div>
+            <span class="fcard__go fcard__go--soon" data-i18n="artists.soon">Full profile coming soon</span>
           </div>
-          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+          <ul class="fcard__styles"><li data-i18n="s.bgreal">Black &amp; grey realism</li><li data-i18n="s.surreal">Surrealism &amp; horror</li></ul>
+          <a class="fcard__ig" href="https://www.instagram.com/nikolay.genev/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@nikolay.genev</a>
         </li>
-        <li class="pcard" data-styles="anime traditional neotrad" style="--r:5deg;--c:#f4b8cf">
-          <div class="pcard__flip">
-            <div class="pcard__front" data-tilt data-cursor="turn">
-              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/daria.jpg" alt="Daria" width="720" height="900" loading="lazy" draggable="false"></div>
-              <p class="pcard__name hand" data-depth="40" data-i18n="name.daria">Daria</p>
-              <span class="tape tape--t"></span>
+        <li class="fcard" data-styles="anime traditional neotrad" style="--r:3deg">
+          <div class="fcard__link">
+            <div class="afolder" style="--ar:640 / 562;--front:21%">
+              <img class="afolder__back" src="assets/img/board/folder_horses.webp" alt="" draggable="false">
+              <div class="afolder__works" aria-hidden="true">
+              <span class="work work--sheet"><span class="hand" data-i18n="s.anime">Anime</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.traditional">Traditional</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.neotrad">Neo traditional</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              </div>
+              <img class="afolder__front" src="assets/img/board/folder_horses.webp" alt="" draggable="false">
+              <figure class="afolder__photo"><img src="assets/img/artists/daria.jpg" alt="" width="720" height="900" loading="lazy" draggable="false"><span class="afolder__clip" aria-hidden="true"></span></figure>
+              <p class="afolder__label"><span class="afolder__name" data-i18n="name.daria">Daria</span><span class="afolder__role" data-i18n="role.tattoo">Tattoo artist</span></p>
             </div>
-            <div class="pcard__back">
-              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
-              <h3 class="pcard__title" data-i18n="name.daria">Daria</h3>
-              <ul class="pcard__styles"><li data-i18n="s.anime">Anime</li><li data-i18n="s.traditional">Traditional</li><li data-i18n="s.neotrad">Neo traditional</li></ul>
-              <a class="pcard__ig" href="https://www.instagram.com/candyink.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@candyink.tattoo</a>
-              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
-            </div>
+            <span class="fcard__go fcard__go--soon" data-i18n="artists.soon">Full profile coming soon</span>
           </div>
-          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+          <ul class="fcard__styles"><li data-i18n="s.anime">Anime</li><li data-i18n="s.traditional">Traditional</li><li data-i18n="s.neotrad">Neo traditional</li></ul>
+          <a class="fcard__ig" href="https://www.instagram.com/candyink.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@candyink.tattoo</a>
         </li>
-        <li class="pcard" data-styles="bg japanese" style="--r:-5deg;--c:#f29a8e">
-          <div class="pcard__flip">
-            <div class="pcard__front" data-tilt data-cursor="turn">
-              <div class="pcard__photo" data-depth="18"><img src="assets/img/artists/sasha.jpg" alt="Sasha" width="720" height="900" loading="lazy" draggable="false"></div>
-              <p class="pcard__name hand" data-depth="40" data-i18n="name.sasha">Sasha</p>
-              <span class="tape tape--t"></span>
+        <li class="fcard" data-styles="bg japanese" style="--r:-2.5deg">
+          <div class="fcard__link">
+            <div class="afolder" style="--ar:640 / 541;--front:21%">
+              <img class="afolder__back" src="assets/img/board/folder_red.webp" alt="" draggable="false">
+              <div class="afolder__works" aria-hidden="true">
+              <span class="work work--sheet"><span class="hand" data-i18n="s.bg">Black &amp; grey</span></span>
+              <span class="work work--sheet"><span class="hand" data-i18n="s.japanese">Japanese traditional</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              <span class="work work--sheet work--soon"><span class="hand" data-i18n="works.soon">works soon</span></span>
+              </div>
+              <img class="afolder__front" src="assets/img/board/folder_red.webp" alt="" draggable="false">
+              <figure class="afolder__photo"><img src="assets/img/artists/sasha.jpg" alt="" width="720" height="900" loading="lazy" draggable="false"><span class="afolder__clip" aria-hidden="true"></span></figure>
+              <p class="afolder__label"><span class="afolder__name" data-i18n="name.sasha">Sasha</span><span class="afolder__role" data-i18n="role.tattoo">Tattoo artist</span></p>
             </div>
-            <div class="pcard__back">
-              <p class="pcard__role" data-i18n="role.tattoo">Tattoo artist</p>
-              <h3 class="pcard__title" data-i18n="name.sasha">Sasha</h3>
-              <ul class="pcard__styles"><li data-i18n="s.bg">Black &amp; grey</li><li data-i18n="s.japanese">Japanese traditional</li></ul>
-              <a class="pcard__ig" href="https://www.instagram.com/vlaykov.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@vlaykov.tattoo</a>
-              <p class="pcard__soon" data-i18n="artists.soon">Full profile coming soon</p>
-            </div>
+            <span class="fcard__go fcard__go--soon" data-i18n="artists.soon">Full profile coming soon</span>
           </div>
-          <button class="pcard__turn" type="button" aria-pressed="false" data-turn><svg><use href="#i-turn"/></svg><span data-i18n="artists.turn">Turn over</span></button>
+          <ul class="fcard__styles"><li data-i18n="s.bg">Black &amp; grey</li><li data-i18n="s.japanese">Japanese traditional</li></ul>
+          <a class="fcard__ig" href="https://www.instagram.com/vlaykov.tattoo/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@vlaykov.tattoo</a>
         </li>
       </ul>
     </section>

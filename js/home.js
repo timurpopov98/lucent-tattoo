@@ -248,37 +248,23 @@
     });
   }
 
-  /* ---------- artists: filter, tilt, turn over ---------- */
-  const cards = [...document.querySelectorAll(".pcard")];
+  /* ---------- artists: folders that fan their works out, plus the style filter ---------- */
+  const cards = [...document.querySelectorAll(".fcard")];
+  const touchOnly = window.matchMedia("(hover: none)").matches;
   cards.forEach(card => {
-    const front = card.querySelector(".pcard__front");
-    const back = card.querySelector(".pcard__back");
-    const btn = card.querySelector("[data-turn]");
-    back.inert = true;
-    const turn = () => {
-      const on = !card.classList.contains("is-turned");
-      card.classList.toggle("is-turned", on);
-      btn.setAttribute("aria-pressed", String(on));
-      back.inert = !on;
-      front.inert = on;
-    };
-    btn.addEventListener("click", turn);
-    front.addEventListener("click", turn);
-    if (anim && window.matchMedia("(hover: hover)").matches) {
-      front.addEventListener("pointermove", e => {
-        const r = front.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        front.classList.add("is-tilting");
-        front.style.setProperty("--ry", `${(px * 16).toFixed(2)}deg`);
-        front.style.setProperty("--rx", `${(-py * 16).toFixed(2)}deg`);
-      });
-      front.addEventListener("pointerleave", () => {
-        front.classList.remove("is-tilting");
-        front.style.setProperty("--ry", "0deg");
-        front.style.setProperty("--rx", "0deg");
-      });
-    }
+    const works = [...card.querySelectorAll(".work")];
+    works.forEach((w, i) => { w.style.setProperty("--i", i); w.style.setProperty("--n", works.length); });
+    // on a phone the first tap opens the folder, the second follows the link
+    const link = card.querySelector("a.fcard__link, div.fcard__link");
+    link.addEventListener("click", e => {
+      if (!touchOnly) return;
+      if (!card.classList.contains("is-open")) {
+        e.preventDefault();
+        cards.forEach(c => c.classList.toggle("is-open", c === card));
+      }
+    });
   });
+  if (touchOnly) document.addEventListener("click", e => { if (!e.target.closest(".fcard")) cards.forEach(c => c.classList.remove("is-open")); });
 
   const filter = document.querySelector("[data-filter]");
   const countEl = document.querySelector("[data-filter-count]");
@@ -316,9 +302,9 @@
   }
 
   if (anim) {
-    gsap.from(".pcard", {
-      opacity: 0, y: -90, rotation: i => (i % 2 ? 14 : -14), duration: 1, stagger: .08, ease: "back.out(1.4)",
-      clearProps: "transform,opacity", scrollTrigger: { trigger: ".roster", start: "top 82%", once: true }
+    gsap.from(".fcard", {
+      opacity: 0, y: 80, rotation: i => (i % 2 ? 8 : -8), duration: 1, stagger: .08, ease: "back.out(1.4)",
+      clearProps: "transform,opacity", scrollTrigger: { trigger: ".folders", start: "top 82%", once: true }
     });
   }
 
