@@ -401,31 +401,60 @@
 
     <!-- EVENTS -->
     <section class="events" id="events" aria-labelledby="events-title">
+      <div class="events__sky" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <header class="section-head wrap">
         <h2 id="events-title" class="display" data-split data-i18n="events.title">Events</h2>
-        <p class="section-head__aside" data-i18n="events.aside">Flash days, guest artists and evenings at the studio. Tear off a tab to keep the date.</p>
+        <p class="section-head__aside" data-i18n="events.aside">Flash days and evenings at the studio, hung out to dry. Pull a card and let it swing.</p>
       </header>
-      <div class="flyers wrap">
-        <article class="flyer" style="--r:-2.5deg">
-          <span class="flyer__pin" aria-hidden="true"></span>
-          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8 L70 44 L108 44 L77 66 L89 104 L60 81 L31 104 L43 66 L12 44 L50 44 Z"/><path d="M64 34 L50 64 H62 L56 88 L74 56 H62 Z" class="fill"/></svg>
-          <h3 class="flyer__title" data-i18n="events.e1">Flash day</h3>
-          <p data-i18n="events.e1d">A sheet of ready designs, walk-ins only, first come first served.</p>
-          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
+      <div class="line" data-line>
+        <svg class="line__ropes" data-ropes aria-hidden="true"></svg>
+        <figure class="hang hang--photo" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <img src="assets/img/still-4.5.jpg" alt="Tattooing at a flash day" width="900" height="900" draggable="false" loading="lazy">
+          <figcaption class="hand" data-i18n="events.e1">Flash day</figcaption>
+        </figure>
+        <article class="hang hang--poster" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <p class="poster__kicker">Lucent · Sofia</p>
+          <h3 class="poster__title" data-i18n="events.e1">Flash day</h3>
+          <p class="poster__text" data-i18n="events.e1d">A sheet of ready designs, walk-ins only, first come first served.</p>
+          <p class="poster__stamp" data-i18n="ev.walkins">walk-ins only</p>
+          <img class="poster__star" src="assets/img/board/star_red.webp" alt="" draggable="false">
         </article>
-        <article class="flyer flyer--lime" style="--r:1.8deg">
-          <span class="flyer__pin" aria-hidden="true"></span>
-          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="40" width="84" height="58" rx="6"/><path d="M44 40 V28 a6 6 0 0 1 6 -6 h20 a6 6 0 0 1 6 6 V40"/><path d="M18 62 H102"/><rect x="52" y="56" width="16" height="12" rx="2" class="fill"/></svg>
-          <h3 class="flyer__title" data-i18n="events.e2">Guest spot</h3>
-          <p data-i18n="events.e2d">A visiting artist works from our studio for a week.</p>
-          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
+        <figure class="hang hang--photo" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <img src="assets/img/works/anna/01.jpg" alt="A finished flash tattoo" width="900" height="900" draggable="false" loading="lazy">
+          <figcaption class="hand" data-i18n="ev.sheet">Flash sheet</figcaption>
+        </figure>
+        <article class="hang hang--receipt" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <p class="rc__head">LUCENT TATTOO</p>
+          <h3 class="rc__title" data-i18n="events.e3">Open studio</h3>
+          <p class="rc__rule">- - - - - - - - - - - - - -</p>
+          <dl class="rc__list">
+            <div><dt data-i18n="ev.r1">portfolios</dt><dd data-i18n="ev.free">free</dd></div>
+            <div><dt data-i18n="ev.r2">coffee</dt><dd data-i18n="ev.free">free</dd></div>
+            <div><dt data-i18n="ev.r3">questions</dt><dd data-i18n="ev.free">free</dd></div>
+          </dl>
+          <p class="rc__rule">- - - - - - - - - - - - - -</p>
+          <p class="rc__foot" data-i18n="visit.street">51 Veslets St., Sofia</p>
+          <span class="rc__bars" aria-hidden="true"></span>
         </article>
-        <article class="flyer" style="--r:-1deg">
-          <span class="flyer__pin" aria-hidden="true"></span>
-          <svg class="flyer__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 108 V22 a6 6 0 0 1 6 -6 h48 a6 6 0 0 1 6 6 V108"/><path d="M18 108 H102"/><path d="M42 30 h36 v66 h-36 Z"/><circle cx="70" cy="64" r="4" class="fill"/></svg>
-          <h3 class="flyer__title" data-i18n="events.e3">Open studio</h3>
-          <p data-i18n="events.e3d">Come in, see the space, look through portfolios and ask questions.</p>
-          <div class="tabs" data-tabs><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button><button type="button" data-i18n="events.soon">date soon</button></div>
+        <figure class="hang hang--photo" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <img src="assets/img/still-9.5.jpg" alt="Inside the studio during an open day" width="900" height="900" draggable="false" loading="lazy">
+          <figcaption class="hand" data-i18n="events.e3">Open studio</figcaption>
+        </figure>
+        <figure class="hang hang--photo" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <img src="assets/img/works/anna/02.jpg" alt="A tattoo made at a studio evening" width="900" height="900" draggable="false" loading="lazy">
+          <figcaption class="hand" data-i18n="ev.night">Studio evening</figcaption>
+        </figure>
+        <article class="hang hang--tag" data-hang>
+          <span class="peg" aria-hidden="true"></span>
+          <span class="hang__hole" aria-hidden="true"></span>
+          <p class="hand" data-i18n="ev.next">Next one soon</p>
+          <p class="tag__small" data-i18n="events.soon">date soon</p>
         </article>
       </div>
     </section>

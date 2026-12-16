@@ -127,7 +127,9 @@ window.LUCENT_I18N = {
     "msg.idea": "Idea",
 
     "events.title": "Events",
-    "events.aside": "Flash days, guest artists and evenings at the studio. Tear off a tab to keep the date.",
+    "events.aside": "Flash days and evenings at the studio, hung out to dry. Pull a card and let it swing.",
+    "ev.walkins": "walk-ins only", "ev.sheet": "Flash sheet", "ev.night": "Studio evening", "ev.next": "Next one soon",
+    "ev.r1": "portfolios", "ev.r2": "coffee", "ev.r3": "questions", "ev.free": "free",
     "events.soon": "date soon",
     "events.e1": "Flash day",
     "events.e1d": "A sheet of ready designs, walk-ins only, first come first served.",
@@ -322,7 +324,9 @@ window.LUCENT_I18N = {
     "msg.idea": "Идея",
 
     "events.title": "Събития",
-    "events.aside": "Флаш дни, гост артисти и вечери в студиото. Откъсни лентичка, за да запазиш датата.",
+    "events.aside": "Флаш дни и вечери в студиото, простряни да съхнат. Дръпни картичка и я пусни да се люлее.",
+    "ev.walkins": "без записване", "ev.sheet": "Флаш лист", "ev.night": "Вечер в студиото", "ev.next": "Следващото скоро",
+    "ev.r1": "портфолиа", "ev.r2": "кафе", "ev.r3": "въпроси", "ev.free": "безплатно",
     "events.soon": "датата предстои",
     "events.e1": "Флаш ден",
     "events.e1d": "Лист с готови дизайни, без записване, по реда на идване.",

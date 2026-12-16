@@ -1,5 +1,5 @@
 // Home page: the magnetic board you can rearrange,
-// the artist cards, the ear map, the request slip, tear-off flyers, the journal strip, the map.
+// the artist cards, the ear map, the request slip, the washing line of events, the journal strip, the map.
 (() => {
   const L = window.Lucent;
   const t = L.t;
@@ -332,8 +332,6 @@
     // the request slip slides out of the printer
     gsap.from(".ticket__paper", { yPercent: -18, clipPath: "inset(0 0 100% 0)", duration: 1.4, ease: "power3.out",
       scrollTrigger: { trigger: ".book__grid", start: "top 70%", once: true } });
-    gsap.from(".flyer", { opacity: 0, y: -120, rotation: i => (i % 2 ? 12 : -12), duration: 1, stagger: .12, ease: "back.out(1.4)",
-      clearProps: "transform,opacity", scrollTrigger: { trigger: ".flyers", start: "top 80%", once: true } });
     // the tape strip slaps down across the page
     gsap.from(".tape-strip", { scaleX: 0, transformOrigin: "0% 50%", duration: 1.1, ease: "expo.out",
       scrollTrigger: { trigger: ".tape-strip", start: "top 92%", once: true } });
@@ -455,25 +453,160 @@
     });
   }
 
-  /* ---------- tear-off flyer tabs ---------- */
-  document.querySelectorAll("[data-tabs]").forEach(group => {
-    const tabs = [...group.querySelectorAll("button")];
-    tabs.forEach(tab => tab.addEventListener("click", () => {
-      if (tab.classList.contains("is-torn")) return;
-      const finish = () => {
-        tab.classList.add("is-torn");
-        if (hasGsap) gsap.set(tab, { clearProps: "all" });
-        if (tabs.every(x => x.classList.contains("is-torn"))) {
-          setTimeout(() => {
-            tabs.forEach(x => x.classList.remove("is-torn"));
-            if (anim) gsap.from(tabs, { opacity: 0, y: -10, duration: .4, stagger: .05, clearProps: "all" });
-          }, 900);
+  /* ---------- the washing line ----------
+     Cards hang from clothespins on sagging ropes. Brush past one and it swings;
+     grab one to slide it along the rope or pull it down, let go and it bounces back. */
+  const line = document.querySelector("[data-line]");
+  const ropesSvg = document.querySelector("[data-ropes]");
+  if (line && ropesSvg) {
+    const NS = "http://www.w3.org/2000/svg";
+    const cards = [...line.querySelectorAll("[data-hang]")].map((el, i) => ({ el, i, x: 0, homeX: 0, pull: 0, vp: 0, th: 0, w: 0, rope: 0, phase: Math.random() * 6 }));
+    let ropes = [], W = 0, running = false, visibleNow = false, grabbed = null, last = performance.now(), clock = 0;
+    const OVER = 60;   // ropes run past the screen edges
+
+    function layout() {
+      W = line.clientWidth;
+      const per = W >= 1100 ? 4 : W >= 700 ? 3 : 2;
+      const rows = Math.ceil(cards.length / per);
+      cards.forEach(c => { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; });
+      const gap = W < 700 ? 60 : 90;
+      const sag = Math.min(70, W * .045);
+      ropes = [];
+      ropesSvg.innerHTML = "";
+      let y = 40;
+      for (let r = 0; r < rows; r++) {
+        const y0 = y;
+        y += Math.max(...cards.slice(r * per, r * per + per).map(c => c.h)) + sag + gap;
+        const rope = { y0, sag, cards: [] };
+        rope.base = x => { const t = (x + OVER) / (W + 2 * OVER); return y0 + 4 * sag * t * (1 - t); };
+        rope.path = document.createElementNS(NS, "path"); rope.path.setAttribute("class", "rope");
+        rope.twist = document.createElementNS(NS, "path"); rope.twist.setAttribute("class", "rope-twist");
+        ropesSvg.append(rope.path, rope.twist);
+        ropes.push(rope);
+      }
+      cards.forEach((c, k) => {
+        const r = Math.floor(k / per), j = k % per, inRow = Math.min(per, cards.length - r * per);
+        c.rope = r; ropes[r].cards.push(c);
+        c.homeX = c.x = W * (j + .5) / inRow + (Math.random() - .5) * W * .03;
+        c.pull = 0; c.vp = 0;
+      });
+      line.style.height = (y - gap + 30) + "px";
+      draw();
+    }
+
+    // a smooth curve through the clothespins (Catmull-Rom turned into Béziers)
+    function curve(pts) {
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+      }
+      return d;
+    }
+    const pinY = c => ropes[c.rope].base(c.x) + c.pull;
+
+    function draw() {
+      for (const rope of ropes) {
+        const sorted = [...rope.cards].sort((a, b) => a.x - b.x);
+        const pts = [[-OVER, rope.y0], ...sorted.map(c => [c.x, pinY(c)]), [W + OVER, rope.y0]];
+        const d = curve(pts);
+        rope.path.setAttribute("d", d); rope.twist.setAttribute("d", d);
+      }
+      for (const c of cards) {
+        c.el.style.transform = `translate(${(c.x - c.w / 2).toFixed(1)}px, ${(pinY(c) + 2).toFixed(1)}px) rotate(${c.th.toFixed(2)}deg)`;
+      }
+    }
+
+    function step(now) {
+      const dt = Math.min(.033, (now - last) / 1000); last = now; clock += dt;
+      for (const c of cards) {
+        // swing: a damped pendulum, plus a faint breeze
+        const breeze = reduced ? 0 : Math.sin(clock * 1.1 + c.phase) * 1.2 + Math.sin(clock * 2.3 + c.phase * 2) * .4;
+        const acc = -26 * (c.th - breeze) - 2.4 * (c.om || 0);
+        c.om = (c.om || 0) + acc * dt; c.th += c.om * dt;
+        c.th = clamp(c.th, -40, 40);
+        if (c !== grabbed) {   // the rope springs back up
+          const ap = -140 * c.pull - 7 * c.vp;
+          c.vp += ap * dt; c.pull += c.vp * dt;
         }
+      }
+      draw();
+      if (running) requestAnimationFrame(step);
+    }
+    const start = () => { if (!running && visibleNow) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+    new IntersectionObserver(es => { visibleNow = es[0].isIntersecting; if (visibleNow) start(); else running = false; }).observe(line);
+
+    // brushing past a card makes it swing
+    let px = null, pt = 0;
+    line.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = line.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
+      if (px !== null && !grabbed) {
+        const vx = (x - px) / Math.max(8, now - pt) * 16;
+        for (const c of cards) {
+          const top = pinY(c);
+          if (Math.abs(x - c.x) < c.w / 2 && y > top && y < top + c.h) c.om = (c.om || 0) - vx * 4.5 * ((y - top) / c.h + .3);
+        }
+      }
+      px = x; pt = now;
+    });
+    line.addEventListener("pointerleave", () => { px = null; });
+
+    // grab: slide along the rope, pull it down; let go and it bounces
+    line.addEventListener("pointerdown", e => {
+      const el = e.target.closest("[data-hang]");
+      if (!el || e.button !== 0) return;
+      const c = cards.find(k => k.el === el);
+      el.setPointerCapture(e.pointerId);
+      grabbed = c; el.classList.add("is-grabbed");
+      const r = line.getBoundingClientRect();
+      const offX = e.clientX - r.left - c.x, startY = e.clientY, startPull = c.pull;
+      let lx = e.clientX, lt = performance.now(), vy = 0, ly = e.clientY;
+      const rope = ropes[c.rope];
+      const move = ev => {
+        const now = performance.now(), dt = Math.max(8, now - lt);
+        const sorted = [...rope.cards].sort((a, b) => a.x - b.x), idx = sorted.indexOf(c);
+        const prev = sorted[idx - 1], next = sorted[idx + 1];
+        const minX = prev ? prev.x + (prev.w + c.w) * .32 : c.w * .3;
+        const maxX = next ? next.x - (next.w + c.w) * .32 : W - c.w * .3;
+        const nx = clamp(ev.clientX - r.left - offX, minX, maxX);
+        c.om = (c.om || 0) - (nx - c.x) / dt * 16 * 6;
+        c.x = nx;
+        c.pull = clamp(startPull + (ev.clientY - startY) * .8, -15, 170);
+        vy = (ev.clientY - ly) / dt * 1000; ly = ev.clientY; lx = ev.clientX; lt = now;
       };
-      if (anim) gsap.to(tab, { y: 160, x: (Math.random() - .5) * 60, rotation: (Math.random() - .5) * 90, opacity: 0, duration: .9, ease: "power2.in", onComplete: finish });
-      else finish();
-    }));
-  });
+      const up = () => {
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerup", up);
+        el.removeEventListener("pointercancel", up);
+        el.classList.remove("is-grabbed");
+        c.vp = clamp(vy * .4, -900, 900);
+        grabbed = null;
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
+    });
+
+    // the cards come in on the wind
+    let laid = false;
+    const init = () => { layout(); laid = true;
+      if (anim) {
+        cards.forEach((c, k) => { c.pull = -60; c.th = (k % 2 ? 1 : -1) * 30; c.vp = 0; });
+        draw();
+        cards.forEach(c => c.el.style.opacity = 0);
+        ScrollTrigger.create({ trigger: line, start: "top 80%", once: true, onEnter: () => {
+          cards.forEach((c, k) => setTimeout(() => { c.el.style.transition = "opacity .4s"; c.el.style.opacity = 1; c.vp = 300; }, k * 110));
+        } });
+      }
+    };
+    const imgs = [...line.querySelectorAll("img")];
+    Promise.all(imgs.map(im => im.complete ? 0 : new Promise(res => { im.addEventListener("load", res, { once: true }); im.addEventListener("error", res, { once: true }); im.loading = "eager"; })))
+      .then(() => (document.fonts ? document.fonts.ready : 0)).then(init);
+    let lw = 0, rt;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (laid && line.clientWidth !== lw) { lw = line.clientWidth; layout(); } }, 200); });
+    L.onLang(() => setTimeout(() => { if (laid) layout(); }, 50));
+  }
 
   /* ---------- journal strip: drag with the mouse, it glides ---------- */
   const strip = document.querySelector("[data-strip]");
