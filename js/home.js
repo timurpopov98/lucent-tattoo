@@ -316,7 +316,7 @@
       scrollTrigger: { trigger: ".piercing", start: "top 95%", end: "top 15%", scrub: .5 }
     });
     // the request slip slides out of the printer
-    gsap.from(".ticket__paper", { yPercent: -18, clipPath: "inset(0 0 100% 0)", duration: 1.4, ease: "power3.out",
+    gsap.from(".rcpt__paper", { yPercent: -18, clipPath: "inset(0 0 100% 0)", duration: 1.4, ease: "power3.out",
       scrollTrigger: { trigger: ".book__grid", start: "top 70%", once: true } });
     // the tape strip slaps down across the page
     gsap.from(".tape-strip", { scaleX: 0, transformOrigin: "0% 50%", duration: 1.1, ease: "expo.out",
@@ -385,13 +385,26 @@
       if (prev[key] !== undefined && anim) { cell.classList.remove("is-new"); void cell.offsetWidth; cell.classList.add("is-new"); }
       prev[key] = v;
     };
+    // the receipt's own number, date and time
+    const code = String(Math.floor(1000 + Math.random() * 9000));
+    ticket.querySelector('[data-t="no"]').textContent = code;
+    const stampTime = () => {
+      const d = new Date(), z = n => String(n).padStart(2, "0");
+      ticket.querySelector('[data-t="date"]').textContent = `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()}`;
+      ticket.querySelector('[data-t="time"]').textContent = `${z(d.getHours())}:${z(d.getMinutes())}`;
+      ticket.querySelector('[data-t="code"]').textContent = `#0 5100 ${code}`;
+    };
+    stampTime(); setInterval(stampTime, 30000);
     const render = () => {
       const s = state();
       out.textContent = `${size.value} ${t("unit.cm")}`;
-      setCell("artist", s.handle ? `${s.name}, @${s.handle}` : "");
-      setCell("kind", s.kind);
+      setCell("artist", s.name);
+      ticket.querySelector('[data-t="handle"]').textContent = s.handle ? `@${s.handle}` : "";
+      const k = form.querySelector('input[name="kind"]:checked');
+      ticket.querySelectorAll("[data-check]").forEach(c => c.classList.toggle("is-on", !!k && c.dataset.check === k.value));
       setCell("place", s.place);
       setCell("size", s.piercing ? "" : s.size);
+      setCell("total", s.piercing ? "" : size.value);
       form.querySelector("[data-size-field]").hidden = !!s.piercing;
       if (s.idea) { ideaOut.removeAttribute("data-i18n"); ideaOut.textContent = s.idea; ideaOut.classList.remove("is-empty"); }
       else { ideaOut.dataset.i18n = "ticket.empty"; ideaOut.textContent = t("ticket.empty"); ideaOut.classList.add("is-empty"); }

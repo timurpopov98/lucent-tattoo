@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&family=Permanent+Marker&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600;800&family=Martian+Mono:wdth,wght@75..112.5,400..700&family=Permanent+Marker&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
@@ -354,7 +354,7 @@
               <label class="person"><input type="radio" name="artist" value="nikolay.genev" data-name="name.nikolay"><img src="assets/img/artists/nikolay.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.nikolay">Nikolay</span></label>
               <label class="person"><input type="radio" name="artist" value="candyink.tattoo" data-name="name.daria"><img src="assets/img/artists/daria.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.daria">Daria</span></label>
               <label class="person"><input type="radio" name="artist" value="vlaykov.tattoo" data-name="name.sasha"><img src="assets/img/artists/sasha.jpg" alt="" width="720" height="900" loading="lazy"><span data-i18n="name.sasha">Sasha</span></label>
-              <label class="person person--viga"><input type="radio" name="artist" value="wigga.tatts" data-name="name.viga" data-piercer><span class="person__ring" aria-hidden="true"></span><span data-i18n="name.viga">Viga</span></label>
+              <label class="person person--viga"><input type="radio" name="artist" value="wigga.tatts" data-name="name.viga" data-piercer><img src="assets/img/artists/viga.jpg" alt="" width="858" height="1510" loading="lazy" draggable="false"><span data-i18n="name.viga">Viga</span></label>
             </div>
             <p class="field__error" data-error="artist" data-i18n="book.err.artist" hidden>Pick an artist first.</p>
           </fieldset>
@@ -397,17 +397,43 @@
         </form>
 
         <aside class="ticket" aria-labelledby="ticket-title">
-          <div class="ticket__paper" data-ticket>
-            <img class="ticket__logo" src="assets/img/brand/logo-160.png" alt="" width="160" height="160">
-            <p id="ticket-title" class="ticket__head" data-i18n="ticket.head">Lucent · request slip</p>
-            <dl class="ticket__rows">
-              <div><dt data-i18n="ticket.to">To</dt><dd data-t="artist">—</dd></div>
-              <div><dt data-i18n="ticket.what">What</dt><dd data-t="kind">—</dd></div>
-              <div><dt data-i18n="ticket.where">Where</dt><dd data-t="place">—</dd></div>
-              <div><dt data-i18n="ticket.size">Size</dt><dd data-t="size">—</dd></div>
-            </dl>
-            <p class="ticket__idea" data-t="idea" data-i18n="ticket.empty">Your idea will appear here as you type.</p>
-            <p class="ticket__stamp" data-stamp aria-hidden="true" data-i18n="ticket.stamp">Ready</p>
+          <div class="rcpt" data-ticket>
+            <div class="rcpt__paper">
+              <p class="rcpt__logo" aria-hidden="true">lucent</p>
+              <p id="ticket-title" class="rcpt__sub">LUCENT TATTOO STUDIO<br><span data-i18n="ticket.req">Booking request</span></p>
+              <div class="rcpt__grid">
+                <div><span class="rcpt__k" data-i18n="ticket.artist">Artist</span><b data-t="artist">—</b><small data-t="handle"></small></div>
+                <div><span class="rcpt__k">№</span><b class="rcpt__pill" data-t="no">0000</b><small data-i18n="ticket.city">Sofia, BG</small></div>
+                <div><span class="rcpt__k" data-i18n="ticket.kind">Kind</span><span class="rcpt__check" data-check="book.k.tattoo"><span data-i18n="book.k.tattoo">Tattoo</span><i aria-hidden="true"></i></span><span class="rcpt__check" data-check="book.k.cover"><span data-i18n="book.k.cover">Cover-up</span><i aria-hidden="true"></i></span><span class="rcpt__check" data-check="book.k.piercing"><span data-i18n="book.k.piercing">Piercing</span><i aria-hidden="true"></i></span></div>
+              </div>
+              <p class="rcpt__rule" aria-hidden="true"></p>
+              <ul class="rcpt__lines">
+                <li><span data-i18n="ticket.where">Where</span><span data-t="place">—</span></li>
+                <li><span data-i18n="ticket.size">Size</span><span data-t="size">—</span></li>
+              </ul>
+              <div class="rcpt__box">
+                <svg class="rcpt__pix" viewBox="-1 -1 17 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/></svg>
+                <p class="rcpt__idea" data-t="idea" data-i18n="ticket.empty">Your idea will appear here as you type.</p>
+              </div>
+              <p class="rcpt__rule" aria-hidden="true"></p>
+              <p class="rcpt__total"><span data-i18n="ticket.total">Total [ cm ]</span><span data-t="total">—</span></p>
+              <p class="rcpt__rule" aria-hidden="true"></p>
+              <p class="rcpt__meta"><span data-t="date"></span><span data-t="time"></span><span data-t="code"></span></p>
+              <p class="rcpt__fine" data-i18n="ticket.fine">Lucent Tattoo Studio · 51 Veslets St., Sofia · every tattoo is drawn for one person and one place on the body · thank you for coming in</p>
+              <div class="rcpt__foot"><span class="rcpt__bars" aria-hidden="true"></span><span class="rcpt__num">№ 01</span></div>
+              <svg class="rcpt__scribble" viewBox="0 0 300 500" aria-hidden="true" preserveAspectRatio="none">
+              <path pathLength="1" d="M150 140 C138 210 140 300 150 372 C160 300 162 210 150 140"/>
+              <path pathLength="1" d="M146 190 C92 112 14 104 26 180 C36 246 104 252 144 228"/>
+              <path pathLength="1" d="M154 190 C208 112 286 104 274 180 C264 246 196 252 156 228"/>
+              <path pathLength="1" d="M146 252 C78 262 36 334 78 374 C110 404 140 334 148 292"/>
+              <path pathLength="1" d="M154 252 C222 262 264 334 222 374 C190 404 160 334 152 292"/>
+              <path pathLength="1" d="M146 152 C128 104 106 82 80 92 M154 152 C172 104 194 82 220 92"/>
+              <path pathLength="1" d="M84 170 c-22 -6 -26 26 -4 28 c20 2 26 -24 6 -30 c-8 -2 -14 4 -14 10 M216 170 c22 -6 26 26 4 28 c-20 2 -26 -24 -6 -30 c8 -2 14 4 14 10"/>
+            </svg>
+              <p class="rcpt__stamp" data-stamp aria-hidden="true" data-i18n="ticket.stamp">Ready</p>
+            </div>
+            <span class="rcpt__sticker rcpt__sticker--oval" aria-hidden="true">Lucent<br>Tattoo</span>
+            <span class="rcpt__sticker rcpt__sticker--pill" aria-hidden="true" data-i18n="ticket.mine">this is my next tattoo</span>
           </div>
           <button class="btn btn--lime ticket__send" type="button" data-send><svg><use href="#i-ig"/></svg><span data-i18n="ticket.send">Copy and open Instagram</span></button>
           <p class="ticket__note" data-send-note data-i18n="ticket.note">The message is copied for you. Paste it into the chat that opens.</p>
