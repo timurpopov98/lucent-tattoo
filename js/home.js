@@ -1,4 +1,4 @@
-// Home page: the desk you can rearrange, the moth that goes from sketch to ink,
+// Home page: the magnetic board you can rearrange,
 // the artist cards, the ear map, the request slip, tear-off flyers, the journal strip, the map.
 (() => {
   const L = window.Lucent;
@@ -29,61 +29,184 @@
     syncPause();
   }
 
-  /* ---------- the desk: pick up a photo, throw it, it slides to a stop ---------- */
-  const desk = document.querySelector("[data-desk]");
-  if (desk) {
-    let z = 10;
-    desk.querySelectorAll("[data-drag]").forEach(el => {
-      const st = { x: 0, y: 0, r: 0, s: 1 };
-      const apply = () => {
-        el.style.translate = `${st.x.toFixed(1)}px ${st.y.toFixed(1)}px`;
-        el.style.rotate = `${st.r.toFixed(2)}deg`;
-        el.style.scale = st.s.toFixed(3);
-      };
-      const bounds = () => {
-        const w = el.offsetWidth, h = el.offsetHeight;
-        return {
-          minX: -el.offsetLeft - w * .35, maxX: desk.clientWidth - el.offsetLeft - w * .65,
-          minY: -el.offsetTop - h * .2, maxY: desk.clientHeight - el.offsetTop - h * .55
-        };
-      };
-      el.addEventListener("pointerdown", e => {
-        if (e.button !== 0 || e.target.closest("button")) return;
-        e.preventDefault();
-        el.setPointerCapture(e.pointerId);
-        el.classList.add("is-grabbed");
-        el.style.zIndex = ++z;
-        if (hasGsap) gsap.killTweensOf(st);
-        let lx = e.clientX, ly = e.clientY, lt = performance.now(), vx = 0, vy = 0;
-        if (hasGsap) gsap.to(st, { s: 1.04, duration: .25, ease: "power2.out", onUpdate: apply });
+  /* ---------- the magnetic board ----------
+     Everything on the board can be picked up: polaroids, letter beads, magnets, stickers.
+     Whatever sits on top of the thing you grab travels with it, the way magnets hold a photo. */
+  const board = document.querySelector("[data-board]");
+  const boardItems = document.querySelector("[data-board-items]");
+  if (board && boardItems) {
+    const MAG_COLORS = ["#dcff1a", "#e5484d", "#1c1c1c", "#3b5bdb", "#f5f2ea", "#ff8a3d"];
+    const state = new WeakMap();
+    let z = 1;
+    const S = el => { let s = state.get(el); if (!s) state.set(el, s = { x: 0, y: 0, r: 0, s: 1, br: 0, riders: null }); return s; };
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const rad = d => d * Math.PI / 180;
+    const visible = el => el.offsetWidth > 0;
 
-        const move = ev => {
-          const now = performance.now(), dt = Math.max(1, now - lt);
-          const dx = ev.clientX - lx, dy = ev.clientY - ly;
-          st.x += dx; st.y += dy;
-          vx = vx * .7 + (dx / dt) * 16 * .3;
-          vy = vy * .7 + (dy / dt) * 16 * .3;
-          st.r = clamp(st.r * .9 + vx * .35, -18, 18);
-          lx = ev.clientX; ly = ev.clientY; lt = now;
-          apply();
-        };
-        const up = () => {
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerup", up);
-          el.removeEventListener("pointercancel", up);
-          el.classList.remove("is-grabbed");
-          const b = bounds();
-          const tx = clamp(st.x + vx * 14, b.minX, b.maxX);
-          const ty = clamp(st.y + vy * 14, b.minY, b.maxY);
-          const tr = clamp(st.r + vx * .6, -14, 14);
-          if (hasGsap) gsap.to(st, { x: tx, y: ty, r: tr, s: 1, duration: reduced ? .01 : .9, ease: "power3.out", onUpdate: apply });
-          else { Object.assign(st, { x: tx, y: ty, r: tr, s: 1 }); apply(); }
-        };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerup", up);
-        el.addEventListener("pointercancel", up);
+    function apply(el) {
+      const s = S(el);
+      el.style.translate = `${s.x.toFixed(1)}px ${s.y.toFixed(1)}px`;
+      el.style.rotate = `${s.r.toFixed(2)}deg`;
+      el.style.scale = s.s.toFixed(3);
+      if (s.riders) moveRiders(el);
+    }
+    const center = el => { const s = S(el); return { x: el.offsetLeft + el.offsetWidth / 2 + s.x, y: el.offsetTop + el.offsetHeight / 2 + s.y }; };
+    const angle = el => { const s = S(el); return s.br + s.r; };
+
+    // is point p inside element el (taking its rotation into account)?
+    function inside(el, p) {
+      const c = center(el), a = -rad(angle(el)), dx = p.x - c.x, dy = p.y - c.y;
+      const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      return Math.abs(lx) < el.offsetWidth / 2 && Math.abs(ly) < el.offsetHeight / 2;
+    }
+    function moveRiders(el) {
+      const s = S(el), c = center(el), dr = s.r - s.riders.r0, a = rad(dr);
+      for (const rd of s.riders.list) {
+        const rs = S(rd.el);
+        const ox = rd.ox * Math.cos(a) - rd.oy * Math.sin(a), oy = rd.ox * Math.sin(a) + rd.oy * Math.cos(a);
+        rs.x = c.x + ox - (rd.el.offsetLeft + rd.el.offsetWidth / 2);
+        rs.y = c.y + oy - (rd.el.offsetTop + rd.el.offsetHeight / 2);
+        rs.r = rd.r0 + dr;
+        rd.el.style.translate = `${rs.x.toFixed(1)}px ${rs.y.toFixed(1)}px`;
+        rd.el.style.rotate = `${rs.r.toFixed(2)}deg`;
+      }
+    }
+
+    // place a bead or magnet at a point given in the polaroid's own coordinates
+    function stick(pol, el, lx, ly, size, extraRot) {
+      const c = center(pol), a = rad(angle(pol));
+      const x = c.x + lx * Math.cos(a) - ly * Math.sin(a), y = c.y + lx * Math.sin(a) + ly * Math.cos(a);
+      el.style.setProperty("--w", size + "px");
+      el.style.width = size + "px";
+      el.style.left = (x - size / 2) + "px";
+      el.style.top = (y - size / 2) + "px";
+      S(el).br = angle(pol) + extraRot;
+      el.style.setProperty("--r", S(el).br + "deg");
+      el.style.zIndex = ++z;
+      boardItems.appendChild(el);
+    }
+
+    function layout() {
+      boardItems.querySelectorAll(".bead, .mag").forEach(n => n.remove());
+      z = 1;
+      boardItems.querySelectorAll("[data-drag]").forEach(el => {
+        const s = S(el); Object.assign(s, { x: 0, y: 0, r: 0, s: 1, riders: null });
+        s.br = parseFloat(getComputedStyle(el).getPropertyValue("--r")) || 0;
+        el.style.zIndex = ++z; apply(el);
       });
+      let ci = 0;
+      boardItems.querySelectorAll("[data-pol]").forEach(pol => {
+        const w = pol.offsetWidth, h = pol.offsetHeight;
+        // a round magnet holds the photo at the top
+        const mag = document.createElement("span");
+        mag.className = "mag"; mag.dataset.drag = ""; mag.setAttribute("aria-hidden", "true");
+        mag.style.setProperty("--c", MAG_COLORS[ci++ % MAG_COLORS.length]);
+        stick(pol, mag, rand(-.12, .12) * w, -h / 2 + h * .035, Math.max(20, w * .15), 0);
+        // the name, spelled in letter beads on the white strip
+        const letters = [...t(pol.dataset.name).toUpperCase()].filter(ch => ch.trim());
+        const size = Math.max(14, Math.min(w * .13, (w * .86) / (letters.length * 1.1)));
+        letters.forEach((ch, i) => {
+          const b = document.createElement("span");
+          b.className = "bead"; b.dataset.drag = ""; b.textContent = ch; b.setAttribute("aria-hidden", "true");
+          const lx = (i - (letters.length - 1) / 2) * size * 1.1 + rand(-1.5, 1.5);
+          stick(pol, b, lx, h * .39 + rand(-.08, .08) * size, size, rand(-9, 9));
+        });
+        pol.setAttribute("aria-label", t(pol.dataset.name));
+      });
+    }
+
+    // pick up, carry, let go: it slides a little and clicks back onto the metal
+    boardItems.addEventListener("pointerdown", e => {
+      const el = e.target.closest("[data-drag]");
+      if (!el || e.button !== 0) return;
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      const s = S(el);
+      if (hasGsap) gsap.killTweensOf(s);
+      // things lying on top of it come along
+      const myZ = +el.style.zIndex || 0;
+      const c0 = center(el);
+      const list = [...boardItems.querySelectorAll("[data-drag]")]
+        .filter(o => o !== el && visible(o) && (+o.style.zIndex || 0) > myZ && inside(el, center(o)))
+        .sort((a, b) => a.style.zIndex - b.style.zIndex)
+        .map(o => { const oc = center(o); if (hasGsap) gsap.killTweensOf(S(o)); return { el: o, ox: oc.x - c0.x, oy: oc.y - c0.y, r0: S(o).r }; });
+      s.riders = list.length ? { list, r0: s.r } : null;
+      el.style.zIndex = ++z;
+      list.forEach(rd => { rd.el.style.zIndex = ++z; });
+      el.classList.add("is-grabbed");
+      let lx = e.clientX, ly = e.clientY, lt = performance.now(), vx = 0, vy = 0;
+      if (hasGsap) gsap.to(s, { s: 1.05, duration: .2, ease: "power2.out", onUpdate: () => apply(el) });
+
+      const move = ev => {
+        const now = performance.now(), dt = Math.max(1, now - lt);
+        const dx = ev.clientX - lx, dy = ev.clientY - ly;
+        s.x += dx; s.y += dy;
+        vx = vx * .7 + (dx / dt) * 16 * .3;
+        vy = vy * .7 + (dy / dt) * 16 * .3;
+        s.r = clamp(s.r * .9 + vx * .3, -16, 16);
+        lx = ev.clientX; ly = ev.clientY; lt = now;
+        apply(el);
+      };
+      const up = () => {
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerup", up);
+        el.removeEventListener("pointercancel", up);
+        el.classList.remove("is-grabbed");
+        const W = boardItems.clientWidth, H = boardItems.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
+        const tx = clamp(s.x + vx * 10, -el.offsetLeft - w * .3, W - el.offsetLeft - w * .7);
+        const ty = clamp(s.y + vy * 10, -el.offsetTop - h * .3, H - el.offsetTop - h * .7);
+        const tr = clamp(s.r + vx * .4, -12, 12);
+        const done = () => { s.riders = null; };
+        if (hasGsap && !reduced) {
+          gsap.to(s, { x: tx, y: ty, r: tr, duration: .7, ease: "power3.out", onUpdate: () => apply(el), onComplete: done });
+          gsap.to(s, { s: 1, duration: .55, ease: "elastic.out(1.1, .45)" });   // the click onto the metal
+        } else { Object.assign(s, { x: tx, y: ty, r: tr, s: 1 }); apply(el); done(); }
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
     });
+
+    // the metal catches the light where the pointer is
+    board.addEventListener("pointermove", e => {
+      const r = board.getBoundingClientRect();
+      board.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      board.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    }, { passive: true });
+
+    const ready = () => {
+      layout();
+      // photos land first, then the magnets and letters click on
+      if (anim) {
+        const pols = boardItems.querySelectorAll("[data-drag]:not(.bead):not(.mag)");
+        const bits = boardItems.querySelectorAll(".bead, .mag");
+        gsap.set([...pols, ...bits], { opacity: 0 });
+        ScrollTrigger.create({
+          trigger: board, start: "top 70%", once: true,
+          onEnter: () => {
+            pols.forEach((el, i) => {
+              const st = S(el);
+              gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .3, delay: i * .05, clearProps: "opacity" });
+              gsap.fromTo(st, { y: -120, r: rand(-20, 20) }, { y: 0, r: 0, duration: .9, delay: i * .05, ease: "back.out(1.2)", onUpdate: () => apply(el) });
+            });
+            bits.forEach((el, i) => {
+              const st = S(el), d = .7 + i * .018;
+              gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .15, delay: d, clearProps: "opacity" });
+              gsap.fromTo(st, { s: 1.8 }, { s: 1, duration: .45, delay: d, ease: "back.out(2.5)", onUpdate: () => apply(el) });
+            });
+          }
+        });
+      }
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready); else ready();
+
+    let lastW = boardItems.clientWidth;
+    let rt;
+    addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (boardItems.clientWidth !== lastW) { lastW = boardItems.clientWidth; layout(); } }, 200);
+    });
+    L.onLang(() => layout());
   }
 
   /* ---------- hero entrance, then the film shrinks into a polaroid on the desk ---------- */
@@ -112,12 +235,6 @@
       return () => gsap.set(".hero, .hero__card, .hero__video, .hero__text, .hero__shade, .hero__pause, [data-hero-cap]", { clearProps: "all" });
     });
 
-    // photos are dropped onto the desk
-    gsap.from(".desk > [data-drag]", {
-      opacity: 0, y: -160, rotation: i => (i % 2 ? 26 : -26), scale: 1.15, duration: 1.1, stagger: .08, ease: "back.out(1.3)",
-      clearProps: "transform,opacity", scrollTrigger: { trigger: ".deskzone", start: "top 65%", once: true }
-    });
-    gsap.from(".desk__hint", { opacity: 0, duration: .8, delay: 1.2, scrollTrigger: { trigger: ".deskzone", start: "top 65%", once: true } });
   }
 
   /* ---------- tape marquee, nudged by scroll speed ---------- */
@@ -129,49 +246,6 @@
       gsap.to(loop, { timeScale: 1 + Math.min(Math.abs(velocity) / 5, 5), duration: .25, overwrite: true });
       gsap.to(loop, { timeScale: 1, duration: 1.2, delay: .3 });
     });
-  }
-
-  /* ---------- the moth: sketch, stencil, ink ---------- */
-  const drawing = document.querySelector("[data-drawing]");
-  if (drawing) {
-    const half = drawing.querySelector("[data-half]");
-    const mirror = half.cloneNode(true);
-    mirror.removeAttribute("data-half");
-    mirror.setAttribute("transform", "translate(400 0) scale(-1 1)");
-    half.after(mirror);
-
-    const buttons = [...document.querySelectorAll("[data-stage]")];
-    let userPicked = false;
-    const setStage = (stage, fromUser) => {
-      if (drawing.dataset.stageNow === stage) return;
-      drawing.dataset.stageNow = stage;
-      buttons.forEach(b => b.setAttribute("aria-checked", String(b.dataset.stage === stage)));
-      if (fromUser && anim) gsap.fromTo(".drawing__sheet", { rotation: -1 }, { rotation: 1.4, duration: .8, ease: "elastic.out(1, .5)" });
-    };
-    buttons.forEach((b, i) => {
-      b.addEventListener("click", () => { userPicked = true; drawing.classList.add("is-drawn"); setStage(b.dataset.stage, true); });
-      b.addEventListener("keydown", e => {
-        const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        const next = buttons[(i + d + buttons.length) % buttons.length];
-        next.focus(); next.click();
-      });
-    });
-
-    if (anim) {
-      const lines = drawing.querySelectorAll(".moth__lines path, .moth__lines circle");
-      lines.forEach(l => { l.setAttribute("pathLength", "1"); l.style.strokeDasharray = "1 1"; l.style.strokeDashoffset = "1"; });
-      setStage("sketch");
-      const auto = (stage, drawn) => () => { if (userPicked) return; if (drawn) drawing.classList.add("is-drawn"); setStage(stage, true); };
-      gsap.timeline({ scrollTrigger: { trigger: drawing, start: "top 70%", once: true } })
-        .to(lines, { strokeDashoffset: 0, duration: 1.1, stagger: .06, ease: "power1.inOut" })
-        .add(auto("stencil", true), "+=0.5")
-        .add(auto("ink", true), "+=1.3")
-        .add(() => lines.forEach(l => { l.style.strokeDasharray = ""; l.style.strokeDashoffset = ""; }));
-    } else {
-      drawing.classList.add("is-drawn");
-    }
   }
 
   /* ---------- artists: filter, tilt, turn over ---------- */

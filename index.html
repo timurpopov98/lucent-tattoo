@@ -106,90 +106,59 @@
     </div>
 
     <!-- THE DESK -->
-    <section class="deskzone" id="desk" aria-labelledby="desk-title">
-      <div class="deskzone__text">
+    <section class="boardzone" id="desk" aria-labelledby="desk-title">
+      <header class="section-head wrap">
         <h2 id="desk-title" class="display" data-split data-i18n="desk.title">Five artists and a piercer</h2>
-        <p class="lede" data-i18n="hero.lede">Five artists and a piercer at 51 Veslets St. Every tattoo is drawn for one person and one place on the body.</p>
-      </div>
-      <div class="desk" data-desk>
-        <figure class="tag" data-drag data-cursor="drag" data-p="tag">
-          <span class="tag__hole" aria-hidden="true"></span>
-          <span class="hand" data-i18n="visit.street">51 Veslets St., Sofia</span>
-        </figure>
-
-        <figure class="snap" data-drag data-cursor="drag" data-p="anna">
-          <img src="assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" draggable="false">
-          <figcaption class="hand" data-i18n="name.anna">Anna</figcaption>
-        </figure>
-        <figure class="snap" data-drag data-cursor="drag" data-p="boris">
-          <img src="assets/img/artists/boris.jpg" alt="Boris" width="720" height="900" draggable="false">
-          <figcaption class="hand" data-i18n="name.boris">Boris</figcaption>
-        </figure>
-        <figure class="snap" data-drag data-cursor="drag" data-p="nikolay">
-          <img src="assets/img/artists/nikolay.jpg" alt="Nikolay" width="720" height="900" draggable="false">
-          <figcaption class="hand" data-i18n="name.nikolay">Nikolay</figcaption>
-        </figure>
-        <figure class="snap" data-drag data-cursor="drag" data-p="daria">
-          <img src="assets/img/artists/daria.jpg" alt="Daria" width="720" height="900" draggable="false">
-          <figcaption class="hand" data-i18n="name.daria">Daria</figcaption>
-        </figure>
-        <figure class="snap" data-drag data-cursor="drag" data-p="sasha">
-          <img src="assets/img/artists/sasha.jpg" alt="Sasha" width="720" height="900" draggable="false">
-          <figcaption class="hand" data-i18n="name.sasha">Sasha</figcaption>
-        </figure>
-        <div class="sticker" data-drag data-cursor="drag" data-p="sticker">
-          <img src="assets/img/brand/logo.png" alt="" width="640" height="600" draggable="false">
+        <p class="section-head__aside" data-i18n="hero.lede">We work at 51 Veslets St. in Sofia. Every tattoo is drawn for one person and one place on the body.</p>
+      </header>
+      <div class="board wrap" data-board>
+        <div class="board__metal" aria-hidden="true"></div>
+        <div class="board__items" data-board-items>
+          <img class="bit" data-drag data-p="star" src="assets/img/board/star_red.webp" alt="" draggable="false" data-sm-hide>
+          <img class="bit" data-drag data-p="museum" src="assets/img/board/s_museum.webp" alt="" draggable="false">
+          <img class="bit" data-drag data-p="weird" src="assets/img/board/s_weird.webp" alt="" draggable="false" data-sm-hide>
+          <img class="bit" data-drag data-p="cards" src="assets/img/board/p_cards.webp" alt="" draggable="false" data-sm-hide>
+          <figure class="tag" data-drag data-p="tag">
+            <span class="tag__hole" aria-hidden="true"></span>
+            <span class="hand" data-i18n="visit.street">51 Veslets St., Sofia</span>
+          </figure>
+          <div class="sticker" data-drag data-p="sticker"><img src="assets/img/brand/logo.png" alt="" width="640" height="600" draggable="false"></div>
+          <figure class="pol pol--star" data-drag data-pol data-p="anna" data-name="name.anna">
+            <img class="pol__photo" src="assets/img/artists/anna.jpg" alt="Anna" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_star.webp" alt="" draggable="false">
+          </figure>
+          <figure class="pol pol--gold" data-drag data-pol data-p="boris" data-name="name.boris">
+            <img class="pol__photo" src="assets/img/artists/boris.jpg" alt="Boris" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_gold.webp" alt="" draggable="false">
+          </figure>
+          <figure class="pol pol--star" data-drag data-pol data-p="nikolay" data-name="name.nikolay">
+            <img class="pol__photo" src="assets/img/artists/nikolay.jpg" alt="Nikolay" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_star.webp" alt="" draggable="false">
+          </figure>
+          <figure class="pol pol--gold" data-drag data-pol data-p="daria" data-name="name.daria">
+            <img class="pol__photo" src="assets/img/artists/daria.jpg" alt="Daria" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_gold.webp" alt="" draggable="false">
+          </figure>
+          <figure class="pol pol--star" data-drag data-pol data-p="sasha" data-name="name.sasha">
+            <img class="pol__photo" src="assets/img/artists/sasha.jpg" alt="Sasha" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_star.webp" alt="" draggable="false">
+          </figure>
+          <figure class="pol pol--dark" data-drag data-pol data-p="viga" data-name="name.viga">
+            <img class="pol__photo" src="assets/img/artists/viga.jpg" alt="Viga" width="720" height="900" draggable="false">
+            <img class="pol__frame" src="assets/img/board/frame_dark.webp" alt="" draggable="false">
+          </figure>
+          <img class="bit" data-drag data-p="omg" src="assets/img/board/omg.webp" alt="" draggable="false">
+          <img class="bit" data-drag data-p="lucky" src="assets/img/board/p_lucky.webp" alt="" draggable="false">
+          <img class="bit" data-drag data-p="honk" src="assets/img/board/p_honk.webp" alt="" draggable="false" data-sm-hide>
+          <img class="bit" data-drag data-p="sun" src="assets/img/board/p_sun.webp" alt="" draggable="false" data-sm-hide>
+          <img class="bit" data-drag data-p="price" src="assets/img/board/s_149.webp" alt="" draggable="false" data-sm-hide>
+          <img class="bit" data-drag data-p="navystar" src="assets/img/board/p_navystar.webp" alt="" draggable="false">
         </div>
-        <p class="desk__hint hand" aria-hidden="true"><span data-i18n="hero.hint">move the photos around</span><svg><use href="#i-hand-arrow"/></svg></p>
       </div>
+      <p class="board__hint wrap hand" aria-hidden="true"><span data-i18n="hero.hint">pick up anything: photos, letters, magnets</span></p>
     </section>
 
     <!-- SKETCH TO SKIN -->
-    <section class="sketch wrap" id="studio" aria-labelledby="sketch-title">
-      <div class="sketch__text">
-        <h2 id="sketch-title" class="display" data-split data-i18n="manifesto.title">Every piece starts as a sketch on paper.</h2>
-        <p class="lede" data-i18n="manifesto.body">We draw each tattoo for one person and one place on the body. Bring an idea, a photo, a half-finished thought. We sit down with you, sketch it out and redraw it until it feels like yours.</p>
-        <div class="stages" role="radiogroup" aria-labelledby="stages-label">
-          <p id="stages-label" class="stages__label" data-i18n="stage.label">See it go from paper to skin</p>
-          <button type="button" role="radio" aria-checked="false" data-stage="sketch"><b>1</b><span data-i18n="stage.sketch">Sketch</span></button>
-          <button type="button" role="radio" aria-checked="false" data-stage="stencil"><b>2</b><span data-i18n="stage.stencil">Stencil</span></button>
-          <button type="button" role="radio" aria-checked="true" data-stage="ink"><b>3</b><span data-i18n="stage.ink">Ink</span></button>
-        </div>
-      </div>
-
-      <figure class="drawing" data-drawing data-stage-now="ink">
-        <div class="drawing__sheet">
-          <svg class="moth" viewBox="0 0 400 420" role="img" aria-labelledby="moth-title">
-            <title id="moth-title">A moth drawn in three stages: pencil sketch, stencil, finished ink</title>
-            <g class="moth__lines" data-moth>
-              <path class="m-moon" d="M200 22 a28 28 0 1 0 24 44 a21 21 0 1 1 -24 -44 Z"/>
-              <g class="moth__half" data-half>
-                <path d="M212 150 C250 108 322 80 372 96 C386 132 362 182 332 206 C302 229 252 226 212 206"/>
-                <path d="M210 212 C252 216 302 236 314 272 C320 302 292 332 256 332 C230 332 214 302 206 264"/>
-                <path d="M216 166 C262 140 312 120 354 112"/>
-                <path d="M218 186 C262 176 302 172 338 170"/>
-                <path d="M214 232 C246 246 270 266 284 300"/>
-                <path d="M238 132 C246 152 248 172 244 196"/>
-                <circle class="m-spot" cx="302" cy="150" r="17"/>
-                <circle class="m-spot m-spot--in" cx="302" cy="150" r="6"/>
-                <circle class="m-spot" cx="266" cy="292" r="11"/>
-                <path d="M196 106 C186 80 170 66 148 60 c-7 -2 -11 3 -8 8"/>
-                <path class="m-star" d="M352 270 l5 -15 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 Z"/>
-                <circle class="m-dot" cx="356" cy="236" r="3"/>
-                <circle class="m-dot" cx="330" cy="372" r="2.5"/>
-              </g>
-              <path class="m-body" d="M200 128 C212 140 214 170 210 200 C208 240 206 270 200 306 C194 270 192 240 190 200 C186 170 188 140 200 128 Z"/>
-              <circle class="m-head" cx="200" cy="116" r="12"/>
-              <path d="M193 222 h14 M194 244 h12 M195 266 h10"/>
-              <path class="m-flame" d="M200 392 C186 378 190 360 200 346 C202 360 214 364 212 378 C211 386 206 390 200 392 Z"/>
-            </g>
-          </svg>
-          <p class="drawing__slip hand" data-i18n="collage.slip">stencil, 14:20, left forearm</p>
-          <span class="tape tape--t"></span>
-        </div>
-      </figure>
-    </section>
-
     <!-- ARTISTS -->
     <section class="artists" id="artists" aria-labelledby="artists-title">
       <header class="section-head wrap">
