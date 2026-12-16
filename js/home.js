@@ -636,6 +636,67 @@
       scrollTrigger: { trigger: strip, start: "top 85%", once: true } });
   }
 
+  /* ---------- guest spots: split-flap board + boarding pass stub ---------- */
+  const flapboard = document.querySelector("[data-flapboard]");
+  if (flapboard) {
+    const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ0123456789.-?";
+    const groups = [...flapboard.querySelectorAll("[data-flaps]")];
+    const textOf = g => (g.dataset.text || t(g.dataset.key) || g.textContent || "").toUpperCase();
+    groups.forEach(g => {
+      const n = +g.dataset.flaps;
+      g.setAttribute("aria-label", textOf(g));
+      g.innerHTML = Array.from({ length: n }, () => '<span class="flap" aria-hidden="true"> </span>').join("");
+    });
+    const timers = new WeakMap();
+    const flipTo = (g, instant) => {
+      const target = textOf(g).slice(0, +g.dataset.flaps).padEnd(+g.dataset.flaps, " ");
+      g.setAttribute("aria-label", target.trim());
+      const cells = [...g.children];
+      clearInterval(timers.get(g));
+      if (instant || reduced) { cells.forEach((c, i) => (c.textContent = target[i])); return; }
+      const left = cells.map((c, i) => (target[i] === " " && c.textContent === " " ? 0 : 3 + i + Math.floor(Math.random() * 5)));
+      const id = setInterval(() => {
+        let busy = false;
+        cells.forEach((c, i) => {
+          if (left[i] <= 0) return;
+          left[i]--; busy = true;
+          c.textContent = left[i] ? CHARS[Math.floor(Math.random() * CHARS.length)] : target[i];
+          c.classList.remove("is-flip"); void c.offsetWidth; c.classList.add("is-flip");
+        });
+        if (!busy) clearInterval(id);
+      }, 70);
+      timers.set(g, id);
+    };
+    const rows = [...flapboard.querySelectorAll("[data-flaprow]")];
+    const flipRow = (row, delay = 0) => setTimeout(() => row.querySelectorAll("[data-flaps]").forEach(g => flipTo(g)), delay);
+    const flipAll = () => rows.forEach((r, i) => flipRow(r, i * 260));
+    let seen = false;
+    if (anim) ScrollTrigger.create({ trigger: flapboard, start: "top 80%", once: true, onEnter: () => { seen = true; flipAll(); } });
+    else { seen = true; groups.forEach(g => flipTo(g, true)); }
+    rows.forEach(r => r.addEventListener("pointerenter", () => seen && flipRow(r)));
+    L.onLang?.(() => (seen ? flipAll() : groups.forEach(g => g.setAttribute("aria-label", textOf(g)))));
+
+    const clock = flapboard.querySelector("[data-clock]");
+    const tick = () => {
+      if (clock) clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" }).format(new Date());
+    };
+    tick(); setInterval(tick, 20000);
+  }
+  const pass = document.querySelector("[data-pass]");
+  const stub = pass?.querySelector("[data-stub]");
+  if (stub) {
+    stub.addEventListener("click", () => {
+      if (pass.classList.contains("is-torn")) return;
+      pass.classList.add("is-torn"); stub.classList.add("is-torn");
+      setTimeout(() => {
+        stub.classList.remove("is-torn"); pass.classList.remove("is-torn");
+        if (!reduced) stub.animate([{ opacity: 0, transform: "translateY(-20px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "ease-out" });
+      }, 4200);
+    });
+    if (anim) gsap.from(pass, { y: 80, rotation: 8, opacity: 0, duration: 1.1, ease: "back.out(1.3)", clearProps: "transform,opacity",
+      scrollTrigger: { trigger: pass, start: "top 85%", once: true } });
+  }
+
   /* ---------- the map: a real Google map pinned up like a photo ---------- */
   const map = document.querySelector("[data-map]");
   const mapFrame = document.querySelector("[data-map-iframe]");
