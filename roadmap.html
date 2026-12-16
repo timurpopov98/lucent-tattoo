@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lucent: план сайта</title>
+<link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,400..600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eceae4; --card: #fbfaf6; --ink: #0d0d0d; --ink-2: #33312e; --muted: #6b675f; --line: rgba(13,13,13,.14);
+    --lime: #dcff1a; --done: #3d7a3a; --wait: #c2410c; --plan: #1d4ed8; --idea: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 Onest, system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 56px 0 24px; }
+  .kicker { font: 600 12px/1 "Martian Mono", monospace; font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; }
+  .kicker span { background: var(--ink); color: var(--lime); padding: 4px 7px; border-radius: 4px; }
+  h1 { font: 600 clamp(40px, 7vw, 72px)/.95 "Cormorant Garamond", serif; margin: 18px 0 14px; }
+  .lede { max-width: 620px; color: var(--ink-2); margin: 0; }
+  .lede a { color: inherit; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0 8px; }
+  .stat { background: var(--card); border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .stat b { display: block; font: 600 30px/1 "Cormorant Garamond", serif; font-variant-numeric: tabular-nums; }
+  .stat small { font: 500 11px/1.2 "Martian Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .bar { height: 8px; background: var(--card); border-radius: 99px; overflow: hidden; margin: 14px 0 0; }
+  .bar i { display: block; height: 100%; background: var(--done); width: 0; transition: width .5s; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; position: sticky; top: 0; padding: 10px 0; background: var(--paper); z-index: 2; }
+  .filters button { font: 500 13px/1 Onest, sans-serif; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 12px; border-radius: 99px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+  section { margin: 36px 0 0; }
+  h2 { display: flex; align-items: baseline; gap: 12px; font: 600 30px/1.1 "Cormorant Garamond", serif; margin: 0 0 4px; }
+  h2 .count { font: 500 13px/1 "Martian Mono", monospace; color: var(--muted); }
+  .sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; background: var(--card); border-radius: 10px; padding: 14px 16px; border-left: 4px solid var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  li[hidden] { display: none; }
+  input[type=checkbox] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--done); cursor: pointer; }
+  .t { font-weight: 600; }
+  .d { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font: 500 11px/1 "Martian Mono", monospace; font-stretch: 85%; padding: 4px 6px; border-radius: 4px; background: var(--paper); color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; }
+  li.is-checked .t { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+  .done { --c: var(--done); } .wait { --c: var(--wait); } .plan { --c: var(--plan); } .idea { --c: var(--idea); }
+  .note { font: 700 22px/1.1 Caveat, cursive; color: var(--wait); transform: rotate(-2deg); display: inline-block; margin: 4px 0 0; }
+  footer { margin: 56px 0; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } header { padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker"><span>LUCENT</span> &nbsp;трекер сайта</p>
+    <h1>Что сделано и что дальше</h1>
+    <p class="lede">Здесь всё, что мы обсуждали для сайта <a href="./">Lucent Tattoo Studio</a>: что уже готово, что я сделаю дальше и что нужно от вас. Галочки сохраняются в этом браузере.</p>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b data-n="done">0</b><small>Готово</small></div>
+      <div class="stat"><b data-n="plan">0</b><small>Сделаю дальше</small></div>
+      <div class="stat"><b data-n="wait">0</b><small>Ждём от вас</small></div>
+      <div class="stat"><b data-n="idea">0</b><small>Идеи</small></div>
+    </div>
+    <div class="bar" title="Отмечено галочкой"><i data-progress></i></div>
+  </header>
+
+  <nav class="filters" aria-label="Фильтр">
+    <button type="button" data-f="all" aria-pressed="true">Всё</button>
+    <button type="button" data-f="wait" aria-pressed="false">Ждём от вас</button>
+    <button type="button" data-f="plan" aria-pressed="false">Сделаю дальше</button>
+    <button type="button" data-f="done" aria-pressed="false">Готово</button>
+    <button type="button" data-f="open" aria-pressed="false">Без галочки</button>
+  </nav>
+
+  <section data-group="wait">
+    <h2>Ждём от вас <span class="count" data-count></span></h2>
+    <p class="sub">Без этого часть блоков стоит с заглушками.</p>
+    <ul>
+      <li class="wait" data-id="w-contact"><input type="checkbox"><div><div class="t">Instagram или почта студии</div><div class="d">Куда вести кнопку «Apply for a guest spot» в блоке гостевых спотов (сейчас ведёт к разделу «Visit»). В «Visit» сейчас только личные Instagram артистов.</div><div class="tags"><span class="tag">гостевые споты</span><span class="tag">контакты</span></div></div></li>
+      <li class="wait" data-id="w-hours"><input type="checkbox"><div><div class="t">Часы работы студии</div><div class="d">В разделе «Visit» сейчас написано «to be added».</div><div class="tags"><span class="tag">visit</span></div></div></li>
+      <li class="wait" data-id="w-works"><input type="checkbox"><div><div class="t">5–6 работ каждого артиста</div><div class="d">Они выезжают из папок при наведении. Сейчас есть только 3 работы Анны, у Бориса, Николая, Дарьи и Саши стоят листы «скоро».</div><div class="tags"><span class="tag">папки артистов</span><span class="tag">фото</span></div></div></li>
+      <li class="wait" data-id="w-events"><input type="checkbox"><div><div class="t">Фото прошедших ивентов</div><div class="d">Для карточек на бельевой верёвке: каждой карточке своя картинка. Сейчас там кадры из видео и работы Анны. Нужны также названия и даты ивентов.</div><div class="tags"><span class="tag">ивенты</span><span class="tag">фото</span></div></div></li>
+      <li class="wait" data-id="w-prices"><input type="checkbox"><div><div class="t">Цены на пирсинг</div><div class="d">По каждой точке (уши, лицо и т.д.): они будут всплывать на 3D-голове.</div><div class="tags"><span class="tag">пирсинг</span></div></div></li>
+      <li class="wait" data-id="w-guests"><input type="checkbox"><div><div class="t">Гостевые артисты: имена, города, даты</div><div class="d">Чтобы поставить их на табло прилётов вместо «To be announced».</div><div class="tags"><span class="tag">гостевые споты</span></div></div></li>
+      <li class="wait" data-id="w-pages"><input type="checkbox"><div><div class="t">Материалы для страниц артистов</div><div class="d">Для Бориса, Николая, Дарьи, Саши и Виги: короткий текст о себе, стили, любимые работы, как записаться. Можно надиктовать голосом.</div><div class="tags"><span class="tag">страницы артистов</span></div></div></li>
+      <li class="wait" data-id="w-ela"><input type="checkbox"><div><div class="t">Подтвердить слово «Ела!» на табло</div><div class="d">В болгарской версии статус «Свободно» не влезал в 6 ячеек, сейчас стоит «Ела!» («Приезжай!»).</div><div class="tags"><span class="tag">гостевые споты</span><span class="tag">BG</span></div></div></li>
+    </ul>
+  </section>
+
+  <section data-group="plan">
+    <h2>Сделаю дальше <span class="count" data-count></span></h2>
+    <p class="sub">Это делаю я: что-то сразу, что-то когда придут материалы.</p>
+    <ul>
+      <li class="plan" data-id="p-head"><input type="checkbox"><div><div class="t">3D-голова для пирсинга</div><div class="d">Модель головы, на ушах и лице точки проколов: при наведении видно название и цену. Вы сказали «пока оставь», так что это ждёт цен.</div><div class="tags"><span class="tag">пирсинг</span><span class="tag">3D</span><span class="tag">отложено</span></div></div></li>
+      <li class="plan" data-id="p-anna"><input type="checkbox"><div><div class="t">Обновить страницу Анны под новый дизайн</div><div class="d">Страница сделана до редизайна: старые шрифты, меню и подвал, нет светлячка. Привести к стилю главной.</div><div class="tags"><span class="tag">страницы артистов</span></div></div></li>
+      <li class="plan" data-id="p-pages"><input type="checkbox"><div><div class="t">Страницы Бориса, Николая, Дарьи, Саши и Виги</div><div class="d">Сейчас клик открывает только папку Анны, у остальных подпись «soon».</div><div class="tags"><span class="tag">страницы артистов</span></div></div></li>
+      <li class="plan" data-id="p-photos"><input type="checkbox"><div><div class="t">Заменить заглушки на настоящие фото</div><div class="d">Работы в папках, карточки ивентов, табло гостей: как только пришлёте материалы.</div><div class="tags"><span class="tag">контент</span></div></div></li>
+      <li class="plan" data-id="p-guestbtn"><input type="checkbox"><div><div class="t">Подключить кнопку заявки на гостевой спот</div><div class="d">Направить на Instagram или почту студии, когда скажете куда.</div><div class="tags"><span class="tag">гостевые споты</span></div></div></li>
+      <li class="plan" data-id="p-journal"><input type="checkbox"><div><div class="t">Статьи для блога</div><div class="d">Сейчас 4 карточки «Coming soon»: как подготовиться к первой татуировке, уход по дням, украшения для нового пирсинга, новые работы студии. Могу написать черновики на EN и BG.</div><div class="tags"><span class="tag">блог</span></div></div></li>
+      <li class="plan" data-id="p-cleanup"><input type="checkbox"><div><div class="t">Убрать старый preview.html</div><div class="d">Черновик первой версии главной, на сайте он больше не нужен.</div><div class="tags"><span class="tag">чистка</span></div></div></li>
+    </ul>
+  </section>
+
+  <section data-group="idea">
+    <h2>Идеи <span class="count" data-count></span></h2>
+    <p class="sub">Это мы не обсуждали, это мои предложения. Решаете вы.</p>
+    <ul>
+      <li class="idea" data-id="i-domain"><input type="checkbox"><div><div class="t">Свой домен</div><div class="d">Например lucent.bg или lucenttattoo.com вместо адреса github.io.</div></div></li>
+      <li class="idea" data-id="i-share"><input type="checkbox"><div><div class="t">Картинка-превью для соцсетей</div><div class="d">Красивая карточка, которая показывается, когда ссылку на сайт кидают в Instagram, Telegram или Viber.</div></div></li>
+    </ul>
+  </section>
+
+  <section data-group="done">
+    <h2>Готово <span class="count" data-count></span></h2>
+    <p class="sub">Всё это уже на сайте.</p>
+    <ul>
+      <li class="done" data-id="d-base"><input type="checkbox" checked><div><div class="t">Главная страница и переключатель EN / BG</div><div class="d">Логотип, иконка сайта, все тексты на двух языках.</div></div></li>
+      <li class="done" data-id="d-hand"><input type="checkbox" checked><div><div class="t">Рукописный шрифт с анимацией письма</div><div class="d">Permanent Marker для латиницы, Caveat для кириллицы.</div></div></li>
+      <li class="done" data-id="d-anna"><input type="checkbox" checked><div><div class="t">Страница Анны</div><div class="d">artists/anna.html, в старом стиле (см. «Сделаю дальше»).</div></div></li>
+      <li class="done" data-id="d-redesign"><input type="checkbox" checked><div><div class="t">Полный редизайн в стиле коллажа</div><div class="d">Бумага, зерно, полароиды, скотч, объекты, которые можно двигать.</div></div></li>
+      <li class="done" data-id="d-hero"><input type="checkbox" checked><div><div class="t">Видео на весь экран в начале и переходы при скролле</div></div></li>
+      <li class="done" data-id="d-firefly"><input type="checkbox" checked><div><div class="t">3D-светлячок, который летает по сайту</div></div></li>
+      <li class="done" data-id="d-map"><input type="checkbox" checked><div><div class="t">Google-карта студии</div><div class="d">Интерактивная карта в полароиде, язык карты следует языку сайта, кнопка «Get directions».</div></div></li>
+      <li class="done" data-id="d-viga"><input type="checkbox" checked><div><div class="t">Фото Виги</div><div class="d">На доске и в блоке записи.</div></div></li>
+      <li class="done" data-id="d-board"><input type="checkbox" checked><div><div class="t">Магнитная доска «Five artists and a piercer»</div><div class="d">Металл, магниты, стикеры, полароиды из ваших материалов с фото артистов, имена из букв-магнитов. Всё можно перетаскивать, полароид тянет за собой свой магнит и буквы.</div></div></li>
+      <li class="done" data-id="d-sketch"><input type="checkbox" checked><div><div class="t">Удалён блок «Every piece starts as a sketch»</div></div></li>
+      <li class="done" data-id="d-line"><input type="checkbox" checked><div><div class="t">Ивенты на бельевой верёвке</div><div class="d">Небо, верёвки, прищепки, карточки покачиваются. Карточку можно потянуть вниз, верёвка прогибается. Здесь только ивенты.</div></div></li>
+      <li class="done" data-id="d-folders"><input type="checkbox" checked><div><div class="t">Папки артистов</div><div class="d">Папки из ваших материалов с наклоном, фото и именем. При наведении веером выезжают работы, клик ведёт на страницу артиста, фильтр по стилям сохранён.</div></div></li>
+      <li class="done" data-id="d-receipt"><input type="checkbox" checked><div><div class="t">Чек для записи</div><div class="d">Мятый термочек по референсам: заполняется по мере выбора артиста, размера и идеи, в конце красная подпись-мотылёк и штамп.</div></div></li>
+      <li class="done" data-id="d-guests"><input type="checkbox" checked><div><div class="t">Блок гостевых спотов</div><div class="d">Табло прилётов с перещёлкивающимися буквами и посадочный талон в Софию с отрывным корешком. В меню появилась ссылка Guests.</div></div></li>
+      <li class="done" data-id="d-pages"><input type="checkbox" checked><div><div class="t">Сайт опубликован</div><div class="d">GitHub Pages: timurpopov98.github.io/lucent-tattoo, обновляется сам после каждого изменения.</div></div></li>
+      <li class="done" data-id="d-tracker"><input type="checkbox" checked><div><div class="t">Этот трекер</div></div></li>
+    </ul>
+  </section>
+
+  <footer>Обновлено 16 декабря 2026. Отмечайте галочками, а новое пишите мне в чат: я добавлю сюда.</footer>
+</div>
+<script>
+(() => {
+  const KEY = "lucent-roadmap";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const items = [...document.querySelectorAll("li[data-id]")];
+  const sync = () => {
+    items.forEach(li => li.classList.toggle("is-checked", li.querySelector("input").checked));
+    ["done", "plan", "wait", "idea"].forEach(k => {
+      document.querySelector(`[data-n="${k}"]`).textContent = document.querySelectorAll(`li.${k}`).length;
+    });
+    document.querySelectorAll("section[data-group]").forEach(s => {
+      const all = s.querySelectorAll("li").length, on = s.querySelectorAll("li.is-checked").length;
+      s.querySelector("[data-count]").textContent = `${on} / ${all}`;
+    });
+    const on = items.filter(li => li.classList.contains("is-checked")).length;
+    document.querySelector("[data-progress]").style.width = `${(on / items.length) * 100}%`;
+  };
+  items.forEach(li => {
+    const box = li.querySelector("input");
+    if (li.dataset.id in saved) box.checked = saved[li.dataset.id];
+    box.setAttribute("aria-label", li.querySelector(".t").textContent);
+    box.addEventListener("change", () => {
+      saved[li.dataset.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      sync();
+    });
+  });
+  const btns = [...document.querySelectorAll("[data-f]")];
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const f = b.dataset.f;
+    document.querySelectorAll("section[data-group]").forEach(s => {
+      const g = s.dataset.group;
+      s.hidden = !(f === "all" || f === "open" || f === g);
+      s.querySelectorAll("li").forEach(li => (li.hidden = f === "open" && li.classList.contains("is-checked")));
+    });
+  }));
+  sync();
+})();
+</script>
+</body>
+</html>
