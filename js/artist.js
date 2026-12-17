@@ -19,21 +19,71 @@
   // same tilt for the same photo on every visit
   const tilt = i => (((i * 37) % 11) - 5) * 0.6;
 
-  const soon = artist.works.length ? "" : artist.styles.map((key, i) => `
-    <div class="shot shot--soon scrap" style="--r:${tilt(i + 1).toFixed(1)}deg">
-      <span class="hand" data-i18n="${key}">${t(key)}</span><small data-i18n="works.soon">${t("works.soon")}</small>
-    </div>`).join("");
-  grid.innerHTML = soon + artist.works.map((file, i) => `
-    <figure class="shot scrap" data-place style="--r:${tilt(i).toFixed(1)}deg">
-      <button class="shot__open" type="button" data-open="${i}">
+  // a wall of polaroids thrown on the table: every work is a polaroid, they overlap a little,
+  // straighten up and come forward when you point at them
+  grid.className = "pwall";
+  const rnd = i => { const x = Math.sin(i * 127.1 + slug.length * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const num = i => String(i + 1).padStart(2, "0");
+  const items = [
+    ...artist.works.map((file, i) => `
+    <figure class="pw" data-pw>
+      <button class="pw__photo" type="button" data-open="${i}" aria-label="${artist.name} ${num(i)}">
         <img src="${base}${file}" alt="" loading="${i < 6 ? "eager" : "lazy"}">
       </button>
-      ${i % 3 === 0 ? '<span class="tape tape--t"></span>' : ""}
-    </figure>`).join("") + `
-    <a class="shot shot--more" href="https://www.instagram.com/${artist.instagram}/" target="_blank" rel="noopener" style="--r:2deg">
-      <span class="shot__more-text" data-i18n="d.more">More fresh work on Instagram</span>
-      <span class="shot__more-ig"><svg aria-hidden="true"><use href="#i-ig"/></svg>@${artist.instagram}</span>
-    </a>`;
+      <figcaption><span>${artist.name}</span><span>Lucent · № ${num(i)}</span></figcaption>
+    </figure>`),
+    ...(artist.works.length ? [] : artist.styles.map(key => `
+    <figure class="pw pw--soon" data-pw>
+      <div class="pw__photo"><span class="hand" data-i18n="${key}">${t(key)}</span></div>
+      <figcaption><span>${artist.name}</span><span data-i18n="works.soon">${t("works.soon")}</span></figcaption>
+    </figure>`)),
+    `
+    <figure class="pw pw--ig" data-pw>
+      <a class="pw__photo" href="https://www.instagram.com/${artist.instagram}/" target="_blank" rel="noopener">
+        <span class="pw__ig-text" data-i18n="d.more">${t("d.more")}</span>
+        <span class="pw__ig-handle"><svg aria-hidden="true"><use href="#i-ig"/></svg>@${artist.instagram}</span>
+      </a>
+      <figcaption><span>Instagram</span><span>↗</span></figcaption>
+    </figure>`
+  ];
+  grid.innerHTML = items.join("");
+  const cards = [...grid.querySelectorAll("[data-pw]")];
+
+  function layout() {
+    const W = grid.clientWidth;
+    const cols = W > 1100 ? 4 : W > 720 ? 3 : 2;
+    const cell = W / cols;
+    const base = Math.min(cell * (cols === 2 ? 0.92 : 0.82), 340);
+    let bottom = 0;
+    cards.forEach((c, i) => {
+      const col = i % cols, row = Math.floor(i / cols);
+      const w = base * (0.86 + rnd(i) * 0.26);
+      const x = col * cell + (cell - w) / 2 + (rnd(i + 50) - 0.5) * cell * 0.34;
+      const y = row * base * 1.02 + (col % 2) * base * 0.36 + (rnd(i + 90) - 0.5) * base * 0.22;
+      const r = (i % 2 ? 1 : -1) * (2.5 + rnd(i + 130) * 7);   // always a little crooked, alternating sides
+      c.style.width = w + "px";
+      c.style.setProperty("--pad", (w * 0.055).toFixed(1) + "px");
+      c.style.setProperty("--x", Math.max(0, Math.min(W - w, x)) + "px");
+      c.style.setProperty("--y", y + "px");
+      c.style.setProperty("--r", r.toFixed(1) + "deg");
+      c.style.zIndex = 1 + ((i * 7) % cards.length);
+      bottom = Math.max(bottom, y + w * 1.22);
+    });
+    grid.style.height = bottom + 40 + "px";
+  }
+  layout();
+  new ResizeObserver(layout).observe(grid);
+  grid.querySelectorAll("img").forEach(im => im.addEventListener("load", layout, { once: true }));
+
+  // float at slightly different speeds while the page scrolls
+  if (window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    cards.forEach((c, i) => {
+      const amp = () => Math.min(1, grid.clientWidth / 1100);   // smaller drift on narrow screens
+      gsap.fromTo(c, { "--py": () => (30 + rnd(i + 7) * 70) * amp() + "px" }, { "--py": () => -(25 + rnd(i + 3) * 60) * amp() + "px", ease: "none", immediateRender: true,
+        scrollTrigger: { trigger: grid, start: "top bottom", end: "bottom top", scrub: .6, invalidateOnRefresh: true } });
+    });
+  }
   if (count) count.textContent = artist.works.length || "";
 
   /* ---------- photo viewer ---------- */

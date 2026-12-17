@@ -456,6 +456,20 @@ a.fcard__link:hover .fcard__go svg { transform: translateX(4px); }
 .pbar small { font-size: .72em; opacity: .9; white-space: nowrap; }
 .pbar > b { font-size: 1.7rem; font-weight: 700; flex: none; }
 
+/* ---------- life at lucent: spiral tunnel ---------- */
+.life { position: relative; height: min(100vh, 900px); min-height: 560px; background: radial-gradient(ellipse at 50% 50%, #1b1b18 0%, var(--ink) 65%); color: var(--paper-light); overflow: hidden; }
+.life__stage { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 50%; }
+.life__world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.life__card {
+  position: absolute; left: 0; top: 0; margin: 0; translate: -50% -50%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px;
+  background: #222; box-shadow: 0 20px 40px rgba(0,0,0,.5); will-change: transform, opacity; backface-visibility: hidden; cursor: pointer;
+}
+.life__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.life__center { background: radial-gradient(closest-side, rgba(13,13,13,.75), rgba(13,13,13,0)) 50% 50% / min(80vw, 720px) min(46vh, 360px) no-repeat; position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; padding: var(--gutter); }
+.life__note { color: var(--lime); font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.life__center .display { font-size: clamp(2.6rem, 7vw, 6rem); text-shadow: 0 6px 30px rgba(0,0,0,.8); margin-top: .3rem; }
+.life__hint { margin-top: 1rem; font: 400 .78rem/1 var(--f-type); text-transform: uppercase; letter-spacing: .12em; color: rgba(247,246,243,.55); }
+
 /* ---------- booking slip ---------- */
 .book { padding-block: var(--space); }
 .book__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -863,14 +877,25 @@ a.form__hand:hover { background: var(--lime); }
 
 .works { padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
 .works__count { font: 600 1.8rem/1 var(--f-display); color: var(--ink); margin-right: .4rem; }
-.gallery { columns: 3 300px; column-gap: clamp(18px, 3vw, 40px); }
-.shot { break-inside: avoid; margin: 0 0 clamp(22px, 3.5vw, 44px); background: var(--card); padding: 12px 12px 48px; }
-.shot:nth-child(4n+2) { margin-left: 6%; }
-.shot:nth-child(5n+3) { margin-right: 8%; }
-.shot__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
-.shot__open img { width: 100%; height: auto; display: block; transition: transform .6s var(--ease-out); }
-.shot:hover { filter: var(--shadow-lift); z-index: 2; }
-.shot:hover .shot__open img { transform: scale(1.03); }
+/* polaroid wall */
+.pwall { position: relative; width: min(100% - 2 * var(--gutter), 1320px); margin-inline: auto; margin-top: clamp(1.5rem, 4vw, 3rem); }
+.pw {
+  position: absolute; left: 0; top: 0; margin: 0; translate: var(--x) calc(var(--y) + var(--py, 0px)); rotate: var(--r);
+  background: #fbfaf7; padding: var(--pad, 14px) var(--pad, 14px) 0; box-shadow: 0 2px 3px rgba(30,25,20,.12), 0 14px 30px rgba(30,25,20,.16);
+  transition: rotate .45s var(--ease-out), scale .45s var(--ease-out), box-shadow .45s;
+}
+.pw:hover, .pw:focus-within { z-index: 60 !important; rotate: 0deg; scale: 1.1; box-shadow: 0 4px 6px rgba(30,25,20,.14), 0 34px 60px rgba(30,25,20,.3); }
+.pw__photo { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: #ddd; overflow: hidden; cursor: zoom-in; position: relative; }
+.pw__photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.92); transition: filter .4s; }
+.pw:hover .pw__photo img { filter: none; }
+.pw figcaption { display: flex; justify-content: space-between; gap: .6rem; padding: .9rem .1rem 1.1rem; font: 400 .74rem/1.2 var(--f-body); color: #555; }
+.pw figcaption span:last-child { color: #999; text-transform: uppercase; letter-spacing: .04em; font-size: .66rem; }
+.pw--soon .pw__photo { cursor: default; display: grid; place-items: center; background: var(--artist, #e6e3dc); text-align: center; padding: 1rem; }
+.pw--soon .hand { font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--ink); }
+.pw--ig .pw__photo { cursor: pointer; display: grid; align-content: center; justify-items: center; gap: .9rem; background: var(--ink); color: var(--paper-light); text-decoration: none; padding: 1rem; text-align: center; }
+.pw__ig-text { font: 600 clamp(1.1rem, 1.8vw, 1.5rem)/1.15 var(--f-display); }
+.pw__ig-handle { display: inline-flex; align-items: center; gap: .4rem; color: var(--lime); font-weight: 500; font-size: .9rem; overflow-wrap: anywhere; }
+.pw__ig-handle svg { width: 18px; height: 18px; flex: none; }
 
 .artist-end { padding: clamp(3rem, 8vw, 6rem) 0 clamp(5rem, 10vw, 8rem); }
 .artist-end .display { max-width: 16ch; font-size: clamp(3rem, 9vw, 8.5rem); }
@@ -1085,7 +1110,8 @@ a.cut:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; tex
   .sheet { padding-left: 46px; }
   .sheet__secret { left: 8px; font-size: .9rem; }
   .form__row { grid-template-columns: 1fr; gap: .3rem; }
-  .gallery { columns: 2 140px; column-gap: 12px; }
+  .pw figcaption { font-size: .62rem; padding: .6rem 0 .8rem; }
+  .pw figcaption span:last-child { font-size: .56rem; }
   .shot { padding: 7px 7px 26px; margin-bottom: 14px; }
   .shot:nth-child(4n+2), .shot:nth-child(5n+3) { margin-left: 0; margin-right: 0; }
   .book-sticky { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); justify-content: center; }
