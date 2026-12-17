@@ -11,11 +11,11 @@ if (root) init();
 // world points on the normalised head (height 2, centred, face looking +z): [x, y, z, nx, ny, nz]
 const P = {
   lobe1: [0.4162, 0.1328, -0.0119, 0.785, -0.202, 0.586], lobe2: [0.4361, 0.1375, -0.0412, 0.906, -0.217, 0.363],
-  helix: [0.3986, 0.3642, -0.1124, 0.97, -0.194, -0.147], flat: [0.4795, 0.3311, -0.0868, 0.956, 0.287, 0.055],
+  helix: [0.5055, 0.37, -0.098, 0.9333, 0.3529, -0.0671], flat: [0.4795, 0.3311, -0.0868, 0.956, 0.287, 0.055],
   conch: [0.3933, 0.2408, -0.0361, 0.744, -0.521, 0.419], fhelix: [0.4358, 0.3625, 0, 0.623, -0.026, 0.782],
   tragus: [0.4048, 0.2462, 0.006, 0.972, -0.065, 0.226],
-  ind1: [-0.3984, 0.3885, 0.0155, -0.962, -0.178, 0.205], ind2: [-0.4724, 0.3003, -0.0993, -0.918, -0.019, -0.395],
-  rook: [-0.405, 0.3244, -0.0076, -0.637, -0.595, 0.49], daith: [-0.3846, 0.2485, -0.0106, -0.71, -0.704, 0.002],
+  ind1: [-0.4754, 0.395, -0.035, -0.8495, 0.3115, 0.4257], ind2: [-0.4724, 0.3003, -0.0993, -0.918, -0.019, -0.395],
+  rook: [-0.4447, 0.35, -0.045, -0.5352, -0.1153, 0.8368], daith: [-0.3971, 0.29, -0.035, -0.7579, -0.3416, 0.5557],
   lobe3: [-0.4139, 0.1229, -0.0156, -0.799, -0.375, 0.471],
   nostril: [0.0786, 0.1028, 0.6106, 0.622, -0.581, 0.525], septum: [0, 0.0724, 0.6304, -0.048, -0.96, 0.274],
   labret: [0, -0.1266, 0.5398, -0.083, -0.275, 0.958], vlab1: [0.0299, -0.0432, 0.5704, 0.006, 0.737, 0.676],
@@ -30,19 +30,19 @@ const P = {
 const ITEMS = {
   industrial: { price: '35€', note: 'pc.h6', draw: [['bar', 'ind1', 'ind2']] },
   lobe: { price: '25€', note: 'pc.h3a', draw: [['ball', 'lobe1'], ['ball', 'lobe2'], ['ball', 'lobe3']] },
-  helix: { price: '30€', note: 'pc.h3', draw: [['ring', 'helix', 0.032, [0.9, 0.8, 0.6], false, [0, 0.6, -0.8]]] },
+  helix: { price: '30€', note: 'pc.h3', draw: [['ring', 'helix', { r: 0.016, d0: [0, 0.2, -1], tilt: 0.6, depth: 0.003, c: 0.8 }]] },
   flat: { price: '30€', note: 'pc.h3', draw: [['ball', 'flat']] },
   conch: { price: '30€', note: 'pc.h3', draw: [['ball', 'conch']] },
-  rook: { price: '30€', note: 'pc.h45', draw: [['ring', 'rook', 0.026, [1, 0, 0]]] },
-  tragus: { price: '30€', note: 'pc.h45', draw: [['ball', 'tragus', 0.009]] },
-  fhelix: { price: '30€', note: 'pc.h45', draw: [['ball', 'fhelix', 0.009]] },
-  daith: { price: '30€', note: 'pc.ring', draw: [['ring', 'daith', 0.03, [1, 0, 0]]] },
-  nostril: { price: '30€', note: 'pc.ring', draw: [['ring', 'nostril', 0.024]] },
-  septum: { price: '30€', note: 'pc.h3a', draw: [['ring', 'septum', 0.032, [0, 0, 1], true]] },
+  rook: { price: '30€', note: 'pc.h45', draw: [['ring', 'rook', { r: 0.013, d0: [0, 0, 1], thru: [0, 1, 0], depth: 0.002 }]] },
+  tragus: { price: '30€', note: 'pc.h45', draw: [['ball', 'tragus', 0.006]] },
+  fhelix: { price: '30€', note: 'pc.h45', draw: [['ball', 'fhelix', 0.006]] },
+  daith: { price: '30€', note: 'pc.ring', draw: [['ring', 'daith', { r: 0.014, d0: [0, -1, 0.15], thru: [0, 0, 1], depth: 0.003 }]] },
+  nostril: { price: '30€', note: 'pc.ring', draw: [['ring', 'nostril', { r: 0.014, d0: [0, -1, 0] }]] },
+  septum: { price: '30€', note: 'pc.h3a', draw: [['ring', 'septum', { r: 0.015, d0: [0, -1, 0], thru: [1, 0, 0], depth: 0.013, shoe: true }]] },
   labret: { price: '30€', note: 'pc.h3', draw: [['ball', 'labret']] },
-  vlabret: { price: '30€', note: 'pc.h3', draw: [['ball', 'vlab1', 0.01], ['ball', 'vlab2', 0.01]] },
+  vlabret: { price: '30€', note: 'pc.h3', draw: [['ball', 'vlab1', 0.0065], ['ball', 'vlab2', 0.0065]] },
   medusa: { price: '30€', note: 'pc.h3', draw: [['ball', 'medusa']] },
-  eyebrow: { price: '30€', note: 'pc.ring', draw: [['ball', 'brow1', 0.01], ['ball', 'brow2', 0.01]] },
+  eyebrow: { price: '30€', note: 'pc.ring', draw: [['ball', 'brow1', 0.0065], ['ball', 'brow2', 0.0065]] },
   bridge: { price: '30€', note: 'pc.ring', draw: [['spikes', 'bridge1', 'bridge2']] },
   micro: { price: '60€', note: 'pc.h3a', draw: [['bolt', 'micro']] },
   surface: { price: '60€', note: 'pc.h3', draw: [['ball', 'surf1'], ['ball', 'surf2']] },
@@ -99,46 +99,49 @@ function init() {
     const pieces = {};   // id -> { meshes:[], hits:[], anchor:Vector3, normal:Vector3 }
     const hits = [];
 
-    const ball = (g, p, n, r = 0.011) => {
-      r *= 1.35; const m = new THREE.Mesh(ballG, gold); m.scale.setScalar(r); m.position.copy(p).addScaledVector(n, r * 0.45); g.push(m); return m;
+    const ball = (g, p, n, r = 0.0075) => {
+      const m = new THREE.Mesh(ballG, gold); m.scale.setScalar(r); m.position.copy(p).addScaledVector(n, r * 0.3); g.push(m); return m;
     };
-    const rod = (g, a, b, r = 0.0045) => {
-      r *= 1.3;
+    const rod = (g, a, b, r = 0.003) => {
       const len = a.distanceTo(b);
       const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), gold);
       m.position.copy(a).add(b).multiplyScalar(0.5);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
       g.push(m); return m;
     };
-    const ring = (g, p, n, r, axis, hang, off) => {
-      r *= 1.2;
-      const ax = axis ? new THREE.Vector3(...axis) : n.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
-      const m = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.16, 12, 48), gold);
-      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax);
-      if (off) m.position.copy(p).addScaledVector(new THREE.Vector3(...off).normalize(), r * 0.55);
-      else {
-        m.position.copy(p).add(new THREE.Vector3(0, -r * (hang ? 0.95 : 0.7), 0));
-        if (!hang) m.position.addScaledVector(n, r * 0.12);
+    // a hoop that really goes through the skin: it passes through the point p (sunk a little under the surface),
+    // runs along `thru` there, and hangs towards d0
+    const ring = (g, p, n, o) => {
+      const r = o.r;
+      const thru = o.thru ? new THREE.Vector3(...o.thru).normalize() : n.clone();
+      const d = new THREE.Vector3(...o.d0).normalize();
+      d.addScaledVector(thru, -d.dot(thru)).normalize();
+      if (o.tilt) {   // lean the hoop so it reads as a ring from the side, not as a line
+        const side = new THREE.Vector3().crossVectors(thru, d);
+        thru.multiplyScalar(Math.cos(o.tilt)).addScaledVector(side, Math.sin(o.tilt)).normalize();
       }
+      const ax = new THREE.Vector3().crossVectors(thru, d).normalize();
+      const m = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.0018, r * 0.12), 12, 48), gold);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax);
+      m.position.copy(p).addScaledVector(n, -(o.depth ?? 0.004)).addScaledVector(d, r * (o.c ?? 1));
       g.push(m);
-      if (hang) {   // horseshoe balls for the septum
-        const side = new THREE.Vector3().crossVectors(ax, new THREE.Vector3(0, 1, 0)).normalize();
+      if (o.shoe) {   // horseshoe balls for the septum
         for (const s of [-1, 1]) {
-          const b = new THREE.Mesh(ballG, gold); b.scale.setScalar(r * 0.26);
-          b.position.copy(m.position).addScaledVector(side, s * r * 0.55).add(new THREE.Vector3(0, -r * 0.83, 0)); g.push(b);
+          const b = new THREE.Mesh(ballG, gold); b.scale.setScalar(r * 0.3);
+          b.position.copy(m.position).addScaledVector(d, r * 0.72).addScaledVector(thru, s * r * 0.7); g.push(b);
         }
       }
       return m;
     };
     const spikes = (g, a, b) => {
       const n = nrm('bridge1').add(nrm('bridge2')).normalize();
-      const A = a.clone().addScaledVector(n, 0.012), B = b.clone().addScaledVector(n, 0.012);
+      const A = a.clone().addScaledVector(n, 0.006), B = b.clone().addScaledVector(n, 0.006);
       const dir = B.clone().sub(A).normalize();
-      rod(g, A, B, 0.0035);
+      rod(g, A, B, 0.0025);
       for (const [p, d] of [[A, dir.clone().negate()], [B, dir]]) {
-        const c = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.032, 16), gold);
+        const c = new THREE.Mesh(new THREE.ConeGeometry(0.007, 0.02, 16), gold);
         c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
-        c.position.copy(p).addScaledVector(d, 0.01); g.push(c);
+        c.position.copy(p).addScaledVector(d, 0.006); g.push(c);
       }
     };
     const bolt = (g, p, n) => {
@@ -146,7 +149,7 @@ function init() {
       [[0.2, 1], [-0.35, 0.05], [0.05, 0.05], [-0.25, -1], [0.4, 0.15], [0, 0.15], [0.35, 1]].forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y));
       const geo = new THREE.ExtrudeGeometry(s, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2 });
       geo.center();
-      const m = new THREE.Mesh(geo, gold); m.scale.setScalar(0.03);
+      const m = new THREE.Mesh(geo, gold); m.scale.setScalar(0.022);
       const up = new THREE.Vector3(0, 1, 0);
       const x = up.clone().cross(n).normalize(), y = n.clone().cross(x).normalize();
       m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, n));
@@ -157,12 +160,12 @@ function init() {
     for (const [id, it] of Object.entries(ITEMS)) {
       const meshes = []; const anchors = [];
       for (const d of it.draw) {
-        const [kind, a, b, c, e, f] = d;
+        const [kind, a, b] = d;
         if (kind === 'ball') { ball(meshes, pos(a), nrm(a), b); anchors.push(pos(a)); }
-        if (kind === 'ring') { const rm = ring(meshes, pos(a), nrm(a), b, c, e, f); anchors.push(rm.position.clone()); }
+        if (kind === 'ring') { const rm = ring(meshes, pos(a), nrm(a), b); anchors.push(rm.position.clone()); }
         if (kind === 'bar') {
           const A = pos(a).addScaledVector(nrm(a), 0.004), B = pos(b).addScaledVector(nrm(b), 0.004);
-          rod(meshes, A, B); ball(meshes, A, nrm(a), 0.012); ball(meshes, B, nrm(b), 0.012);
+          rod(meshes, A, B); ball(meshes, A, nrm(a), 0.0075); ball(meshes, B, nrm(b), 0.0075);
           anchors.push(A, B, A.clone().lerp(B, 0.5));
         }
         if (kind === 'spikes') { spikes(meshes, pos(a), pos(b)); anchors.push(pos(a).lerp(pos(b), 0.5)); }
