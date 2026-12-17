@@ -93,12 +93,14 @@
         s.br = parseFloat(getComputedStyle(el).getPropertyValue("--r")) || 0;
         el.style.zIndex = ++z; apply(el);
       });
-      boardItems.querySelectorAll("[data-pol]").forEach(pol => {
+      const CHROME = ["star1", "spark1", "flower", "star2", "spark2", "star3"];
+      boardItems.querySelectorAll("[data-pol]").forEach((pol, pi) => {
         const w = pol.offsetWidth, h = pol.offsetHeight;
-        // a metal star magnet holds the photo at the top
+        // a chrome magnet (star, sparkle or flower) holds the photo at the top
         const mag = document.createElement("span");
-        mag.className = "mag mag--star"; mag.dataset.drag = ""; mag.setAttribute("aria-hidden", "true");
-        stick(pol, mag, rand(-.12, .12) * w, -h / 2 + h * .04, Math.max(26, w * .2), rand(-20, 20));
+        mag.className = "mag mag--chrome"; mag.dataset.drag = ""; mag.setAttribute("aria-hidden", "true");
+        mag.style.backgroundImage = `url("assets/img/board/chrome_${CHROME[pi % CHROME.length]}.webp")`;
+        stick(pol, mag, rand(-.12, .12) * w, -h / 2 + h * .03, Math.max(32, w * .27), rand(-18, 18));
         // the name, spelled in letter beads on the white strip
         const letters = [...t(pol.dataset.name).toUpperCase()].filter(ch => ch.trim());
         const size = Math.max(14, Math.min(w * .13, (w * .86) / (letters.length * 1.1)));
