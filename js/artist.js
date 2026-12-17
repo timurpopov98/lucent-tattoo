@@ -72,7 +72,7 @@
     const ch = cw * 1.2;
     const stepX = cw * 0.98, stepY = ch * 0.8;                              // they only overlap at the edges
     const cols = Math.ceil((W + cw * 0.3) / stepX) + (small ? 0 : 1);
-    const rows = Math.max(small ? 4 : 3, Math.ceil(Math.max(vh * 1.1, set.length * ch * 0.5) / stepY));
+    const rows = Math.max(small ? 4 : 3, Math.ceil(vh * 1.1 / stepY), Math.ceil(set.length / cols));   // enough to show every work once
     const pile = artist.works.length > 0;   // no photos yet: just the few cards, side by side in the middle
     build(pile ? cols * rows : set.length);
     cards.forEach((c, i) => {
