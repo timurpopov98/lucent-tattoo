@@ -365,6 +365,25 @@ a.fcard__link:hover .fcard__go svg { transform: translateX(4px); }
 .fcard__ig svg { width: 17px; height: 17px; flex: none; }
 .fcard__ig:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* 3D ring of artist folders */
+.ring3d { position: relative; height: clamp(560px, 82vh, 860px); margin-top: clamp(1rem, 3vw, 2rem); }
+.ring3d__canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 7.5rem); display: block; cursor: grab; touch-action: pan-y; }
+.ring3d.is-dragging .ring3d__canvas { cursor: grabbing; }
+.ring3d__hint { position: absolute; top: .4rem; left: 50%; translate: -50% 0; color: var(--muted); font-size: 1.05rem; white-space: nowrap; pointer-events: none; }
+.ring3d__info { position: absolute; left: 50%; bottom: .6rem; translate: -50% 0; display: grid; justify-items: center; gap: .5rem; text-align: center; pointer-events: auto; width: min(92%, 34rem); }
+.ring3d__name { font: 600 clamp(1.8rem, 3.4vw, 2.8rem)/1 var(--f-display); }
+.ring3d__styles { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.ring3d__styles li { font: 400 .72rem/1 var(--f-type); border: 1.2px solid var(--ink); padding: .35rem .45rem; text-transform: uppercase; background: var(--paper-light); }
+.ring3d__ig { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; font-size: .88rem; color: inherit; text-decoration: none; }
+.ring3d__ig svg { width: 17px; height: 17px; }
+.ring3d__ig:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ring3d__veil { position: fixed; inset: 0; z-index: 200; background: var(--paper-light); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.ring3d.is-leaving .ring3d__veil { opacity: 1; }
+.ring3d.is-opening .ring3d__info, .ring3d.is-opening .ring3d__hint { opacity: 0; transition: opacity .3s; }
+.artists.is-3d .folders { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.artists.is-3d .filter__chips { justify-content: center; }
+@media (max-width: 700px) { .ring3d { height: 600px; } .ring3d__hint { font-size: .95rem; } }
+
 /* ---------- piercing ---------- */
 .piercing {
   --mx: 70%; --my: 40%;
