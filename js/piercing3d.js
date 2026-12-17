@@ -99,8 +99,9 @@ function init() {
     const pieces = {};   // id -> { meshes:[], hits:[], anchor:Vector3, normal:Vector3 }
     const hits = [];
 
-    const ball = (g, p, n, r = 0.0075) => {
-      const m = new THREE.Mesh(ballG, gold); m.scale.setScalar(r); m.position.copy(p).addScaledVector(n, r * 0.3); g.push(m); return m;
+    const BALL = 1.3, HOOP = 1.3;   // size of studs and hoops relative to the base numbers below
+    const ball = (g, p, n, r = 0.0075, k = BALL) => {
+      r *= k; const m = new THREE.Mesh(ballG, gold); m.scale.setScalar(r); m.position.copy(p).addScaledVector(n, r * 0.3); g.push(m); return m;
     };
     const rod = (g, a, b, r = 0.003) => {
       const len = a.distanceTo(b);
@@ -112,7 +113,7 @@ function init() {
     // a hoop that really goes through the skin: it passes through the point p (sunk a little under the surface),
     // runs along `thru` there, and hangs towards d0
     const ring = (g, p, n, o) => {
-      const r = o.r;
+      const r = o.r * HOOP;
       const thru = o.thru ? new THREE.Vector3(...o.thru).normalize() : n.clone();
       const d = new THREE.Vector3(...o.d0).normalize();
       d.addScaledVector(thru, -d.dot(thru)).normalize();
@@ -165,7 +166,7 @@ function init() {
         if (kind === 'ring') { const rm = ring(meshes, pos(a), nrm(a), b); anchors.push(rm.position.clone()); }
         if (kind === 'bar') {
           const A = pos(a).addScaledVector(nrm(a), 0.004), B = pos(b).addScaledVector(nrm(b), 0.004);
-          rod(meshes, A, B); ball(meshes, A, nrm(a), 0.0075); ball(meshes, B, nrm(b), 0.0075);
+          rod(meshes, A, B); ball(meshes, A, nrm(a), 0.0075, 1); ball(meshes, B, nrm(b), 0.0075, 1);
           anchors.push(A, B, A.clone().lerp(B, 0.5));
         }
         if (kind === 'spikes') { spikes(meshes, pos(a), pos(b)); anchors.push(pos(a).lerp(pos(b), 0.5)); }
