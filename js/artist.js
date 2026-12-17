@@ -68,21 +68,21 @@
   function layout() {
     const W = grid.clientWidth, vh = window.innerHeight;
     const small = W < 720;
-    const cw = small ? W * 0.56 : Math.min(360, Math.max(250, W * 0.21));   // polaroid width
+    const cw = small ? W * 0.62 : Math.min(400, Math.max(270, W * 0.25));   // polaroid width: big, like prints on a table
     const ch = cw * 1.2;
-    const stepX = cw * 0.74, stepY = ch * 0.62;                            // tight: they overlap
-    const cols = Math.ceil((W + cw * 0.5) / stepX) + 1;
-    const rows = Math.max(3, Math.ceil(Math.max(vh * 1.25, set.length * 1.6 * ch * 0.5) / stepY));
+    const stepX = cw * 0.98, stepY = ch * 0.8;                              // they only overlap at the edges
+    const cols = Math.ceil((W + cw * 0.3) / stepX) + (small ? 0 : 1);
+    const rows = Math.max(small ? 4 : 3, Math.ceil(Math.max(vh * 1.1, set.length * ch * 0.5) / stepY));
     const pile = artist.works.length > 0;   // no photos yet: just the few cards, side by side in the middle
     build(pile ? cols * rows : set.length);
     cards.forEach((c, i) => {
       let col = i % cols, row = Math.floor(i / cols);
       if (!pile) row = Math.floor(i / (small ? 2 : set.length));
       const d = rnd(i + 11);                                                 // depth: 0 far, 1 near
-      const w = cw * (0.86 + d * 0.26);
-      let x = -cw * 0.45 + col * stepX + (row % 2) * stepX * 0.5 + (rnd(i + 50) - 0.5) * stepX * 0.5;
-      let y = row * stepY + (rnd(i + 90) - 0.5) * stepY * 0.5;
-      const r = (rnd(i + 130) - 0.5) * 22;
+      const w = cw * (0.9 + d * 0.18);
+      let x = -cw * 0.3 + col * stepX + (row % 2) * stepX * 0.45 + (rnd(i + 50) - 0.5) * stepX * 0.3;
+      let y = row * stepY + (rnd(i + 90) - 0.5) * stepY * 0.35;
+      const r = (rnd(i + 130) - 0.5) * 14;
       if (!pile) {   // spread out, not piled
         const per = small ? 2 : set.length, k = i % per;
         x = W / 2 + (k - (per - 1) / 2) * cw * 1.04 - w / 2;
@@ -91,13 +91,13 @@
       c.style.width = w + "px";
       c.style.setProperty("--pad", (w * 0.055).toFixed(1) + "px");
       c.style.setProperty("--x", x.toFixed(1) + "px");
-      c.style.setProperty("--y", y.toFixed(1) + "px");
+      c.style.setProperty("--y", (y + (pile ? 90 : 0)).toFixed(1) + "px");   // room above for a lifted photo
       c.style.setProperty("--r", r.toFixed(1) + "deg");
       c.style.setProperty("--d", d.toFixed(2));
       c.style.zIndex = 1 + Math.round(d * 40);
     });
     const usedRows = pile ? rows : Math.ceil(set.length / (small ? 2 : set.length));
-    grid.style.height = (usedRows - 1) * stepY + ch * (pile ? 0.9 : 1.4) + "px";
+    grid.style.height = (usedRows - 1) * stepY + ch * (pile ? 0.9 : 1.4) + (pile ? 180 : 0) + "px";
   }
 
   const motion = window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;

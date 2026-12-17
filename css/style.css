@@ -894,7 +894,7 @@ a.form__hand:hover { background: var(--lime); }
 .works { padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
 .works__count { font: 600 1.8rem/1 var(--f-display); color: var(--ink); margin-right: .4rem; }
 /* polaroid wall */
-.pwall { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: clamp(1.5rem, 4vw, 3rem); overflow: clip; --mx: 0; --my: 0; }
+.pwall { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 0; overflow: clip; --mx: 0; --my: 0; }
 .pw {
   position: absolute; left: 0; top: 0; margin: 0;
   translate: calc(var(--x) - var(--mx) * (10px + var(--d, .5) * 34px)) calc(var(--y) + var(--py, 0px) - var(--my) * (8px + var(--d, .5) * 26px));
@@ -903,11 +903,10 @@ a.form__hand:hover { background: var(--lime); }
   box-shadow: 0 1px 2px rgba(30,25,20,.12), 0 calc(6px + var(--d, .5) * 16px) calc(14px + var(--d, .5) * 26px) rgba(30,25,20,.16);
   transition: rotate .5s var(--ease-out), scale .5s var(--ease-out), box-shadow .5s, filter .5s;
 }
-.pwall:has(.pw:hover) .pw:not(:hover) { filter: brightness(.94) saturate(.85); }
-.pw:hover, .pw:focus-within { z-index: 90 !important; rotate: calc(var(--r) * .15); scale: 1.18; box-shadow: 0 4px 8px rgba(30,25,20,.14), 0 40px 70px rgba(30,25,20,.32); }
+.pw:hover, .pw:focus-within { z-index: 90 !important; rotate: 0deg; scale: 1.32; box-shadow: 0 6px 10px rgba(30,25,20,.12), 0 44px 80px rgba(30,25,20,.3); transition-duration: .7s; }
 .pw__photo { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: #ddd; overflow: hidden; cursor: zoom-in; position: relative; }
-.pw__photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.92); transition: filter .4s; }
-.pw:hover .pw__photo img { filter: none; }
+.pw__photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.92); scale: 1.1; transition: filter .7s, scale 1.1s var(--ease-out); }
+.pw:hover .pw__photo img { filter: none; scale: 1; }
 .pw figcaption { display: flex; justify-content: space-between; gap: .6rem; padding: .9rem .1rem 1.1rem; font: 400 .74rem/1.2 var(--f-body); color: #555; }
 .pw figcaption span:last-child { color: #999; text-transform: uppercase; letter-spacing: .04em; font-size: .66rem; }
 .pw--soon .pw__photo { cursor: default; display: grid; place-items: center; background: var(--artist, #e6e3dc); text-align: center; padding: 1rem; }
