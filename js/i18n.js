@@ -154,7 +154,7 @@ window.LUCENT_I18N = {
 
     "journal.title": "Journal",
     "journal.aside": "Notes from the studio: aftercare, preparation, new work. Drag the strip to read on.",
-    "journal.soon": "Coming soon",
+    "journal.soon": "Coming soon", "journal.read": "Read →", "journal.all": "All notes", "journal.mins": "Min read", "journal.more": "More from the journal",
     "journal.tag1": "Before",
     "journal.tag2": "After",
     "journal.tag3": "Piercing",
@@ -376,7 +376,7 @@ window.LUCENT_I18N = {
 
     "journal.title": "Блог",
     "journal.aside": "Бележки от студиото: грижи, подготовка, нови работи. Плъзни лентата, за да видиш още.",
-    "journal.soon": "Очаквай скоро",
+    "journal.soon": "Очаквай скоро", "journal.read": "Прочети →", "journal.all": "Всички бележки", "journal.mins": "Минути четене", "journal.more": "Още от блога",
     "journal.tag1": "Преди",
     "journal.tag2": "След",
     "journal.tag3": "Пиърсинг",
