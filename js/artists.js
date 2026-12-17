@@ -1,11 +1,10 @@
 // Artist profiles. To add work photos, drop the files into assets/img/works/<slug>/
 // and list them in `works` in the order they should appear.
 window.LUCENT_ARTISTS = {
-  anna: {
-    name: "Anna",
-    instagram: "annetemma",
-    color: "#a9dcc4",
-    styles: ["s.graphic", "s.fineline", "s.detailed"],
-    works: ["01.jpg", "02.jpg", "03.jpg"]
-  }
+  anna:    { name: "Anna",    instagram: "annetemma",       color: "#a9dcc4", styles: ["s.graphic", "s.fineline", "s.detailed"], works: ["01.jpg", "02.jpg", "03.jpg"] },
+  boris:   { name: "Boris",   instagram: "strugarev.ink",   color: "#bcd3f0", styles: ["s.neotrad", "s.newschool", "s.ornamental"], works: [] },
+  nikolay: { name: "Nikolay", instagram: "nikolay.genev",   color: "#dbe7f5", styles: ["s.bgreal", "s.surreal"], works: [] },
+  daria:   { name: "Daria",   instagram: "candyink.tattoo", color: "#ead3e2", styles: ["s.anime", "s.traditional", "s.neotrad"], works: [] },
+  sasha:   { name: "Sasha",   instagram: "vlaykov.tattoo",  color: "#f8cdb8", styles: ["s.bg", "s.japanese"], works: [] },
+  viga:    { name: "Viga",    instagram: "wigga.tatts",     color: "#e8f89a", styles: ["piercing.l1", "piercing.l2", "piercing.l3"], works: [] }
 };

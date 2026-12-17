@@ -35,7 +35,6 @@
   const board = document.querySelector("[data-board]");
   const boardItems = document.querySelector("[data-board-items]");
   if (board && boardItems) {
-    const MAG_COLORS = ["#dcff1a", "#e5484d", "#1c1c1c", "#3b5bdb", "#f5f2ea", "#ff8a3d"];
     const state = new WeakMap();
     let z = 1;
     const S = el => { let s = state.get(el); if (!s) state.set(el, s = { x: 0, y: 0, r: 0, s: 1, br: 0, riders: null }); return s; };
@@ -94,14 +93,12 @@
         s.br = parseFloat(getComputedStyle(el).getPropertyValue("--r")) || 0;
         el.style.zIndex = ++z; apply(el);
       });
-      let ci = 0;
       boardItems.querySelectorAll("[data-pol]").forEach(pol => {
         const w = pol.offsetWidth, h = pol.offsetHeight;
-        // a round magnet holds the photo at the top
+        // a metal star magnet holds the photo at the top
         const mag = document.createElement("span");
-        mag.className = "mag"; mag.dataset.drag = ""; mag.setAttribute("aria-hidden", "true");
-        mag.style.setProperty("--c", MAG_COLORS[ci++ % MAG_COLORS.length]);
-        stick(pol, mag, rand(-.12, .12) * w, -h / 2 + h * .035, Math.max(20, w * .15), 0);
+        mag.className = "mag mag--star"; mag.dataset.drag = ""; mag.setAttribute("aria-hidden", "true");
+        stick(pol, mag, rand(-.12, .12) * w, -h / 2 + h * .04, Math.max(26, w * .2), rand(-20, 20));
         // the name, spelled in letter beads on the white strip
         const letters = [...t(pol.dataset.name).toUpperCase()].filter(ch => ch.trim());
         const size = Math.max(14, Math.min(w * .13, (w * .86) / (letters.length * 1.1)));

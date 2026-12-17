@@ -10,7 +10,7 @@
     return window.LUCENT_I18N[lang][key] || key;
   };
 
-  document.documentElement.style.setProperty("--artist", artist.color);
+  page.style.setProperty("--artist", artist.color);
 
   /* ---------- gallery ---------- */
   const grid = document.querySelector("[data-gallery]");
@@ -19,7 +19,11 @@
   // same tilt for the same photo on every visit
   const tilt = i => (((i * 37) % 11) - 5) * 0.6;
 
-  grid.innerHTML = artist.works.map((file, i) => `
+  const soon = artist.works.length ? "" : artist.styles.map((key, i) => `
+    <div class="shot shot--soon scrap" style="--r:${tilt(i + 1).toFixed(1)}deg">
+      <span class="hand" data-i18n="${key}">${t(key)}</span><small data-i18n="works.soon">${t("works.soon")}</small>
+    </div>`).join("");
+  grid.innerHTML = soon + artist.works.map((file, i) => `
     <figure class="shot scrap" data-place style="--r:${tilt(i).toFixed(1)}deg">
       <button class="shot__open" type="button" data-open="${i}">
         <img src="${base}${file}" alt="" loading="${i < 6 ? "eager" : "lazy"}">
@@ -30,7 +34,7 @@
       <span class="shot__more-text" data-i18n="d.more">More fresh work on Instagram</span>
       <span class="shot__more-ig"><svg aria-hidden="true"><use href="#i-ig"/></svg>@${artist.instagram}</span>
     </a>`;
-  if (count) count.textContent = artist.works.length;
+  if (count) count.textContent = artist.works.length || "";
 
   /* ---------- photo viewer ---------- */
   const box = document.querySelector("[data-lightbox]");
