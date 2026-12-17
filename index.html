@@ -302,42 +302,81 @@
           <h2 id="piercing-title" class="display" data-split data-i18n="piercing.title">Piercing</h2>
           <p class="piercing__who"><span data-i18n="name.viga">Viga</span>, <span data-i18n="piercing.role">resident piercer</span></p>
           <p class="lede" data-i18n="piercing.body">Viga does ear projects, nose, lip and more. Every piercing is done with a single-use needle, and you get aftercare instructions before you leave.</p>
-          <ul class="piercing__list">
-            <li data-i18n="piercing.l1">Lobe and ear curation</li>
-            <li data-i18n="piercing.l2">Helix, conch, tragus</li>
-            <li data-i18n="piercing.l3">Nostril and septum</li>
-            <li data-i18n="piercing.l4">Jewellery change and fitting</li>
+          <p class="plaster hand" data-i18n="pc.plaster">With basic titanium jewellery 10€</p>
+          <ul class="plist" aria-label="Piercing prices" data-plist>
+            <li><button type="button" data-p="industrial"><span data-i18n="pc.industrial">Industrial</span><i></i><b>35€</b></button></li>
+            <li><button type="button" data-p="lobe"><span data-i18n="pc.lobe">Lobe</span><i></i><b>25€</b></button></li>
+            <li><button type="button" data-p="helix"><span data-i18n="pc.helix">Helix</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="flat"><span data-i18n="pc.flat">Flat</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="conch"><span data-i18n="pc.conch">Conch</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="rook"><span data-i18n="pc.rook">Rook</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="tragus"><span data-i18n="pc.tragus">Tragus</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="fhelix"><span data-i18n="pc.fhelix">Forward helix</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="daith"><span data-i18n="pc.daith">Daith</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="nostril"><span data-i18n="pc.nostril">Nostril</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="septum"><span data-i18n="pc.septum">Septum</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="labret"><span data-i18n="pc.labret">Labret</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="vlabret"><span data-i18n="pc.vlabret">Vertical labret</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="medusa"><span data-i18n="pc.medusa">Medusa</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="eyebrow"><span data-i18n="pc.eyebrow">Eyebrow</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="bridge"><span data-i18n="pc.bridge">Bridge</span><i></i><b>30€</b></button></li>
+            <li><button type="button" data-p="micro"><span data-i18n="pc.micro">Microdermal</span><i></i><b>60€</b></button></li>
+            <li><button type="button" data-p="surface"><span data-i18n="pc.surface">Surface</span><i></i><b>60€</b></button></li>
           </ul>
           <div class="piercing__actions">
             <a class="btn btn--lime" href="https://ig.me/m/wigga.tatts" target="_blank" rel="noopener"><span data-i18n="piercing.cta">Book a piercing</span><svg><use href="#i-arrow"/></svg></a>
+            <button class="btn btn--ghost" type="button" aria-expanded="false" aria-controls="pextra" data-pextra-toggle><span data-i18n="pc.more">Additional services</span><svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="piercing__links">
             <a class="link-line" href="artists/viga.html" data-i18n="piercing.page">Viga’s page</a>
             <a class="link-line" href="https://www.instagram.com/wigga.tatts/" target="_blank" rel="noopener">@wigga.tatts</a>
-          </div>
+          </p>
         </div>
 
-        <figure class="ear" data-ear>
-          <p class="ear__hint hand" data-i18n="ear.hint">tap a point on the ear</p>
-          <div class="ear__stage">
-            <svg class="ear__svg" viewBox="0 0 300 430" aria-hidden="true">
-              <path class="ear__line" d="M168 28 C92 20 40 78 44 158 C47 218 78 250 94 300 C104 334 100 370 124 396 C148 420 192 408 202 376 C210 346 206 322 222 300 C248 264 272 226 270 160 C268 90 232 36 168 28 Z"/>
-              <path class="ear__line" d="M174 48 C230 56 250 110 248 162 C246 216 226 252 204 282"/>
-              <path class="ear__line" d="M178 72 C122 66 92 112 102 170 C110 214 140 230 150 262"/>
-              <path class="ear__line" d="M150 262 C160 232 200 224 210 252 C218 278 200 304 178 304 C162 304 152 290 150 276"/>
-              <path class="ear__line" d="M118 278 C104 262 108 240 126 234"/>
-              <path class="ear__line ear__line--soft" d="M120 140 C140 120 170 116 196 128"/>
-              <path class="ear__line ear__line--soft" d="M132 352 C146 372 172 376 186 360"/>
-            </svg>
-            <button class="ear__pt" type="button" style="--x:52%;--y:89%" aria-pressed="false" data-pt="lobe"><span class="sr" data-i18n="ear.lobe">Lobe</span></button>
-            <button class="ear__pt" type="button" style="--x:82%;--y:24%" aria-pressed="false" data-pt="helix"><span class="sr" data-i18n="ear.helix">Helix</span></button>
-            <button class="ear__pt" type="button" style="--x:56%;--y:30%" aria-pressed="false" data-pt="rook"><span class="sr" data-i18n="ear.rook">Rook</span></button>
-            <button class="ear__pt" type="button" style="--x:63%;--y:64%" aria-pressed="false" data-pt="conch"><span class="sr" data-i18n="ear.conch">Conch</span></button>
-            <button class="ear__pt" type="button" style="--x:39%;--y:59%" aria-pressed="false" data-pt="tragus"><span class="sr" data-i18n="ear.tragus">Tragus</span></button>
+        <figure class="head3d" data-head3d>
+          <div class="head3d__stage">
+            <canvas class="head3d__canvas" aria-hidden="true"></canvas>
+            <div class="head3d__card" role="status" aria-live="polite" hidden>
+              <div class="head3d__chip"><b data-hc-name>Lobe</b><span data-hc-price>25€</span></div>
+              <p class="head3d__where" data-hc-where></p>
+              <p class="head3d__text" data-hc-text></p>
+            </div>
+            <p class="head3d__loading hand" data-i18n="pc.loading">warming up the head…</p>
           </div>
-          <figcaption class="ear__card" aria-live="polite">
-            <b data-ear-name data-i18n="ear.lobe">Lobe</b>
-            <span data-ear-text data-i18n="ear.lobe.t">The classic first piercing. Quick to do and easy to style with studs or rings.</span>
+          <figcaption>
+            <span class="head3d__hint hand" data-hint-fine data-i18n="pc.hint">drag to turn the head, point at the gold</span>
+            <span class="head3d__hint hand" data-hint-touch data-i18n="pc.hint.touch">swipe to turn the head, tap the gold</span>
+            <small class="head3d__credit">3D: <a href="https://sketchfab.com/3d-models/face-d98a41c4c17c4f4ab683fb4473821219" target="_blank" rel="noopener">“Face” by hannibalhero8</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
           </figcaption>
         </figure>
+      </div>
+
+      <div class="pextra wrap" id="pextra" hidden data-pextra>
+        <div class="pextra__head">
+          <p class="hand pextra__note" data-i18n="pc.more.note">the rest of the price list</p>
+          <h3 class="display" data-i18n="pc.more">Additional services</h3>
+        </div>
+        <div class="pextra__cols">
+          <div>
+            <h4 class="pextra__sub" data-i18n="pc.body">Body and mouth</h4>
+            <ul class="pcards">
+              <li class="pcard"><div class="pcard__chip"><b data-i18n="pc.tongue">Tongue, smile</b><span>35€</span></div><p data-i18n="pc.h45">Heals in 4–5 months, requires downsizing. Done only if your anatomy is suitable.</p></li>
+              <li class="pcard"><div class="pcard__chip"><b data-i18n="pc.navel">Navel</b><span>35€</span></div><p data-i18n="pc.h3a">Heals from 3 months, requires downsizing. For clients aged 14 and older.</p></li>
+              <li class="pcard"><div class="pcard__chip"><b data-i18n="pc.nipples">Nipples ×2</b><span>70€</span></div><p data-i18n="pc.h3">Heals from 3 months, requires downsizing.</p></li>
+              <li class="pcard"><div class="pcard__chip"><b data-i18n="pc.intimate">Women’s intimate piercing</b><span>50€</span></div><p data-i18n="pc.h45">Heals in 4–5 months, requires downsizing. Done only if your anatomy is suitable.</p></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="pextra__sub" data-i18n="pc.services">Services</h4>
+            <ul class="pbars">
+              <li class="pbar" style="--bar:#e0944f"><span data-i18n="pc.s1">Consultation for my clients</span><b data-i18n="pc.free">free</b></li>
+              <li class="pbar" style="--bar:#de5b56"><span data-i18n="pc.s2">Check-up and treatment after another specialist</span><b>10€</b></li>
+              <li class="pbar" style="--bar:#4aa3a7"><span><span data-i18n="pc.s3a">Downsize</span> <small data-i18n="pc.plusj">+ jewellery cost</small> · <span data-i18n="pc.s3b">Jewellery change</span> <small data-i18n="pc.plusj">+ jewellery cost</small> · <span data-i18n="pc.s3c">Removal</span></span><b>10€</b></li>
+              <li class="pbar" style="--bar:#8a7ed6"><span data-i18n="pc.s4">Ultrasonic jewellery cleaning</span><b>5€</b></li>
+              <li class="pbar" style="--bar:#86b25a"><span data-i18n="pc.s5">Granuloma removal (cut or coagulator)</span><b>20€</b></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -667,5 +706,6 @@
   <script src="js/home.js"></script>
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
   <script type="module" src="js/firefly.js"></script>
+  <script type="module" src="js/piercing3d.js"></script>
 </body>
 </html>

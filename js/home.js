@@ -322,7 +322,7 @@
       scrollTrigger: { trigger: ".tape-strip", start: "top 92%", once: true } });
   }
 
-  /* ---------- piercing: flashlight and the ear map ---------- */
+  /* ---------- piercing: flashlight and the extra price list ---------- */
   const spot = document.querySelector("[data-spot]");
   if (spot && window.matchMedia("(hover: hover)").matches) {
     spot.addEventListener("pointermove", e => {
@@ -331,27 +331,24 @@
       spot.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
   }
-  const ear = document.querySelector("[data-ear]");
-  if (ear) {
-    const pts = [...ear.querySelectorAll("[data-pt]")];
-    const nameEl = ear.querySelector("[data-ear-name]");
-    const textEl = ear.querySelector("[data-ear-text]");
-    const card = ear.querySelector(".ear__card");
-    const pick = (pt, animate) => {
-      pts.forEach(p => p.setAttribute("aria-pressed", String(p === pt)));
-      const key = "ear." + pt.dataset.pt;
-      nameEl.dataset.i18n = key; nameEl.textContent = t(key);
-      textEl.dataset.i18n = key + ".t"; textEl.textContent = t(key + ".t");
-      if (animate && anim) gsap.fromTo(card, { rotation: -4, y: 10, opacity: .4 }, { rotation: -1, y: 0, opacity: 1, duration: .6, ease: "back.out(2)" });
-    };
-    pts.forEach(p => p.addEventListener("click", () => pick(p, true)));
-    pick(pts[0], false);
-    if (anim) {
-      const earLines = ear.querySelectorAll(".ear__line");
-      earLines.forEach(l => { l.setAttribute("pathLength", "1"); l.style.strokeDasharray = "1 1"; l.style.strokeDashoffset = "1"; });
-      gsap.to(earLines, { strokeDashoffset: 0, duration: 2, stagger: .15, ease: "power2.inOut", scrollTrigger: { trigger: ear, start: "top 75%", once: true } });
-      gsap.from(pts, { scale: 0, duration: .5, stagger: .1, delay: 1.2, ease: "back.out(3)", scrollTrigger: { trigger: ear, start: "top 75%", once: true } });
-    }
+  // the rest of the piercing price list folds out under the head
+  const pxBtn = document.querySelector("[data-pextra-toggle]");
+  const pxBox = document.querySelector("[data-pextra]");
+  if (pxBtn && pxBox) {
+    pxBtn.addEventListener("click", () => {
+      const open = pxBtn.getAttribute("aria-expanded") !== "true";
+      pxBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        pxBox.hidden = false;
+        if (anim) gsap.from(pxBox.querySelectorAll(".pcard, .pbar"), { y: 30, opacity: 0, rotation: i => (i % 2 ? 2 : -2), duration: .6, stagger: .06, ease: "back.out(1.6)", clearProps: "transform,opacity" });
+        const y = pxBox.getBoundingClientRect().top + window.scrollY - 90;
+        if (L.lenis) L.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: anim ? "smooth" : "auto" });
+      } else {
+        pxBox.hidden = true;
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }
+      if (open && window.ScrollTrigger) ScrollTrigger.refresh();
+    });
   }
 
   /* ---------- request slip ---------- */
