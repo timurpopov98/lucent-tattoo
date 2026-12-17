@@ -19,70 +19,114 @@
   // same tilt for the same photo on every visit
   const tilt = i => (((i * 37) % 11) - 5) * 0.6;
 
-  // a wall of polaroids thrown on the table: every work is a polaroid, they overlap a little,
-  // straighten up and come forward when you point at them
+  // a table covered in polaroids, edge to edge: the works are thrown down in a loose overlapping pile
+  // (repeated as needed to fill the table), each at its own depth. Pointing at one lifts it off the table;
+  // the pile drifts with the scroll and the mouse, nearer photos moving more.
   grid.className = "pwall";
   const rnd = i => { const x = Math.sin(i * 127.1 + slug.length * 311.7) * 43758.5453; return x - Math.floor(x); };
   const num = i => String(i + 1).padStart(2, "0");
-  const items = [
-    ...artist.works.map((file, i) => `
-    <figure class="pw" data-pw>
-      <button class="pw__photo" type="button" data-open="${i}" aria-label="${artist.name} ${num(i)}">
-        <img src="${base}${file}" alt="" loading="${i < 6 ? "eager" : "lazy"}">
+  const workCard = (file, i, clone) => `
+    <figure class="pw" data-pw${clone ? ' aria-hidden="true"' : ""}>
+      <button class="pw__photo" type="button" data-open="${i}" aria-label="${artist.name} ${num(i)}"${clone ? ' tabindex="-1"' : ""}>
+        <img src="${base}${file}" alt="" loading="lazy">
       </button>
       <figcaption><span>${artist.name}</span><span>Lucent · № ${num(i)}</span></figcaption>
-    </figure>`),
-    ...(artist.works.length ? [] : artist.styles.map(key => `
-    <figure class="pw pw--soon" data-pw>
+    </figure>`;
+  const soonCard = (key, clone) => `
+    <figure class="pw pw--soon" data-pw${clone ? ' aria-hidden="true"' : ""}>
       <div class="pw__photo"><span class="hand" data-i18n="${key}">${t(key)}</span></div>
       <figcaption><span>${artist.name}</span><span data-i18n="works.soon">${t("works.soon")}</span></figcaption>
-    </figure>`)),
-    `
-    <figure class="pw pw--ig" data-pw>
-      <a class="pw__photo" href="https://www.instagram.com/${artist.instagram}/" target="_blank" rel="noopener">
+    </figure>`;
+  const igCard = clone => `
+    <figure class="pw pw--ig" data-pw${clone ? ' aria-hidden="true"' : ""}>
+      <a class="pw__photo" href="https://www.instagram.com/${artist.instagram}/" target="_blank" rel="noopener"${clone ? ' tabindex="-1"' : ""}>
         <span class="pw__ig-text" data-i18n="d.more">${t("d.more")}</span>
         <span class="pw__ig-handle"><svg aria-hidden="true"><use href="#i-ig"/></svg>@${artist.instagram}</span>
       </a>
       <figcaption><span>Instagram</span><span>↗</span></figcaption>
-    </figure>`
-  ];
-  grid.innerHTML = items.join("");
-  const cards = [...grid.querySelectorAll("[data-pw]")];
+    </figure>`;
+  // one full set (works or "coming soon" cards, then Instagram), and clones of it to fill the table
+  const set = [...(artist.works.length ? artist.works.map((f, i) => clone => workCard(f, i, clone)) : artist.styles.map(k => clone => soonCard(k, clone))), igCard];
+  let cards = [];
+  let built = 0;
+  function build(n) {
+    if (n === built) return;
+    built = n;
+    const out = [];
+    // the Instagram card only every third round, so the dark squares don't take over the table
+    const loop = set.length - 1;
+    for (let i = 0, k = 0; out.length < n; k++) {
+      const round = Math.floor(k / set.length), j = k % set.length;
+      if (j === loop && round % 3 !== 0) continue;
+      out.push(set[j](k >= set.length)); i++;
+    }
+    grid.innerHTML = out.join("");
+    cards = [...grid.querySelectorAll("[data-pw]")];
+    parallax();
+  }
 
   function layout() {
-    const W = grid.clientWidth;
-    const cols = W > 1100 ? 4 : W > 720 ? 3 : 2;
-    const cell = W / cols;
-    const base = Math.min(cell * (cols === 2 ? 0.92 : 0.82), 340);
-    let bottom = 0;
+    const W = grid.clientWidth, vh = window.innerHeight;
+    const small = W < 720;
+    const cw = small ? W * 0.56 : Math.min(360, Math.max(250, W * 0.21));   // polaroid width
+    const ch = cw * 1.2;
+    const stepX = cw * 0.74, stepY = ch * 0.62;                            // tight: they overlap
+    const cols = Math.ceil((W + cw * 0.5) / stepX) + 1;
+    const rows = Math.max(3, Math.ceil(Math.max(vh * 1.25, set.length * 1.6 * ch * 0.5) / stepY));
+    const pile = artist.works.length > 0;   // no photos yet: just the few cards, side by side in the middle
+    build(pile ? cols * rows : set.length);
     cards.forEach((c, i) => {
-      const col = i % cols, row = Math.floor(i / cols);
-      const w = base * (0.86 + rnd(i) * 0.26);
-      const x = col * cell + (cell - w) / 2 + (rnd(i + 50) - 0.5) * cell * 0.34;
-      const y = row * base * 1.02 + (col % 2) * base * 0.36 + (rnd(i + 90) - 0.5) * base * 0.22;
-      const r = (i % 2 ? 1 : -1) * (2.5 + rnd(i + 130) * 7);   // always a little crooked, alternating sides
+      let col = i % cols, row = Math.floor(i / cols);
+      if (!pile) row = Math.floor(i / (small ? 2 : set.length));
+      const d = rnd(i + 11);                                                 // depth: 0 far, 1 near
+      const w = cw * (0.86 + d * 0.26);
+      let x = -cw * 0.45 + col * stepX + (row % 2) * stepX * 0.5 + (rnd(i + 50) - 0.5) * stepX * 0.5;
+      let y = row * stepY + (rnd(i + 90) - 0.5) * stepY * 0.5;
+      const r = (rnd(i + 130) - 0.5) * 22;
+      if (!pile) {   // spread out, not piled
+        const per = small ? 2 : set.length, k = i % per;
+        x = W / 2 + (k - (per - 1) / 2) * cw * 1.04 - w / 2;
+        y = 40 + row * ch * 1.1 + (rnd(i + 90) - 0.5) * 30;
+      }
       c.style.width = w + "px";
       c.style.setProperty("--pad", (w * 0.055).toFixed(1) + "px");
-      c.style.setProperty("--x", Math.max(0, Math.min(W - w, x)) + "px");
-      c.style.setProperty("--y", y + "px");
+      c.style.setProperty("--x", x.toFixed(1) + "px");
+      c.style.setProperty("--y", y.toFixed(1) + "px");
       c.style.setProperty("--r", r.toFixed(1) + "deg");
-      c.style.zIndex = 1 + ((i * 7) % cards.length);
-      bottom = Math.max(bottom, y + w * 1.22);
+      c.style.setProperty("--d", d.toFixed(2));
+      c.style.zIndex = 1 + Math.round(d * 40);
     });
-    grid.style.height = bottom + 40 + "px";
+    const usedRows = pile ? rows : Math.ceil(set.length / (small ? 2 : set.length));
+    grid.style.height = (usedRows - 1) * stepY + ch * (pile ? 0.9 : 1.4) + "px";
   }
-  layout();
-  new ResizeObserver(layout).observe(grid);
-  grid.querySelectorAll("img").forEach(im => im.addEventListener("load", layout, { once: true }));
 
-  // float at slightly different speeds while the page scrolls
-  if (window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const motion = window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tweens = [];
+  function parallax() {
+    if (!motion) return;
     gsap.registerPlugin(ScrollTrigger);
-    cards.forEach((c, i) => {
-      const amp = () => Math.min(1, grid.clientWidth / 1100);   // smaller drift on narrow screens
-      gsap.fromTo(c, { "--py": () => (30 + rnd(i + 7) * 70) * amp() + "px" }, { "--py": () => -(25 + rnd(i + 3) * 60) * amp() + "px", ease: "none", immediateRender: true,
+    tweens.forEach(t => { t.scrollTrigger?.kill(); t.kill(); });
+    // drift with the scroll: near photos travel further than far ones
+    tweens = cards.map(c => {
+      const d = +c.style.getPropertyValue("--d") || rnd(cards.indexOf(c) + 11);
+      return gsap.fromTo(c, { "--py": () => (40 + d * 110) + "px" }, { "--py": () => -(40 + d * 110) + "px", ease: "none", immediateRender: true,
         scrollTrigger: { trigger: grid, start: "top bottom", end: "bottom top", scrub: .6, invalidateOnRefresh: true } });
     });
+  }
+  layout();
+  let lastW = grid.clientWidth;
+  new ResizeObserver(() => { if (Math.abs(grid.clientWidth - lastW) > 2) { lastW = grid.clientWidth; layout(); window.ScrollTrigger?.refresh(); } }).observe(grid);
+
+  // and with the mouse
+  if (motion && window.matchMedia("(hover: hover)").matches) {
+    const mx = gsap.quickTo(grid, "--mx", { duration: 1, ease: "power3.out" });
+    const my = gsap.quickTo(grid, "--my", { duration: 1, ease: "power3.out" });
+    grid.addEventListener("pointermove", e => {
+      const r = grid.getBoundingClientRect();
+      mx((e.clientX - r.left) / r.width * 2 - 1);
+      my((e.clientY - r.top) / r.height * 2 - 1);
+    });
+    grid.addEventListener("pointerleave", () => { mx(0); my(0); });
   }
   if (count) count.textContent = artist.works.length || "";
 
